@@ -15,7 +15,6 @@ import type {
   Order,
   Payment,
 } from "@/lib/types";
-import DemoBanner from "@/components/DemoBanner";
 import CustomerMobileNav from "@/components/CustomerMobileNav";
 import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
@@ -202,7 +201,6 @@ export default function DashboardPage() {
   if (authState === "signed-out" || !me) {
     return (
       <main className="min-h-screen bg-bg text-ink">
-        <DemoBanner />
         <div className="mx-auto max-w-lg px-4 py-12 text-center">
           <Logo width={120} className="mx-auto" />
           <h1 className="mt-6 font-display text-3xl font-bold">Sign in to your dashboard</h1>
@@ -239,24 +237,25 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo width={68} />
-            <span className="font-display text-lg font-bold">Kwadat Kente Gallery</span>
+      {/* Slim app topbar — logo, user, sign out. No public header/footer/banner. */}
+      <div className="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
+            <Logo width={40} />
+            <span className="truncate font-display text-base font-bold">Kwadat Kente Gallery</span>
           </Link>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
-            <Link href="/customize">Customize</Link>
-            <Link href="/book">Book a consultation</Link>
-            <Link href="/customer">Track an order</Link>
-            <button type="button" onClick={signOut} className="rounded-full border border-border px-4 py-2 font-semibold hover:bg-surface-warm">
-              Sign out
-            </button>
-          </nav>
+          <span className="ml-auto hidden text-sm text-muted md:inline">{me.customer.email}</span>
+          <span className="flex items-center gap-2 text-sm font-semibold">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-[#7a5f0a]">
+              {me.customer.name.charAt(0)}
+            </span>
+            <span className="hidden sm:inline">{me.customer.name}</span>
+          </span>
+          <button type="button" onClick={signOut} className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-sm font-semibold transition hover:bg-surface-warm">
+            Sign out
+          </button>
         </div>
-        <div className="kente-strip kente-strip-top" aria-hidden="true" />
-      </header>
+      </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-8 md:pb-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -265,9 +264,6 @@ export default function DashboardPage() {
             <h1 className="mt-1 font-display text-4xl font-bold">Welcome, {me.customer.name}</h1>
             <p className="mt-1 text-sm text-muted">{me.customer.email} · {me.customer.phone}</p>
           </div>
-          <button type="button" onClick={signOut} className="rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-warm">
-            Sign out
-          </button>
         </div>
 
         {/* Status strip — always visible */}
@@ -332,8 +328,8 @@ export default function DashboardPage() {
                   { label: "Unread notifications", value: me.stats.unreadNotifications },
                 ].map((s) => (
                   <div key={s.label} className="rounded-2xl border border-border bg-surface p-4">
-                    <p className="font-display text-3xl font-bold">{s.value}</p>
-                    <p className="mt-1 text-sm text-muted">{s.label}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{s.label}</p>
+                    <p className="mt-1 font-display text-3xl font-bold tabular-nums">{s.value}</p>
                   </div>
                 ))}
               </div>

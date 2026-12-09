@@ -5,7 +5,6 @@ import Link from "next/link";
 import { api } from "@/lib/client-api";
 import { fmtDate, ghs } from "@/lib/format";
 import type { Order, Payment } from "@/lib/types";
-import DemoBanner from "@/components/DemoBanner";
 import Logo from "@/components/Logo";
 import StatusPill from "@/components/StatusPill";
 
@@ -42,22 +41,17 @@ export default function CustomerLookupPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo width={68} />
-            <span className="font-display text-lg font-bold">Kwadat Kente Gallery</span>
+      {/* Slim app topbar — no public header/footer/banner. */}
+      <div className="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
+            <Logo width={40} />
+            <span className="truncate font-display text-base font-bold">Kwadat Kente Gallery</span>
           </Link>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
-            <Link href="/customize">Customize</Link>
-            <Link href="/book">Book a consultation</Link>
-            <Link href="/dashboard">My dashboard</Link>
-            <Link href="/auth/login" className="rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink">Sign in</Link>
-          </nav>
+          <Link href="/dashboard" className="ml-auto text-sm font-medium hover:text-accent-deep">My dashboard</Link>
+          <Link href="/auth/login" className="shrink-0 rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink">Sign in</Link>
         </div>
-        <div className="kente-strip kente-strip-top" aria-hidden="true" />
-      </header>
+      </div>
 
       <div className="mx-auto max-w-2xl px-4 py-8">
         <p className="eyebrow">Guest order lookup</p>

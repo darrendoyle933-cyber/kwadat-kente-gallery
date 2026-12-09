@@ -11,6 +11,7 @@ import { WHATSAPP_URL } from "@/lib/format";
 const NAV = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
+  { href: "/customize", label: "Customize" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Our Story" },
   { href: "/contact", label: "Contact" },
@@ -71,9 +72,9 @@ export default function Header() {
             </button>
           </div>
         </div>
-        <nav aria-label="Main mobile" className="flex items-center gap-5 overflow-x-auto border-t border-border px-4 py-2 md:hidden">
+        <nav aria-label="Main mobile" className="flex items-center gap-5 overflow-x-auto border-t border-border px-4 py-1 md:hidden">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap text-sm font-medium text-ink">
+            <Link key={item.href} href={item.href} className="whitespace-nowrap py-2 text-sm font-medium text-ink">
               {item.label}
             </Link>
           ))}

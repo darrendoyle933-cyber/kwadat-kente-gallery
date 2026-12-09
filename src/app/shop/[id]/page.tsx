@@ -163,6 +163,10 @@ export default function ProductDetailPage() {
             </a>
           </div>
 
+          <Link href="/customize" className="mt-3 block rounded-full border border-accent-deep px-6 py-3 text-center text-sm font-semibold text-accent-deep hover:bg-surface-warm">
+            Customize this cloth — design your own version in the studio →
+          </Link>
+
           <p className="mt-6 leading-relaxed text-muted">{product.description}</p>
 
           <section aria-label="Production and delivery" className="mt-8 rounded-[16px] border border-border bg-surface-warm p-5">

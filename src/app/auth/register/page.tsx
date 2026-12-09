@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/client-api";
-import DemoBanner from "@/components/DemoBanner";
 import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
 
@@ -39,7 +38,6 @@ export default function RegisterPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
       <div className="mx-auto max-w-md px-4 py-10">
         <div className="flex flex-col items-center text-center">
           <Logo width={120} />

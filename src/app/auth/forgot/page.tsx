@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/client-api";
-import DemoBanner from "@/components/DemoBanner";
 import Logo from "@/components/Logo";
 
 export default function ForgotPage() {
@@ -32,7 +31,6 @@ export default function ForgotPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
       <div className="mx-auto max-w-md px-4 py-10">
         <div className="flex flex-col items-center text-center">
           <Logo width={120} />

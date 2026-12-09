@@ -172,6 +172,29 @@ vertical space). Measured: document height is exactly 900px at 1440×900 — the
 whole overview, sidebar included, fits with no scrolling. Public pages keep
 their header/footer.
 
+**Fix 1 — customizer linked from the public site (9 Dec 2026, post-launch).** The
+studio existed at `/customize` but nothing linked to it. Now: "Customize" in the
+public header (desktop nav + mobile menu), hero "Start a custom kente" goes to
+`/customize` (WhatsApp kept as a secondary button + inside the modal), a "Design
+your own kente" banner on `/shop`, a "Customize this cloth" CTA on every product
+page (links to `/customize` — products carry pattern display names, not pattern
+IDs, so there is no per-product designId mapping), and a Customize link in the
+footer. Mobile nav links now have vertical padding (tap target ~36px tall).
+
+**Fix 2 — public chrome on public pages only (9 Dec 2026, post-launch).**
+`SiteChrome` now exempts `/admin/*`, `/dashboard`, `/customer` and `/auth/*`, and
+the in-page `<DemoBanner />` was removed from the dashboard, guest lookup and all
+four auth pages (it also lives in-page on public `/customize` and `/book`, where
+it stays). The customer dashboard has its own slim app topbar (logo, user name,
+sign out) + the existing bottom tabs on mobile; the guest lookup has a slim
+topbar (logo, My dashboard, Sign in). The app topbars are plain `<div>`s, not
+`<header>` elements, so the "no public header" check stays unambiguous. Auth
+pages are logo + centred card only. Dashboard stat cards now use the SaaS
+pattern (small-caps label on top, big tabular number below). Verified 40/40
+automated checks (no `<header>`/`<footer>`, no public nav/cart/WhatsApp button,
+no overflow at 1440/390, all Customize links present and tappable) plus
+screenshots reviewed by eye in `sample/fix2-*.png`.
+
 ## Repo / deploy
 
 **Pushed to GitHub:** https://github.com/darrendoyle933-cyber/kwadat-kente-gallery (`main`, latest commit `9735423b` — round 2 + SaaS admin restyle). **Vercel connected** (team "darrendoyle933-cyber's projects", project `kwadat-kente-gallery`, ID `prj_OsA77QOKhs6xTHarYgmGZJOXsV1Y`).

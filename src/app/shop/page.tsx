@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import { api } from "@/lib/client-api";
@@ -37,6 +38,13 @@ function ShopInner() {
     <main className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-4xl font-extrabold md:text-[56px] md:leading-[1.05]">Collections &amp; Shop</h1>
       <p className="mt-3 text-muted">Every price below is indicative until the gallery confirms its official price list.</p>
+
+      <div className="mt-6 flex flex-col gap-3 rounded-[16px] border border-border bg-surface-warm p-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm leading-relaxed"><strong>Want it in your own colours?</strong> Design your own kente — pick a pattern, recolour it, and submit it for weaving.</p>
+        <Link href="/customize" className="shrink-0 rounded-full bg-accent-deep px-5 py-2.5 text-center text-sm font-semibold text-white hover:opacity-90">
+          Design your own kente →
+        </Link>
+      </div>
 
       <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">

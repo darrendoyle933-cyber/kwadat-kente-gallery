@@ -71,8 +71,11 @@ export default function HomePage() {
             <Link href="/shop" className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink hover:opacity-90">
               Shop the collections
             </Link>
-            <button type="button" onClick={() => setCustomOpen(true)} className="rounded-full border border-ink px-6 py-3 text-sm font-semibold hover:bg-surface-warm">
+            <Link href="/customize" className="rounded-full bg-accent-deep px-6 py-3 text-sm font-semibold text-white hover:opacity-90">
               Start a custom kente
+            </Link>
+            <button type="button" onClick={() => setCustomOpen(true)} className="rounded-full border border-ink px-6 py-3 text-sm font-semibold hover:bg-surface-warm">
+              Ask on WhatsApp
             </button>
           </div>
         </div>
@@ -140,8 +143,11 @@ export default function HomePage() {
           <div className="flex flex-col justify-center">
             <h2 className="text-3xl font-bold md:text-4xl">Your own kente, woven for one occasion.</h2>
             <p className="mt-3 leading-relaxed text-white/85">Tell us the occasion, the colours and the pattern — we weave it for you.</p>
-            <div className="mt-6">
-              <a href={waLink("Hello Kwadat Kente Gallery, I would like a custom kente woven for my occasion.")} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-white px-6 py-3 text-sm font-semibold text-accent-deep">
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/customize" className="inline-block rounded-full bg-white px-6 py-3 text-sm font-semibold text-accent-deep">
+                Design it in the studio →
+              </Link>
+              <a href={waLink("Hello Kwadat Kente Gallery, I would like a custom kente woven for my occasion.")} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border border-white px-6 py-3 text-sm font-semibold text-white">
                 Start on WhatsApp
               </a>
             </div>
@@ -209,6 +215,10 @@ export default function HomePage() {
           onSubmit={(e) => { e.preventDefault(); openCustomWhatsApp(); }}
           className="space-y-4"
         >
+          <p className="text-sm text-muted">
+            Prefer to design it yourself?{" "}
+            <Link href="/customize" className="font-semibold text-accent-deep underline">Open the custom studio →</Link>
+          </p>
           <div>
             <label htmlFor="home-occasion" className="text-sm font-semibold">Occasion</label>
             <select id="home-occasion" value={occasion} onChange={(e) => setOccasion(e.target.value)} className="mt-1 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm">

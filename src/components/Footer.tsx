@@ -27,6 +27,7 @@ export default function Footer() {
         <nav aria-label="Gallery">
           <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-white">Gallery</h3>
           <ul className="mt-4 space-y-2 text-sm">
+            <li><Link href="/customize" className="text-[#C9BFA9] hover:text-white">Customize</Link></li>
             <li><Link href="/about" className="text-[#C9BFA9] hover:text-white">Our Story</Link></li>
             <li><Link href="/services" className="text-[#C9BFA9] hover:text-white">Services</Link></li>
             <li><Link href="/contact" className="text-[#C9BFA9] hover:text-white">Contact</Link></li>
