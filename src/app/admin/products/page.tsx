@@ -24,6 +24,25 @@ const EMPTY_PRODUCT: Omit<Product, "id"> = {
   patterns: ["Classic stripes"], lengths: ["Standard"],
 };
 
+/** Product photos Eric can pick from on his phone (files in public/images/). */
+const IMAGE_OPTIONS = [
+  "/images/product-classic.jpg",
+  "/images/product-royal-gold.jpg",
+  "/images/product-heritage.jpg",
+  "/images/product-kumasi-queen.jpg",
+  "/images/product-elegant.jpg",
+  "/images/product-beaded.jpg",
+  "/images/product-celebration.jpg",
+  "/images/product-accra.jpg",
+  "/images/fabrics-display.jpg",
+  "/images/fabrics-market.jpg",
+  "/images/hero-weaving.jpg",
+  "/images/loom-closeup.jpg",
+  "/images/hands-weaving.jpg",
+  "/images/occasion-family.jpg",
+  "/images/festival-accra.jpg",
+];
+
 export default function AdminProductsPage() {
   const [tab, setTab] = useState<"products" | "categories" | "patterns">("products");
   const [products, setProducts] = useState<Product[]>([]);
@@ -37,6 +56,8 @@ export default function AdminProductsPage() {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Product | null>(null);
   const [adding, setAdding] = useState(false);
+  const [editingPattern, setEditingPattern] = useState<Pattern | null>(null);
+  const [patternForm, setPatternForm] = useState<{ name: string; category: string; description: string; regions: { key: string; label: string; defaultColour: string }[] }>({ name: "", category: "", description: "", regions: [] });
   const [form, setForm] = useState<Omit<Product, "id">>(EMPTY_PRODUCT);
   const [newName, setNewName] = useState("");
   const [newKind, setNewKind] = useState<"category" | "collection">("category");
@@ -178,6 +199,27 @@ export default function AdminProductsPage() {
     }
   }
 
+  function openPatternEdit(p: Pattern) {
+    setPatternForm({ name: p.name, category: p.category, description: p.description, regions: p.regions.map((r) => ({ ...r })) });
+    setEditingPattern(p);
+  }
+
+  async function savePattern(e: FormEvent) {
+    e.preventDefault();
+    if (!editingPattern) return;
+    try {
+      const res = await api<{ pattern: Pattern }>(`/api/admin/patterns/${editingPattern.id}?kind=pattern`, {
+        method: "PATCH",
+        body: JSON.stringify(patternForm),
+      });
+      setPatterns((prev) => prev.map((x) => (x.id === editingPattern.id ? res.pattern : x)));
+      setEditingPattern(null);
+      toast("Design colours updated.");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not save the design.");
+    }
+  }
+
   async function addPalette(e: FormEvent) {
     e.preventDefault();
     const colours = paletteColours.split(",").map((s) => s.trim()).filter(Boolean);
@@ -251,6 +293,33 @@ export default function AdminProductsPage() {
         <label className={labelCls} htmlFor="pf-desc">Description</label>
         <textarea id="pf-desc" rows={3} className={inputCls} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
       </div>
+      <div>
+        <label className={labelCls} id="pf-image-label">Product photo — tap a photo to use it</label>
+        <div className="flex flex-wrap gap-2" role="group" aria-labelledby="pf-image-label">
+          {IMAGE_OPTIONS.map((src) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setForm({ ...form, image: src })}
+              aria-pressed={form.image === src}
+              aria-label={`Use photo ${src.split("/").pop()}`}
+              className={`h-14 w-14 overflow-hidden rounded-xl border-2 ${form.image === src ? "border-ink" : "border-border"}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+        <label className={`${labelCls} mt-2`} htmlFor="pf-image">Or paste an image path</label>
+        <input id="pf-image" className={inputCls} value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="/images/product-classic.jpg" />
+        {form.image ? (
+          <p className="mt-2 flex items-center gap-2 text-xs text-muted">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={form.image} alt="Chosen product photo preview" className="h-12 w-12 rounded-lg border border-border object-cover" />
+            Current photo: <span className="break-all font-mono">{form.image}</span>
+          </p>
+        ) : null}
+      </div>
       <div className="flex gap-4 text-sm">
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /> Featured
@@ -268,7 +337,7 @@ export default function AdminProductsPage() {
     <div>
       <PageHead title="Products & fabric" intro="Products, categories, collections, fabric designs and quick-pick colour palettes." />
       <ErrorNote message={error} />
-      <div className="mb-4 flex gap-2" role="tablist" aria-label="Product management sections">
+      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Product management sections">
         {(["products", "categories", "patterns"] as const).map((t) => (
           <button
             key={t}
@@ -450,12 +519,15 @@ export default function AdminProductsPage() {
             <ul className="divide-y divide-border text-sm">
               {patterns.map((p) => (
                 <li key={p.id} className="py-2.5">
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{p.name}</span>
                     {p.active ? <Badge tone="green">Active</Badge> : <Badge tone="grey">Inactive</Badge>}
-                    <button type="button" onClick={() => togglePattern(p)} className={`${btnGhost} ml-auto`}>
-                      {p.active ? "Deactivate" : "Activate"}
-                    </button>
+                    <span className="ml-auto flex gap-1">
+                      <button type="button" onClick={() => openPatternEdit(p)} className={btnGhost}>Edit colours</button>
+                      <button type="button" onClick={() => togglePattern(p)} className={btnGhost}>
+                        {p.active ? "Deactivate" : "Activate"}
+                      </button>
+                    </span>
                   </span>
                   <span className="block text-xs text-muted">{p.category} — {p.description}</span>
                   <span className="mt-1 flex gap-1">
@@ -506,6 +578,50 @@ export default function AdminProductsPage() {
       </Modal>
       <Modal open={adding} onClose={() => setAdding(false)} title="Add product" wide>
         {productForm}
+      </Modal>
+      <Modal open={editingPattern !== null} onClose={() => setEditingPattern(null)} title={editingPattern ? `Edit ${editingPattern.name} colours` : "Edit design colours"} wide>
+        <form onSubmit={savePattern} className="space-y-3 text-sm">
+          <div>
+            <label className={labelCls} htmlFor="pe-name">Design name</label>
+            <input id="pe-name" className={inputCls} value={patternForm.name} onChange={(e) => setPatternForm({ ...patternForm, name: e.target.value })} required />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelCls} htmlFor="pe-cat">Category</label>
+              <input id="pe-cat" className={inputCls} value={patternForm.category} onChange={(e) => setPatternForm({ ...patternForm, category: e.target.value })} />
+            </div>
+            <div>
+              <label className={labelCls} htmlFor="pe-desc">Description</label>
+              <input id="pe-desc" className={inputCls} value={patternForm.description} onChange={(e) => setPatternForm({ ...patternForm, description: e.target.value })} />
+            </div>
+          </div>
+          <p className="text-xs text-muted">These are the default colours customers see first in the customizer studio. Tap a swatch to change a region colour.</p>
+          <div className="space-y-3">
+            {patternForm.regions.map((r, i) => (
+              <div key={r.key} className="flex items-center gap-3 rounded-xl border border-border bg-bg px-3 py-2">
+                <input
+                  type="color"
+                  value={/^#[0-9A-Fa-f]{6}$/.test(r.defaultColour) ? r.defaultColour : "#C9A227"}
+                  onChange={(e) => setPatternForm({ ...patternForm, regions: patternForm.regions.map((x, j) => (j === i ? { ...x, defaultColour: e.target.value.toUpperCase() } : x)) })}
+                  className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-border bg-surface p-1"
+                  aria-label={`${r.label} colour`}
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{r.label}</span>
+                  <span className="block text-xs text-muted">{r.key}</span>
+                </span>
+                <input
+                  type="text"
+                  value={r.defaultColour}
+                  onChange={(e) => setPatternForm({ ...patternForm, regions: patternForm.regions.map((x, j) => (j === i ? { ...x, defaultColour: e.target.value.toUpperCase() } : x)) })}
+                  className="w-24 shrink-0 rounded-lg border border-border bg-surface px-2 py-2 font-mono text-sm"
+                  aria-label={`${r.label} HEX value`}
+                />
+              </div>
+            ))}
+          </div>
+          <button type="submit" className={btnPrimary}>Save design colours</button>
+        </form>
       </Modal>
     </div>
   );

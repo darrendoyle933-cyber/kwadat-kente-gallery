@@ -51,12 +51,24 @@ export default function StatCard({
   title,
   value,
   sub,
+  compact = false,
 }: {
   href: string;
   title: string;
   value: string;
   sub?: string;
+  /** Dense variant for the overview top row (must fit 1440×900). */
+  compact?: boolean;
 }) {
+  if (compact) {
+    return (
+      <Link href={href} className="block rounded-2xl border border-border bg-surface p-3 shadow-sm transition hover:border-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{title}</p>
+        <p className="mt-0.5 font-display text-xl font-bold leading-tight">{value}</p>
+        {sub ? <p className="mt-0.5 truncate text-[11px] text-muted" title={sub}>{sub}</p> : null}
+      </Link>
+    );
+  }
   return (
     <Link href={href} className={`${cardCls} block transition hover:border-accent`}>
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</p>

@@ -124,8 +124,54 @@ Next.js 15.5 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4
 (design tokens from the FigCraft export in `src/app/globals.css`) · Playfair
 Display + Inter via CSS `@import` (no `next/font`, no binary font files).
 
+## Mobile rule (Darren, 9 Dec 2026)
+
+NO sidebars on mobile. Every surface with a sidebar (admin dashboard, customer dashboard, any page with sidebar navigation) hides the sidebar entirely on mobile widths (360px / 390px / 768px) and shows a bottom tab bar for navigation instead. Desktop keeps the sidebar. Bottom tabs cover the main sections (admin: overview, orders, products, customers, settings; customer: overview, orders, customizations, bookings, profile) with clear active states.
+
+Expanded (Darren, 9 Dec 2026):
+- Admin bottom tabs on mobile: 3 MAIN icons in the bar, plus a "More" tab that opens a menu/sheet with 4 MORE icons for the other pages. The admin dashboard must look and feel like a mobile app on phones (app-like navigation, spacing and touch targets), not a shrunken desktop page.
+- Public pages + customizer (home, shop, product detail, customizer studio, book, contact, about): zero horizontal overflow at 360px/390px, nothing clipped, nothing running off-screen. The customizer (colour picker, preview, compare, submit) must fully work on a phone.
+- The point: the client (Eric at Kwadat) must be able to update content himself, everywhere, from his phone. Every content-editing surface in admin (products, images, prices, collections, patterns, colours, pages/content, settings) must work from mobile through the bottom tabs, with no overflow and no desktop-only controls. The final tab structure is recorded here once implemented.
+
+## Mobile tab structure (implemented 9 Dec 2026, round 2)
+
+**Admin — bottom tab bar on phones (<768px), sidebar hidden entirely.**
+3 main tabs: **Overview · Orders · Products**. "More" tab opens a slide-up sheet with
+4 more icon tiles: **Customers · Consultations · Customizations · Payments**. The same
+sheet lists the remaining sections under "All sections" so nothing is a dead end:
+**Design & Security · Reports · Settings · Audit Log**. Every section is reachable
+from a phone; tab bar icons are unique per section (grid, box, tag, users, calendar,
+droplet, card, shield, chart, gear, clipboard) with count badges for pending orders,
+pending bookings, pending requests and pending payments. If a role cannot see a
+priority section, the bar fills with the next sections that role can see. Tab
+targets are ≥56px tall; the sheet closes on Esc, backdrop tap and the × button.
+Desktop keeps the full sidebar with the same icons, labels, active state and badges.
+
+**Customer dashboard — bottom tab bar on phones (<768px).** 5 main tabs:
+**Overview · Orders · Custom · Bookings · Profile**. "More" tab opens a sheet with
+**My Submitted Designs · Additional Requests · Payment History · Notifications**
+(unread count badge). All 9 dashboard sections stay reachable from a phone.
+Content has bottom padding so the tab bar never covers the last row.
+
+**Known mobile fixes (round 2):** the customizer studio grid blew out to ~394px at a
+390px viewport (grid items default `min-width: auto`); both studio columns now carry
+`min-w-0` and the region colour values wrap. Admin tables keep their horizontal
+scroll containers (intentional, inside the card) — the page itself never overflows.
+
+## Desktop admin (Darren, 9 Dec 2026)
+
+Desktop admin dashboard: a well-detailed sidebar listing every section (overview, customers, products & fabric, consultations, customizations, orders, payments, design & security, reports, settings), each with its own unique icon, clear label, active state, and useful counts/badges (e.g. pending orders, pending requests). Overview built from clean modern cards (summary/stat cards, charts, recent activity, action queue) in the site design tokens — generous spacing, rounded cards, subtle shadows, clear hierarchy. Overview stats are real numbers from the demo data (customers, orders, sales/revenue, pending/completed orders, payments by status, bookings, customizations, entitlements), with date-range filters on charts where the checklist asks for them. Mobile rule still stands: sidebar hidden on mobile, bottom tabs (3 main + 4 under More) instead.
+
+Layout (Darren, 9 Dec 2026): the overview is FULL DESKTOP with NO LONG SCROLLING — it must fit (or nearly fit) a 1440x900 viewport. Compact stat cards in a row across the top, charts and recent activity side by side below, action queue visible without scrolling down a long page. Dense multi-column layout, compact cards and spacing — not a long single-column page. Detail pages (tables, lists) may scroll as needed, but the overview itself must not be a long scroll.
+
+Implemented 9 Dec 2026 (round 2): the overview is a dense 3-column row below the
+stat cards — chart (5 cols) · action queue (4) · recent activity (3) — and the
+public header/footer/banner are hidden on `/admin/*` routes (new `SiteChrome`
+wrapper; the admin has its own shell, and the public chrome cost ~590px of
+vertical space). Measured: document height is exactly 900px at 1440×900 — the
+whole overview, sidebar included, fits with no scrolling. Public pages keep
+their header/footer.
+
 ## Repo / deploy
 
-**Not yet pushed.** The GitHub repo does not exist yet — Darren still has to
-create/confirm it. Do not push or deploy until then (workflow: GitHub push →
-Vercel deploy → live verification → handover).
+**Pushed to GitHub:** https://github.com/darrendoyle933-cyber/kwadat-kente-gallery (`main`). **Vercel connected** (team "darrendoyle933-cyber's projects"). Deploy via the Vercel connector linked to this repo; remove `ssoProtection`/`passwordProtection` on the demo project; then live-verify public, admin and customer URLs in a real browser (workflow: GitHub push → Vercel deploy → live verification → handover). Note: the GitHub push path is text-only, so binary assets (photos in `public/images/`, logo/icons, `sample/` screenshots, `.figcraft`) are NOT in the repo — the deploy must include them from local files or another verified route, or the live site renders without photos/logo.

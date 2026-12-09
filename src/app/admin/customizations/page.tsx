@@ -181,7 +181,7 @@ export default function AdminCustomizationsPage() {
     <div>
       <PageHead title="Customizations" intro="Submitted designs and colour choices, entitlement management and additional customization requests." />
       <ErrorNote message={error} />
-      <div className="mb-4 flex gap-2" role="tablist" aria-label="Customization sections">
+      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Customization sections">
         {(["submissions", "entitlements", "requests"] as const).map((t) => (
           <button
             key={t}

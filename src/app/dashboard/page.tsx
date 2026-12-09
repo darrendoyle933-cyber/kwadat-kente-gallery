@@ -16,6 +16,7 @@ import type {
   Payment,
 } from "@/lib/types";
 import DemoBanner from "@/components/DemoBanner";
+import CustomerMobileNav from "@/components/CustomerMobileNav";
 import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
 import StatusPill from "@/components/StatusPill";
@@ -257,7 +258,7 @@ export default function DashboardPage() {
         <div className="kente-strip kente-strip-top" aria-hidden="true" />
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-8 md:pb-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="eyebrow">My dashboard</p>
@@ -701,6 +702,7 @@ export default function DashboardPage() {
           WhatsApp +233 594064096.
         </p>
       </div>
+      <CustomerMobileNav tab={tab} onSelect={setTab} unread={unread} />
     </main>
   );
 }

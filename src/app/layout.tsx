@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ToastHost from "@/components/Toast";
-import DemoBanner from "@/components/DemoBanner";
+import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kwadat-kente-gallery.local"),
@@ -39,11 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="Light">
       <body>
-        <DemoBanner />
-        <Header />
-        {children}
-        <Footer />
-        <ToastHost />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

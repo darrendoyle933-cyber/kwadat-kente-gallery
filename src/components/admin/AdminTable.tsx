@@ -93,26 +93,3 @@ export default function AdminTable({
     </div>
   );
 }
-
-/** Mobile navigation select (client island used by the server admin layout). */
-export function MobileNav({ items }: { items: { href: string; label: string }[] }) {
-  return (
-    <select
-      aria-label="Admin section"
-      className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
-      defaultValue=""
-      onChange={(e) => {
-        if (e.target.value) window.location.href = e.target.value;
-      }}
-    >
-      <option value="" disabled>
-        Go to a section…
-      </option>
-      {items.map((n) => (
-        <option key={n.href} value={n.href}>
-          {n.label}
-        </option>
-      ))}
-    </select>
-  );
-}

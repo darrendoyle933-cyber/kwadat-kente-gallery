@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { destroySession, getCurrentAdmin, canAccess, ROLE_LABELS, type AdminModule } from "@/lib/auth";
-import { MobileNav } from "@/components/admin/AdminTable";
+import { readDb } from "@/lib/db";
+import { AdminBottomNav, AdminSidebarNav, type AdminNavItem } from "@/components/admin/AdminMobileNav";
 
 const NAV: { href: string; label: string; module: AdminModule }[] = [
   { href: "/admin/overview", label: "Overview", module: "overview" },
   { href: "/admin/customers", label: "Customers", module: "customers" },
-  { href: "/admin/products", label: "Products", module: "products" },
+  { href: "/admin/products", label: "Products & Fabric", module: "products" },
   { href: "/admin/consultations", label: "Consultations", module: "consultations" },
   { href: "/admin/customizations", label: "Customizations", module: "customizations" },
   { href: "/admin/orders", label: "Orders", module: "orders" },
@@ -27,30 +28,37 @@ async function signOut() {
  * Dashboard shell for /admin/* EXCEPT the login page: when there is no admin
  * session this renders the child bare (the login page lives at /admin and
  * redirects signed-in admins to /admin/overview itself).
+ *
+ * Mobile: NO sidebar — a bottom tab bar (3 main + More sheet) instead.
+ * Desktop: detailed sidebar with a unique icon, active state and count
+ * badges per section.
  */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await getCurrentAdmin();
   if (!admin) return <>{children}</>;
 
-  const visible = NAV.filter((n) => canAccess(admin.role, n.module));
+  const db = readDb();
+  const badges: Partial<Record<AdminModule, number>> = {
+    orders: db.orders.filter((o) => o.status === "pending").length,
+    consultations: db.bookings.filter((b) => b.status === "pending-confirmation").length,
+    customizations: db.additionalRequests.filter((r) => r.status === "pending-review").length,
+    payments: db.payments.filter((p) => p.status === "pending").length,
+  };
+  const visible: AdminNavItem[] = NAV.filter((n) => canAccess(admin.role, n.module)).map((n) => ({
+    ...n,
+    badge: badges[n.module] || undefined,
+  }));
+
   return (
     <div className="min-h-screen bg-bg">
       <div className="kente-strip kente-strip-top" aria-hidden="true" />
-      {/* Mobile nav: simple select */}
-      <div className="border-b border-border bg-surface px-4 py-3 md:hidden">
-        <MobileNav items={visible} />
-      </div>
       <div className="mx-auto flex max-w-7xl">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex">
-          <p className="font-display text-lg font-bold leading-tight">Kwadat Kente Gallery</p>
-          <p className="mb-6 text-xs uppercase tracking-wide text-muted">Admin dashboard</p>
-          <nav aria-label="Admin sections" className="flex flex-col gap-1">
-            {visible.map((n) => (
-              <Link key={n.href} href={n.href} className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface-warm">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+        <aside className="sticky top-0 hidden h-[calc(100vh-6px)] w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex">
+          <Link href="/admin/overview" className="block">
+            <p className="font-display text-lg font-bold leading-tight">Kwadat Kente Gallery</p>
+            <p className="mb-6 text-xs uppercase tracking-wide text-muted">Admin dashboard</p>
+          </Link>
+          <AdminSidebarNav items={visible} />
           <p className="mt-auto text-xs text-muted">Demo — prices, payments and data are placeholders.</p>
         </aside>
         <div className="min-w-0 flex-1">
@@ -66,9 +74,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               </button>
             </form>
           </header>
-          <main className="px-4 py-6 sm:px-6">{children}</main>
+          <main className="px-4 pb-24 pt-6 sm:px-6 md:pb-6">{children}</main>
         </div>
       </div>
+      <AdminBottomNav items={visible} />
     </div>
   );
 }

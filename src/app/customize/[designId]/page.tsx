@@ -487,8 +487,10 @@ export default function StudioPage() {
         )}
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          {/* Preview column */}
-          <section aria-label="Live preview">
+          {/* Preview column — min-w-0 stops grid blowout on phones (the SVG
+              preview + mono colour values otherwise force the track ~394px
+              wide at a 390px viewport). */}
+          <section aria-label="Live preview" className="min-w-0">
             <h2 className="font-display text-xl font-bold">Live preview</h2>
             {compareCombo ? (
               <div className="mt-3 grid grid-cols-2 gap-3">
@@ -527,8 +529,8 @@ export default function StudioPage() {
                   aria-pressed={activeRegion === r.key}
                 >
                   <span className="h-7 w-7 shrink-0 rounded-full border border-border" style={{ backgroundColor: colours[r.key] }} aria-hidden="true" />
-                  <span className="font-semibold">{r.label}</span>
-                  <span className="ml-auto font-mono text-xs text-muted">
+                  <span className="shrink-0 font-semibold">{r.label}</span>
+                  <span className="ml-auto min-w-0 break-words text-right font-mono text-xs text-muted">
                     {(colours[r.key] ?? "").toUpperCase()} · {rgbOf(colours[r.key] ?? "#000000")}
                   </span>
                 </button>
@@ -569,7 +571,7 @@ export default function StudioPage() {
           </section>
 
           {/* Tools column */}
-          <section aria-label="Colour tools">
+          <section aria-label="Colour tools" className="min-w-0">
             <h2 className="font-display text-xl font-bold">Colour tools</h2>
 
             {/* Region tabs */}

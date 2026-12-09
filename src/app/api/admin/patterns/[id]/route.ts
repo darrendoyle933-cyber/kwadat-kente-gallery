@@ -23,6 +23,17 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
     if (typeof body.category === "string") p.category = body.category;
     if (typeof body.description === "string") p.description = body.description;
     if (typeof body.active === "boolean") p.active = body.active;
+    if (Array.isArray(body.regions)) {
+      const regions = (body.regions as { key?: unknown; label?: unknown; defaultColour?: unknown }[])
+        .filter(
+          (r): r is { key: string; label: string; defaultColour: string } =>
+            typeof r.key === "string" && r.key.length > 0 &&
+            typeof r.label === "string" && r.label.length > 0 &&
+            typeof r.defaultColour === "string" && /^#[0-9A-Fa-f]{6}$/.test(r.defaultColour),
+        )
+        .map((r) => ({ key: r.key, label: r.label, defaultColour: r.defaultColour.toUpperCase() }));
+      if (regions.length > 0) p.regions = regions;
+    }
     adminAudit(db, admin, "pattern.update", `Updated fabric design ${p.name}`);
     return { pattern: p };
   }).catch((e: Error) => err(e.message, 404));
