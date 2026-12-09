@@ -4,8 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/client-api";
 import type { Palette, Pattern } from "@/lib/types";
-import DemoBanner from "@/components/DemoBanner";
-import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
 import PatternPreview from "@/components/customizer/PatternPreview";
 
@@ -36,24 +34,6 @@ export default function CustomizeGalleryPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo width={68} />
-            <span className="font-display text-lg font-bold">Kwadat Kente Gallery</span>
-          </Link>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
-            <Link href="/customize" className="text-accent-deep">Customize</Link>
-            <Link href="/book">Book a consultation</Link>
-            <Link href="/customer">Track an order</Link>
-            <Link href="/dashboard">My dashboard</Link>
-            <Link href="/auth/login" className="rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink">Sign in</Link>
-          </nav>
-        </div>
-        <div className="kente-strip kente-strip-top" aria-hidden="true" />
-      </header>
-
       <div className="mx-auto max-w-6xl px-4 py-8">
         <p className="eyebrow">Custom kente · Design studio</p>
         <h1 className="mt-2 font-display text-4xl font-bold leading-tight">Choose a design to make your own</h1>
@@ -61,6 +41,12 @@ export default function CustomizeGalleryPage() {
           Six hand-woven patterns, each with three parts you can recolour — warp stripes, weft blocks
           and the motif. Previewing is free and never uses your customization.
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <Link href="/book" className="text-accent-deep underline">Book a consultation</Link>
+          <Link href="/customer" className="text-accent-deep underline">Track an order</Link>
+          <Link href="/dashboard" className="text-accent-deep underline">My dashboard</Link>
+          <Link href="/auth/login" className="text-accent-deep underline">Sign in</Link>
+        </div>
 
         <div className="mt-6 rounded-2xl border border-accent/50 bg-surface-warm p-4 text-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
           <p>

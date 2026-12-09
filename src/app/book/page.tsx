@@ -5,8 +5,6 @@ import Link from "next/link";
 import { api } from "@/lib/client-api";
 import { addDays, fmtDate, toYMD } from "@/lib/format";
 import type { AvailabilitySlot, Booking, Pattern } from "@/lib/types";
-import DemoBanner from "@/components/DemoBanner";
-import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
 import StatusPill from "@/components/StatusPill";
 
@@ -115,7 +113,6 @@ export default function BookPage() {
   if (booking) {
     return (
       <main className="min-h-screen bg-bg text-ink">
-        <DemoBanner />
         <div className="mx-auto max-w-lg px-4 py-12">
           <div className="rounded-2xl border border-green/30 bg-surface p-6 text-center">
             <p className="eyebrow">Consultation booked</p>
@@ -154,23 +151,6 @@ export default function BookPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo width={68} />
-            <span className="font-display text-lg font-bold">Kwadat Kente Gallery</span>
-          </Link>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
-            <Link href="/customize">Customize</Link>
-            <Link href="/customer">Track an order</Link>
-            <Link href="/dashboard">My dashboard</Link>
-            <Link href="/auth/login" className="rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink">Sign in</Link>
-          </nav>
-        </div>
-        <div className="kente-strip kente-strip-top" aria-hidden="true" />
-      </header>
-
       <div className="mx-auto max-w-2xl px-4 py-8">
         <p className="eyebrow">Consultation</p>
         <h1 className="mt-2 font-display text-4xl font-bold">Book a consultation</h1>
@@ -178,6 +158,12 @@ export default function BookPage() {
           Talk through your cloth with the gallery — occasion, colours, pattern and timeline. No payment
           is due at booking. {signedIn ? "Your contact details are filled in from your account." : "You can book as a guest, or sign in first and your details will be filled in."}
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <Link href="/customize" className="text-accent-deep underline">Customize a design</Link>
+          <Link href="/customer" className="text-accent-deep underline">Track an order</Link>
+          <Link href="/dashboard" className="text-accent-deep underline">My dashboard</Link>
+          <Link href="/auth/login" className="text-accent-deep underline">Sign in</Link>
+        </div>
 
         <form onSubmit={submit} className="mt-8 rounded-2xl border border-border bg-surface p-6">
           {error && (

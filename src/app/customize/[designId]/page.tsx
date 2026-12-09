@@ -6,8 +6,6 @@ import { useParams } from "next/navigation";
 import { api } from "@/lib/client-api";
 import { ghs } from "@/lib/format";
 import type { ColourCombination, Customization, Entitlement, Palette, Pattern } from "@/lib/types";
-import DemoBanner from "@/components/DemoBanner";
-import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
 import StatusPill from "@/components/StatusPill";
 import PatternPreview from "@/components/customizer/PatternPreview";
@@ -337,29 +335,19 @@ export default function StudioPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      <DemoBanner />
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo width={68} />
-            <span className="font-display text-lg font-bold">Kwadat Kente Gallery</span>
-          </Link>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
-            <Link href="/customize">Design gallery</Link>
-            <Link href="/book">Book a consultation</Link>
-            <Link href="/dashboard">My dashboard</Link>
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <Link href="/customize" className="text-muted underline">← All designs</Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/book" className="text-accent-deep underline">Book a consultation</Link>
+            <Link href="/dashboard" className="text-accent-deep underline">My dashboard</Link>
             {signedIn ? (
               <span className="text-muted">Signed in as {me?.customer.name}</span>
             ) : (
               <Link href="/auth/login" className="rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink">Sign in</Link>
             )}
-          </nav>
+          </div>
         </div>
-        <div className="kente-strip kente-strip-top" aria-hidden="true" />
-      </header>
-
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <Link href="/customize" className="text-sm text-muted underline">← All designs</Link>
         <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="eyebrow">Design studio</p>
