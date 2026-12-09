@@ -197,7 +197,7 @@ screenshots reviewed by eye in `sample/fix2-*.png`.
 
 ## Repo / deploy
 
-**Pushed to GitHub:** https://github.com/darrendoyle933-cyber/kwadat-kente-gallery (`main`, latest commit `4b069004` — customizer links + public-chrome-only fix). **Vercel connected** (team "darrendoyle933-cyber's projects", project `kwadat-kente-gallery`, ID `prj_OsA77QOKhs6xTHarYgmGZJOXsV1Y`).
+**Pushed to GitHub:** https://github.com/darrendoyle933-cyber/kwadat-kente-gallery (`main`, latest commit `e560f6fc` — README records fix 1+2 and the new production deployment; code commit `4b069004`). **Vercel connected** (team "darrendoyle933-cyber's projects", project `kwadat-kente-gallery`, ID `prj_OsA77QOKhs6xTHarYgmGZJOXsV1Y`).
 
 **LIVE (redeployed 9 Dec 2026, production):** https://kwadat-kente-gallery-darrendoyle933-cyber.vercel.app (deployment `dpl_C63CgW1p4LbXUHBYt3TQx933vXQK`, READY; production alias assigned to it from the previous deployment `dpl_DHRRBS1yNcSDSiwYsVc4xsiqykYj`). Public: `/`; admin: `/admin`; customer dashboard: `/dashboard`; guest order lookup: `/customer`. `ssoProtection` and `passwordProtection` are OFF (no login wall on public pages). Demo logins — password `kwadat-demo-2026` for all: admin `super@kwadat.local`; customer `abena@demo.local` (also kwame@, ama@, yaw@, efua@, kofi@demo.local); guest lookup `KK-2026-000003` + `adwoa.frimpong@gmail.com`.
 
