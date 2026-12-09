@@ -6,19 +6,20 @@ import { usePathname } from "next/navigation";
 import type { Customization, Entitlement, Pattern } from "@/lib/types";
 import StatCard, { StatusBadge } from "@/components/admin/StatCard";
 import { AdminIcon } from "@/components/admin/AdminMobileNav";
-import { SidebarDropdown, SidebarGroup } from "@/components/SidebarNav";
+import { SidebarGroup } from "@/components/SidebarNav";
 
 /**
  * Dashboard shell for the customization studio (/customize and
  * /customize/[designId]) — same design system as the admin dashboard
  * (DASHBOARD-DESIGN-WORKFLOW.md, Kwadat FigCraft tokens, §2 type scale,
- * §3 plain icon sidebar). The public header/footer stay on these pages
- * (SiteChrome) — this shell is the dashboard INSIDE the studio, below
- * the public header. It is NOT a second header: no <header> element here.
+ * §3 plain icon sidebar). The studio is a dashboard like admin/customer:
+ * NO public header, footer or demo banner (SiteChrome renders the studio
+ * bare) — this shell is the whole chrome: slim sticky content header,
+ * sidebar, bottom bar. It is NOT a second header: no <header> element here.
  *
  * Desktop (≥768px): 224px sidebar + main area.
- * Mobile (<768px): no sidebar — a fixed bottom bar (Designs / My work /
- * View site) opening bottom sheets with the same links.
+ * Mobile (<768px): no sidebar — a fixed bottom bar (Designs / My work)
+ * opening bottom sheets with the same links.
  */
 
 function PencilIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
@@ -40,13 +41,6 @@ function entitlementTone(status: string | null): "gold" | "green" | "red" | "war
   if (["used", "expired", "revoked"].includes(status)) return "red";
   return "gold";
 }
-
-const VIEW_SITE: { href: string; label: string; icon: string }[] = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/shop", label: "Shop", icon: "shop" },
-  { href: "/dashboard", label: "Customer dashboard", icon: "overview" },
-  { href: "/customer", label: "Guest order lookup", icon: "guest" },
-];
 
 function PatternSwatch({ pattern, className = "h-3.5 w-3.5" }: { pattern: Pattern; className?: string }) {
   const colour = pattern.regions[0]?.defaultColour ?? "#C9A227";
@@ -116,12 +110,13 @@ export default function StudioShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [sheet, setSheet] = useState<"designs" | "work" | "site" | null>(null);
+  const [sheet, setSheet] = useState<"designs" | "work" | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Fixed content header: the public header above this shell is sticky
-  // (z-40), so this bar sticks just below it. Its height differs between
-  // desktop and phone, so measure it at runtime instead of hard-coding.
+  // Fixed content header: it sticks to the top of the viewport (there is
+  // no public header above this shell any more — the studio is a dashboard).
+  // Kept as a measured offset for safety: if a <header> ever appears above
+  // it again, the bar sticks just below it instead of under it.
   const [headerOffset, setHeaderOffset] = useState(0);
   useEffect(() => {
     const header = document.querySelector("header");
@@ -225,16 +220,6 @@ export default function StudioShell({
             Book a consultation
           </SidebarLink>
         </SidebarGroup>
-
-        <SidebarDropdown
-          label="View site"
-          icon={<AdminIcon name="home" className="h-3.5 w-3.5" />}
-          items={VIEW_SITE.map((l) => ({
-            href: l.href,
-            label: l.label,
-            icon: <AdminIcon name={l.icon} className="h-3.5 w-3.5" />,
-          }))}
-        />
       </nav>
 
       {/* Plain-text tip area under a divider (workflow §3 — no card-style blocks). */}
@@ -274,8 +259,8 @@ export default function StudioShell({
           {sidebar}
         </aside>
         <div className="min-w-0 flex-1">
-          {/* Fixed content header: sticks just below the sticky public header
-              (measured at runtime — its height differs on phone/desktop). */}
+          {/* Fixed content header: sticks to the top of the viewport
+              (measured offset is 0 while no <header> sits above it). */}
           <div
             className="sticky z-30 border-b border-border bg-surface/90 backdrop-blur"
             style={{ top: headerOffset }}
@@ -303,18 +288,21 @@ export default function StudioShell({
                 StatCards below are too tall on a phone (values wrap). */}
             <div className="mb-3 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-surface px-2 py-2 md:hidden" aria-label="Studio status">
               {[
-                { label: "Customization", value: entStatus ? statusLabel(entStatus) : "Guest" },
-                { label: "Session", value: sessionValue },
-                { label: "Signed in", value: signedInName ?? "Guest" },
+                { label: "Customization", value: entStatus ? statusLabel(entStatus) : "Guest", icon: <AdminIcon name="customizations" className="h-3 w-3" /> },
+                { label: "Session", value: sessionValue, icon: <AdminIcon name="design" className="h-3 w-3" /> },
+                { label: "Signed in", value: signedInName ?? "Guest", icon: <AdminIcon name="customers" className="h-3 w-3" /> },
               ].map((s) => (
                 <div key={s.label} className="min-w-0 px-2" title={s.value}>
-                  <p className="truncate text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">{s.label}</p>
+                  <p className="flex items-center gap-1 truncate text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
+                    <span className="shrink-0 text-accent-deep" aria-hidden="true">{s.icon}</span>
+                    <span className="truncate">{s.label}</span>
+                  </p>
                   <p className="mt-0.5 truncate text-[13px] font-semibold">{s.value}</p>
                 </div>
               ))}
             </div>
             {/* Status cards — entitlement, session, signed-in user (dashboard §4 summary style).
-                Numbers only: the sub-lines are dropped so the overview fits one viewport. */}
+                Icons + numbers only: the sub-lines are dropped so the overview fits one viewport. */}
             <div className="mb-4 hidden grid-cols-3 gap-3 md:grid">
               <StatCard
                 compact
@@ -322,6 +310,7 @@ export default function StudioShell({
                 href={signedIn ? "/dashboard" : "/auth/login"}
                 title="Customization"
                 value={entStatus ? statusLabel(entStatus) : "Guest"}
+                icon={<AdminIcon name="customizations" className="h-3.5 w-3.5" />}
               />
               <StatCard
                 compact
@@ -329,6 +318,7 @@ export default function StudioShell({
                 href={currentSession ? `/customize/${currentSession.patternId}` : "/customize"}
                 title="Session"
                 value={sessionValue}
+                icon={<AdminIcon name="design" className="h-3.5 w-3.5" />}
               />
               <StatCard
                 compact
@@ -336,6 +326,7 @@ export default function StudioShell({
                 href={signedIn ? "/dashboard" : "/auth/login"}
                 title="Signed in"
                 value={signedInName ?? "Guest"}
+                icon={<AdminIcon name="customers" className="h-3.5 w-3.5" />}
               />
             </div>
             {children}
@@ -343,7 +334,7 @@ export default function StudioShell({
         </div>
       </div>
 
-      {/* Mobile: no sidebar — fixed bottom bar (Designs / My work / View site)
+      {/* Mobile: no sidebar — fixed bottom bar (Designs / My work)
           opening bottom sheets with the same links. */}
       <nav
         aria-label="Studio"
@@ -354,7 +345,6 @@ export default function StudioShell({
             [
               { id: "designs" as const, label: "Designs", icon: <AdminIcon name="overview" className="h-6 w-6" /> },
               { id: "work" as const, label: "My work", icon: <PencilIcon className="h-6 w-6" /> },
-              { id: "site" as const, label: "View site", icon: <AdminIcon name="home" className="h-6 w-6" /> },
             ]
           ).map((t) => (
             <button
@@ -380,12 +370,12 @@ export default function StudioShell({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={sheet === "designs" ? "Choose a design" : sheet === "work" ? "My work" : "View site"}
+            aria-label={sheet === "designs" ? "Choose a design" : "My work"}
             className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-y-auto rounded-t-[20px] bg-surface pb-[env(safe-area-inset-bottom)] shadow-xl"
           >
             <div className="sticky top-0 flex items-center justify-between border-b border-border bg-surface px-4 py-3">
               <h2 className="font-display text-lg font-bold">
-                {sheet === "designs" ? "Choose a design" : sheet === "work" ? "My work" : "View site"}
+                {sheet === "designs" ? "Choose a design" : "My work"}
               </h2>
               <button
                 ref={closeRef}
@@ -465,19 +455,6 @@ export default function StudioShell({
                       </Link>
                     </li>
                   )}
-                </ul>
-              )}
-              {sheet === "site" && (
-                <ul className="divide-y divide-border rounded-2xl border border-border bg-bg">
-                  {VIEW_SITE.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} onClick={() => setSheet(null)} className="flex min-h-[52px] items-center gap-3 px-4 py-2 text-[13px] font-medium">
-                        <AdminIcon name={l.icon} className="h-5 w-5 text-accent-deep" />
-                        {l.label}
-                        <span className="ml-auto text-muted" aria-hidden="true">›</span>
-                      </Link>
-                    </li>
-                  ))}
                 </ul>
               )}
             </div>

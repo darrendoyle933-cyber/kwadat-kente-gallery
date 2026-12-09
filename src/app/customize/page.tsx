@@ -67,11 +67,11 @@ export default function CustomizeGalleryPage() {
         {greetingFor()}
         {signedInName ? `, ${signedInName.split(" ")[0]}` : ""} · {longDate()}
       </p>
-      <h1 className="mt-0.5 font-display text-xl font-bold leading-tight">Choose a design to make your own</h1>
+      <h1 className="mt-0.5 font-display text-xl font-bold leading-tight">Choose a design</h1>
       {!signedIn && (
         <p className="mt-3 rounded-2xl border border-accent/50 bg-surface-warm px-4 py-2 text-[13px]">
-          Guests can preview free —{" "}
-          <Link href="/auth/register" className="font-semibold text-accent-deep underline">register to save and submit a design →</Link>
+          Guests preview free —{" "}
+          <Link href="/auth/register" className="font-semibold text-accent-deep underline">register to save →</Link>
         </p>
       )}
 

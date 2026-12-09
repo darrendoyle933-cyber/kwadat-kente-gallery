@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/client-api";
-import Logo from "@/components/Logo";
+import AuthSplit from "@/components/AuthSplit";
 import { toast } from "@/components/Toast";
 
 export default function RegisterPage() {
@@ -37,18 +37,11 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto max-w-md px-4 py-10">
-        <div className="flex flex-col items-center text-center">
-          <Logo width={120} />
-          <h1 className="mt-4 font-display text-3xl font-bold">Create your account</h1>
-          <p className="mt-2 text-sm text-muted">
-            Register to order, book consultations and customize your own kente. Guests can purchase
-            without an account, but customization needs a registered account.
-          </p>
-        </div>
-
-        <form onSubmit={submit} className="mt-8 rounded-2xl border border-border bg-surface p-6">
+    <AuthSplit
+      title="Create your account"
+      subtitle="Register to order, book consultations and customize your own kente. Guests can purchase without an account, but customization needs a registered account."
+    >
+      <form onSubmit={submit} className="rounded-2xl border border-border bg-surface p-6">
           {error && (
             <p className="mb-4 rounded-xl border border-accent-deep/30 bg-accent-deep/5 px-4 py-3 text-sm text-accent-deep" role="alert">
               {error}
@@ -87,7 +80,6 @@ export default function RegisterPage() {
           starts as “not activated” until the access payment is verified. Demo — prices, payments and
           data are placeholders.
         </p>
-      </div>
-    </main>
+    </AuthSplit>
   );
 }

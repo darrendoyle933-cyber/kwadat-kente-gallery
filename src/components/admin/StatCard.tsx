@@ -96,6 +96,7 @@ export default function StatCard({
   delta,
   accent = false,
   tone = "warm",
+  icon,
 }: {
   href: string;
   title: string;
@@ -108,6 +109,9 @@ export default function StatCard({
   accent?: boolean;
   /** Pastel tint for the compact card (one tint per KPI). */
   tone?: keyof typeof CARD_TONES;
+  /** Small 14px stroke icon shown before the title — icons carry the
+   * overview alongside the numbers (Darren, Dec 2026). */
+  icon?: ReactNode;
 }) {
   if (compact) {
     return (
@@ -118,7 +122,10 @@ export default function StatCard({
         }`}
       >
         <p className="flex items-start justify-between gap-2 text-[13px] font-semibold text-muted">
-          <span>{title}</span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            {icon ? <span className="shrink-0 text-accent-deep" aria-hidden="true">{icon}</span> : null}
+            <span className="truncate">{title}</span>
+          </span>
           {delta ? <DeltaChip delta={delta} /> : null}
         </p>
         <p className="tnum mt-1 font-display text-xl font-bold leading-tight">{value}</p>
@@ -133,7 +140,10 @@ export default function StatCard({
   return (
     <Link href={href} className={`${cardCls} block transition hover:-translate-y-px hover:border-accent/60 hover:shadow-[0_4px_12px_rgba(20,18,16,0.08)]`}>
       <p className="flex items-start justify-between gap-2 text-[13px] font-semibold text-muted">
-        <span>{title}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          {icon ? <span className="shrink-0 text-accent-deep" aria-hidden="true">{icon}</span> : null}
+          <span className="truncate">{title}</span>
+        </span>
         {delta ? <DeltaChip delta={delta} /> : null}
       </p>
       <p className="tnum mt-1 font-display text-xl font-bold leading-tight">{value}</p>
@@ -165,12 +175,15 @@ export function PageHead({ title, intro, eyebrow = "Admin dashboard", children }
 }
 
 /** Small-caps section label for card headers (Linear-style hierarchy from type, not boxes). */
-export function SectionHead({ label, title, action }: { label: string; title: string; action?: ReactNode }) {
+export function SectionHead({ label, title, action, icon }: { label: string; title: string; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="mb-2 flex items-center justify-between gap-2">
       <div className="min-w-0">
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
-        <h2 className="truncate text-[13px] font-semibold leading-tight">{title}</h2>
+        <h2 className="flex items-center gap-1.5 truncate text-[13px] font-semibold leading-tight">
+          {icon ? <span className="shrink-0 text-accent-deep" aria-hidden="true">{icon}</span> : null}
+          <span className="truncate">{title}</span>
+        </h2>
       </div>
       {action ? <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">{action}</div> : null}
     </div>

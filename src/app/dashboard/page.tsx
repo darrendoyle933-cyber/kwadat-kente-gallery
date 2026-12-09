@@ -20,7 +20,7 @@ import Logo from "@/components/Logo";
 import { toast } from "@/components/Toast";
 import StatusPill from "@/components/StatusPill";
 import PatternPreview from "@/components/customizer/PatternPreview";
-import { SidebarDropdown, SidebarGroup } from "@/components/SidebarNav";
+import { SidebarGroup } from "@/components/SidebarNav";
 import { CIcon } from "@/components/CustomerMobileNav";
 import { greetingFor, longDate } from "@/lib/greeting";
 import { cardCls, Badge } from "@/components/admin/StatCard";
@@ -334,18 +334,6 @@ export default function DashboardPage() {
                 })}
               </SidebarGroup>
             ))}
-            <SidebarDropdown
-              label="View site"
-              icon={<CIcon name="overview" className="h-3.5 w-3.5" />}
-              items={[
-                { href: "/", label: "Home" },
-                { href: "/shop", label: "Shop the collections" },
-                { href: "/customize", label: "Customize studio" },
-                { href: "/book", label: "Book a consultation" },
-                { href: "/customer", label: "Track a guest order" },
-                { href: "/contact", label: "Contact the gallery" },
-              ]}
-            />
           </nav>
           <div className="mt-auto border-t border-border pt-3">
             <p className="flex items-center gap-2 text-[13px] font-semibold">
@@ -387,20 +375,17 @@ export default function DashboardPage() {
             <h1 className="mt-0.5 font-display text-xl font-bold leading-tight">
               {greetingFor()}, {firstName}
             </h1>
-            <p className="mt-0.5 text-[13px] text-muted">
-              {longDate()}<span className="hidden sm:inline"> · {me.customer.email} · {me.customer.phone}</span>
-            </p>
+            <p className="mt-0.5 text-[13px] text-muted">{longDate()}</p>
           </div>
         </div>
 
-        {/* Status strip — always visible. On a phone only the entitlement pill
-            shows; the request + id details live on their own tabs. */}
+        {/* Status strip — entitlement pill + id only. Numbers and pills do the work. */}
         <section className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-2 text-[13px]" aria-label="Customization status">
-          <span className="font-semibold">Customization:</span>
+          <CIcon name="customizations" className="h-3.5 w-3.5 shrink-0 text-accent-deep" />
           {entitlement ? (
             <>
               <StatusPill status={entitlement.status} />
-              <span className="hidden text-muted sm:inline">{entitlement.id} · {entitlement.pathway}</span>
+              <span className="hidden text-muted sm:inline">{entitlement.id}</span>
               {entitlement.status === "not-activated" && (
                 <span className="font-semibold text-accent-deep">Payment required — open a design in the studio to pay the access fee.</span>
               )}
@@ -411,11 +396,10 @@ export default function DashboardPage() {
           {latestRequest && (
             <span className="hidden items-center gap-3 sm:inline-flex">
               <span className="text-muted">|</span>
-              <span>Additional request:</span>
               <StatusPill status={latestRequest.status} />
             </span>
           )}
-          {unread > 0 && <span className="ml-auto text-muted">{unread} unread notification{unread === 1 ? "" : "s"}</span>}
+          {unread > 0 && <span className="ml-auto text-muted">{unread} unread</span>}
         </section>
 
         {error && (
@@ -425,14 +409,14 @@ export default function DashboardPage() {
         <div className="mt-4">
           {tab === "overview" && (
             <section>
-              {/* KPI cards — only the important counts (workflow §4). Each opens its tab. */}
+              {/* KPI cards — only the important counts (workflow §4). Icons + numbers carry the page. */}
               <div className="grid grid-cols-3 gap-3 lg:grid-cols-5">
                 {[
-                  { label: "Orders", value: me.stats.orders, tone: "bg-accent/10 border-accent/30", tab: "orders" as TabId },
-                  { label: "Active orders", value: me.stats.activeOrders, tone: "bg-green/10 border-green/30", tab: "orders" as TabId },
-                  { label: "Consultations", value: me.stats.consultations, tone: "bg-accent/10 border-accent/30", tab: "consultations" as TabId },
-                  { label: "Customizations", value: me.stats.customizations, tone: "bg-green/10 border-green/30", tab: "customizations" as TabId },
-                  { label: "Notifications", value: me.stats.unreadNotifications, tone: "bg-danger/10 border-danger/30", tab: "notifications" as TabId },
+                  { label: "Orders", value: me.stats.orders, tone: "bg-accent/10 border-accent/30", tab: "orders" as TabId, icon: "orders" },
+                  { label: "Active orders", value: me.stats.activeOrders, tone: "bg-green/10 border-green/30", tab: "orders" as TabId, icon: "orders" },
+                  { label: "Consultations", value: me.stats.consultations, tone: "bg-accent/10 border-accent/30", tab: "consultations" as TabId, icon: "consultations" },
+                  { label: "Customizations", value: me.stats.customizations, tone: "bg-green/10 border-green/30", tab: "customizations" as TabId, icon: "customizations" },
+                  { label: "Notifications", value: me.stats.unreadNotifications, tone: "bg-danger/10 border-danger/30", tab: "notifications" as TabId, icon: "notifications" },
                 ].map((s) => (
                   <button
                     key={s.label}
@@ -440,7 +424,10 @@ export default function DashboardPage() {
                     onClick={() => setTab(s.tab)}
                     className={`rounded-2xl border p-2.5 text-left shadow-[0_1px_2px_rgba(20,18,16,0.05)] transition hover:-translate-y-px ${s.tone}`}
                   >
-                    <p className="truncate text-[13px] font-semibold text-muted">{s.label}</p>
+                    <p className="flex items-center gap-1.5 truncate text-[13px] font-semibold text-muted">
+                      <span className="shrink-0 text-accent-deep" aria-hidden="true"><CIcon name={s.icon} className="h-3.5 w-3.5" /></span>
+                      <span className="truncate">{s.label}</span>
+                    </p>
                     <p className="tnum mt-1 font-display text-xl font-bold leading-tight tabular-nums">{s.value}</p>
                   </button>
                 ))}
@@ -448,7 +435,10 @@ export default function DashboardPage() {
 
               {/* One compact chart — monthly orders, real data only (workflow §4). */}
               <div className={`mt-3 ${cardCls}`}>
-                <h2 className="text-[13px] font-semibold leading-tight">Orders by month</h2>
+                <h2 className="flex items-center gap-1.5 text-[13px] font-semibold leading-tight">
+                  <span className="shrink-0 text-accent-deep" aria-hidden="true"><CIcon name="orders" className="h-3.5 w-3.5" /></span>
+                  Orders by month
+                </h2>
                 {monthlyOrders.length === 0 ? (
                   <p className="mt-2 text-[13px] text-muted">No orders yet.</p>
                 ) : (
@@ -472,7 +462,10 @@ export default function DashboardPage() {
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Next up</p>
-                      <h2 className="mt-0.5 text-[13px] font-semibold leading-tight">Things to do</h2>
+                      <h2 className="mt-0.5 flex items-center gap-1.5 text-[13px] font-semibold leading-tight">
+                        <span className="shrink-0 text-accent-deep" aria-hidden="true"><CIcon name="notifications" className="h-3.5 w-3.5" /></span>
+                        Things to do
+                      </h2>
                     </div>
                     {nextUp[0].href ? (
                       <Link href={nextUp[0].href} className="whitespace-nowrap text-xs font-semibold text-accent-deep underline">View all →</Link>

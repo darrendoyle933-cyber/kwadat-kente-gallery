@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/client-api";
-import Logo from "@/components/Logo";
+import AuthSplit from "@/components/AuthSplit";
 
 export default function ForgotPage() {
   const [email, setEmail] = useState("");
@@ -30,17 +30,11 @@ export default function ForgotPage() {
   }
 
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto max-w-md px-4 py-10">
-        <div className="flex flex-col items-center text-center">
-          <Logo width={120} />
-          <h1 className="mt-4 font-display text-3xl font-bold">Forgot your password?</h1>
-          <p className="mt-2 text-sm text-muted">
-            Enter the email on your account and we will give you a reset token.
-          </p>
-        </div>
-
-        <form onSubmit={submit} className="mt-8 rounded-2xl border border-border bg-surface p-6">
+    <AuthSplit
+      title="Forgot your password?"
+      subtitle="Enter the email on your account and we will give you a reset token."
+    >
+      <form onSubmit={submit} className="rounded-2xl border border-border bg-surface p-6">
           {error && (
             <p className="mb-4 rounded-xl border border-accent-deep/30 bg-accent-deep/5 px-4 py-3 text-sm text-accent-deep" role="alert">
               {error}
@@ -83,7 +77,6 @@ export default function ForgotPage() {
         <p className="mt-6 text-center text-sm text-muted">
           Remembered it? <Link href="/auth/login" className="underline">Back to sign in</Link>
         </p>
-      </div>
-    </main>
+    </AuthSplit>
   );
 }

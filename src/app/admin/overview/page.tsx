@@ -5,6 +5,7 @@ import Link from "next/link";
 import { api } from "@/lib/client-api";
 import { fmtDateShort, ghs } from "@/lib/format";
 import StatCard, { Badge, DemoBanner, ErrorNote, SectionHead, cardCls, type Delta } from "@/components/admin/StatCard";
+import { AdminIcon } from "@/components/admin/AdminMobileNav";
 import { greetingFor, longDate } from "@/lib/greeting";
 
 type Cards = {
@@ -41,6 +42,22 @@ const KIND_TONE: Record<string, string> = {
   order: "green",
   registration: "green",
 };
+/** Icon per queue kind — icons carry the rows alongside the numbers. */
+const KIND_ICON: Record<string, string> = {
+  booking: "consultations",
+  request: "customizations",
+  payment: "payments",
+  order: "orders",
+  registration: "customers",
+};
+/** Short queue label: kind + shortened ref (e.g. "Booking BK-…0006").
+ * Full title stays in the link's title attribute. */
+function shortQueueTitle(q: FeedItem): string {
+  if (q.kind === "request") return "Additional request";
+  const ref = q.ref ?? "";
+  const short = ref.length > 4 ? `…${ref.slice(-4)}` : ref;
+  return `${KIND_LABEL[q.kind] ?? q.kind} ${short}`.trim();
+}
 
 /** Honest month-over-month change: last month in the seed vs the one before it.
  * Only ever computed from the demo data — never invented. */
@@ -95,18 +112,21 @@ export default function AdminOverviewPage() {
         <DemoBanner />
       </div>
 
-      {/* KPI cards — only the key stats (workflow §4). Numbers only; the rest live on their own pages. */}
+      {/* KPI cards — only the key stats (workflow §4). Icons + numbers carry the page. */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard compact tone="red" href="/admin/orders" title="Total sales" value={ghs(c.totalSales)} delta={revenueDelta} accent />
-        <StatCard compact tone="green" href="/admin/orders" title="Total orders" value={String(c.totalOrders)} delta={ordersDelta} />
-        <StatCard compact tone="gold" href="/admin/customers" title="Registered customers" value={String(c.registeredCustomers)} />
-        <StatCard compact tone="warm" href="/admin/payments" title="Payments" value={String(c.successfulPayments)} />
+        <StatCard compact tone="red" href="/admin/orders" title="Total sales" value={ghs(c.totalSales)} delta={revenueDelta} accent icon={<AdminIcon name="sales" className="h-3.5 w-3.5" />} />
+        <StatCard compact tone="green" href="/admin/orders" title="Total orders" value={String(c.totalOrders)} delta={ordersDelta} icon={<AdminIcon name="orders" className="h-3.5 w-3.5" />} />
+        <StatCard compact tone="gold" href="/admin/customers" title="Registered customers" value={String(c.registeredCustomers)} icon={<AdminIcon name="customers" className="h-3.5 w-3.5" />} />
+        <StatCard compact tone="warm" href="/admin/payments" title="Payments" value={String(c.successfulPayments)} icon={<AdminIcon name="payments" className="h-3.5 w-3.5" />} />
       </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-12">
         <div className={`${cardCls} min-w-0 lg:col-span-7`}>
           <div className="mb-2 flex items-end justify-between gap-2">
-            <h2 className="font-display text-[17px] font-bold leading-tight">Orders &amp; revenue</h2>
+            <h2 className="flex items-center gap-1.5 font-display text-[17px] font-bold leading-tight">
+              <span className="shrink-0 text-accent-deep" aria-hidden="true"><AdminIcon name="reports" className="h-3.5 w-3.5" /></span>
+              Orders &amp; revenue
+            </h2>
             <p className="flex shrink-0 items-center gap-3 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-[3px] bg-accent" /> Revenue</span>
               <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-[3px] bg-green" /> Orders</span>
@@ -135,6 +155,7 @@ export default function AdminOverviewPage() {
           <SectionHead
             label="Needs attention"
             title="Action queue"
+            icon={<AdminIcon name="audit" className="h-3.5 w-3.5" />}
             action={
               <span className="flex items-center gap-2">
                 {data.queue.length > 0 && (
@@ -165,8 +186,9 @@ export default function AdminOverviewPage() {
                   {data.queue.slice(0, 3).map((q) => (
                     <tr key={`${q.kind}-${q.id}`}>
                       <td className="px-2 py-1.5 align-top text-xs">
-                        <Link href={QUEUE_HREF[q.kind] ?? "/admin/overview"} className="block truncate text-[13px] font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={`${q.title} — ${q.detail}`}>
-                          {q.title}
+                        <Link href={QUEUE_HREF[q.kind] ?? "/admin/overview"} className="flex items-center gap-1.5 text-[13px] font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={`${q.title} — ${q.detail}`}>
+                          <span className="shrink-0 text-accent-deep" aria-hidden="true"><AdminIcon name={KIND_ICON[q.kind] ?? "overview"} className="h-3.5 w-3.5" /></span>
+                          <span className="min-w-0 truncate">{shortQueueTitle(q)}</span>
                         </Link>
                       </td>
                       <td className="px-2 py-1.5 align-top text-xs">

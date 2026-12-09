@@ -10,7 +10,7 @@ import Link from "next/link";
  * - SidebarGroup: a collapsible menu group (Main / Manage / System …).
  *   The group holding the active page is forced open; the rest start
  *   closed so the full menu fits without scrolling the sidebar.
- * - SidebarDropdown: a link group (e.g. "View site") whose links tuck
+ * - SidebarDropdown: a link group (e.g. "All sections") whose links tuck
  *   into an inline-expanding panel under a button, so long link lists
  *   never spill out of the sidebar or the viewport. Opens/closes via
  *   the button and Escape, and closes on an outside click.

@@ -15,12 +15,13 @@ import ToastHost from "./Toast";
  * - /dashboard — customer shell (slim topbar + bottom tabs)
  * - /customer — guest lookup shell (slim topbar)
  * - /auth/* — standalone logo + centred card
+ * - /customize/* — studio dashboard shell (StudioShell slim topbar +
+ *   sidebar + bottom bar). No public header, no public footer, no demo
+ *   banner: the studio is a dashboard like admin/customer (Darren,
+ *   Dec 2026). The public Customize links elsewhere (header nav, shop
+ *   banner, product CTA) stay — they are on other public pages.
  * The admin login page is self-contained (logo + card) and needs no public
  * chrome either.
- * The customization studio is a dashboard too: it keeps the public header
- * (so the site stays reachable) but drops the public footer — the studio
- * sidebar carries the same links, and the footer would push the studio
- * overview past one viewport height (Darren's no-scroll rule).
  */
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -31,21 +32,12 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     pathname.startsWith("/dashboard/") ||
     pathname === "/customer" ||
     pathname.startsWith("/customer/") ||
+    pathname === "/customize" ||
+    pathname.startsWith("/customize/") ||
     pathname.startsWith("/auth/");
   if (isApp) {
     return (
       <>
-        {children}
-        <ToastHost />
-      </>
-    );
-  }
-  const isStudio = pathname === "/customize" || pathname.startsWith("/customize/");
-  if (isStudio) {
-    return (
-      <>
-        <DemoBanner />
-        <Header />
         {children}
         <ToastHost />
       </>

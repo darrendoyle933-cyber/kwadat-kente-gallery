@@ -35,6 +35,8 @@ export function AdminIcon({ name, className = "h-5 w-5" }: { name: string; class
       return (<svg {...common}><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z" /><path d="M4 8l8 4 8-4M12 12v8" /></svg>);
     case "payments":
       return (<svg {...common}><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></svg>);
+    case "sales":
+      return (<svg {...common}><rect x="3" y="7" width="18" height="10" rx="2" /><circle cx="12" cy="12" r="2.6" /><path d="M6.4 9.6h.01M17.6 14.4h.01" /></svg>);
     case "design":
       return (<svg {...common}><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>);
     case "reports":
@@ -80,22 +82,9 @@ const SIDEBAR_GROUPS: { label: string; modules: AdminModule[] }[] = [
   { label: "System", modules: ["design", "reports", "settings", "audit"] },
 ];
 
-/** Public pages, reachable from the dashboard so there are no dead ends:
- *  every admin can jump to the shop, the studio, bookings and the customer
- *  views without leaving the admin session behind. */
-export const SITE_LINKS: { href: string; label: string; icon: string }[] = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/shop", label: "Shop", icon: "shop" },
-  { href: "/customize", label: "Customize studio", icon: "customizations" },
-  { href: "/book", label: "Book a consultation", icon: "consultations" },
-  { href: "/dashboard", label: "Customer dashboard", icon: "overview" },
-  { href: "/customer", label: "Guest order lookup", icon: "guest" },
-];
-
 /** Desktop sidebar navigation: COLLAPSIBLE grouped sections (design system:
  *  the full menu fits without scrolling the sidebar). The group holding the
- *  active page stays open; the rest start closed. "View site" is a dropdown
- *  so its six links tuck away instead of spilling out. */
+ *  active page stays open; the rest start closed. */
 export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
   const pathname = usePathname();
   const byModule = new Map(items.map((i) => [i.module, i]));
@@ -129,15 +118,6 @@ export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
           </SidebarGroup>
         );
       })}
-      <SidebarDropdown
-        label="View site"
-        icon={<AdminIcon name="home" className="h-3.5 w-3.5" />}
-        items={SITE_LINKS.map((l) => ({
-          href: l.href,
-          label: l.label,
-          icon: <AdminIcon name={l.icon} className="h-3.5 w-3.5" />,
-        }))}
-      />
     </nav>
   );
 }
@@ -272,18 +252,6 @@ export function AdminBottomNav({ items }: { items: AdminNavItem[] }) {
                 />
               </div>
             )}
-            <div className="px-4 pb-6">
-              <SidebarDropdown
-                label="View site"
-                icon={<AdminIcon name="home" className="h-3.5 w-3.5" />}
-                onNavigate={() => setMoreOpen(false)}
-                items={SITE_LINKS.map((l) => ({
-                  href: l.href,
-                  label: l.label,
-                  icon: <AdminIcon name={l.icon} className="h-3.5 w-3.5" />,
-                }))}
-              />
-            </div>
           </div>
         </div>
       )}

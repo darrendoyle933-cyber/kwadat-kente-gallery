@@ -5,7 +5,6 @@
  * notifications), so nothing is a dead end on a phone. */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { SidebarDropdown } from "@/components/SidebarNav";
 
 type TabId = "overview" | "profile" | "orders" | "consultations" | "customizations" | "designs" | "requests" | "payments" | "notifications";
 
@@ -163,20 +162,6 @@ export default function CustomerMobileNav({
                 </li>
               ))}
             </ul>
-            <div className="px-4 pb-2">
-              <SidebarDropdown
-                label="Visit the gallery"
-                onNavigate={() => setMoreOpen(false)}
-                items={[
-                  { href: "/", label: "Home" },
-                  { href: "/shop", label: "Shop the collections" },
-                  { href: "/customize", label: "Customize studio" },
-                  { href: "/book", label: "Book a consultation" },
-                  { href: "/customer", label: "Track a guest order" },
-                  { href: "/contact", label: "Contact the gallery" },
-                ]}
-              />
-            </div>
             <div className="px-4 pb-6">
               <button
                 type="button"

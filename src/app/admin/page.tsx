@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Logo from "@/components/Logo";
+import AuthSplit from "@/components/AuthSplit";
 import { api } from "@/lib/client-api";
 import { toast } from "@/components/Toast";
 import { btnPrimary, inputCls, labelCls } from "@/components/admin/StatCard";
@@ -75,16 +75,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-bg px-4 py-10">
-      <div className="w-full max-w-md">
-        <div className="kente-strip kente-strip-top rounded-t-2xl" aria-hidden="true" />
-        <div className="rounded-b-2xl border border-t-0 border-border bg-surface p-6 shadow-sm sm:p-8">
-          <div className="mb-6 flex justify-center">
-            <Logo width={180} />
-          </div>
-          <h1 className="text-center font-display text-2xl font-bold">Admin sign-in</h1>
-          <p className="mt-1 text-center text-[13px] text-muted">Kwadat Kente Gallery — staff only.</p>
-          <form onSubmit={onSubmit} className="mt-6 space-y-4">
+    <AuthSplit title="Admin sign-in" subtitle="Kwadat Kente Gallery — staff only.">
+      <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+        <form onSubmit={onSubmit} className="space-y-4">
             <div>
               <label htmlFor="admin-email" className={labelCls}>
                 Email
@@ -140,8 +133,7 @@ export default function AdminLoginPage() {
             </ul>
           </div>
           <p className="mt-4 text-center text-xs text-muted">Demo — prices, payments and data are placeholders.</p>
-        </div>
       </div>
-    </main>
+    </AuthSplit>
   );
 }

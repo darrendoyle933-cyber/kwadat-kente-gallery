@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/client-api";
-import Logo from "@/components/Logo";
+import AuthSplit from "@/components/AuthSplit";
 import { toast } from "@/components/Toast";
 
 function ResetForm() {
@@ -52,7 +52,7 @@ function ResetForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 rounded-2xl border border-border bg-surface p-6">
+    <form onSubmit={submit} className="rounded-2xl border border-border bg-surface p-6">
       {error && (
         <p className="mb-4 rounded-xl border border-accent-deep/30 bg-accent-deep/5 px-4 py-3 text-sm text-accent-deep" role="alert">
           {error}
@@ -82,19 +82,13 @@ function ResetForm() {
 
 export default function ResetPage() {
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto max-w-md px-4 py-10">
-        <div className="flex flex-col items-center text-center">
-          <Logo width={120} />
-          <h1 className="mt-4 font-display text-3xl font-bold">Reset your password</h1>
-          <p className="mt-2 text-sm text-muted">
-            Paste the token from the forgot-password page, then choose a new password.
-          </p>
-        </div>
-        <Suspense fallback={<p className="mt-8 text-center text-muted">Loading…</p>}>
-          <ResetForm />
-        </Suspense>
-      </div>
-    </main>
+    <AuthSplit
+      title="Reset your password"
+      subtitle="Paste the token from the forgot-password page, then choose a new password."
+    >
+      <Suspense fallback={<p className="text-center text-muted">Loading…</p>}>
+        <ResetForm />
+      </Suspense>
+    </AuthSplit>
   );
 }
