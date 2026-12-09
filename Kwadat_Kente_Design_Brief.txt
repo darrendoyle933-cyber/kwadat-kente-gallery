@@ -1,0 +1,77 @@
+KWADAT KENTE GALLERY — DESIGN BRIEF (Phase 0)
+Nosyra Digital | 9 December 2026 | Project: kwadat-kente-gallery
+
+BUSINESS
+- Client: Kwadat Kente Gallery Ltd., Accra, Ghana. Contact: Eric (Kwaku Eric Datsomor, Manager).
+- Niche: hand-woven authentic Ghanaian kente cloth and custom ceremonial fabric.
+- Since 1995. Studio: 54 Cactus Street, Teshie Nungua Estates, Accra, Ghana — GhanaPost GPS GZ 027-4626.
+  Postal: P.O. Box TN 859, Teshie-Nungua Estate, Accra, Ghana.
+- Hours: Mon–Fri 8am–6pm, Sat 9am–4pm, Sun closed.
+- Phones: +233 594064096 (WhatsApp), hotline 030 295 3627.
+- Email: kwadat.kente@gmail.com — the ONLY email used anywhere customer-facing (Darren confirmed 9 Dec 2026).
+  (Discrepancy note, internal only: older web listings show kwadat1@yahoo.com; the client's own T&Cs,
+  30 Nov 2026, give the gmail — gmail is used everywhere.)
+- Instagram: @kwadatkente_ (13.2k followers).
+- What they do: hand-woven kente cloth, custom kente, engagement/wedding fabric, graduation stoles and sashes, worldwide shipping.
+
+WHAT THE SITE MUST DO
+1. Inform: the story (weaving since 1995), services, and how custom kente works.
+2. Showcase: collections of cloths by category and collection.
+3. Sell: catalogue, product pages, cart, checkout, order submission with an order reference, confirmation.
+4. Capture custom work: fabric selection (design, colour variations, styles/patterns, quantities) submitted with an order, plus WhatsApp enquiry.
+5. Admin: basic product/category/variation/order/pricing management and basic content management.
+6. Payments: one provider — Paystack (MTN MoMo, Telecel, AirtelTigo, card), GHS settlement. Placeholder key until Eric supplies live merchant credentials; a browser redirect is never proof of payment.
+
+PAGES AND SECTIONS, IN ORDER
+- Home: hero (real weaving photo), featured cloths, why hand-woven, custom kente call-out, services, story strip, testimonials (only if real — none supplied, so none shown), contact/visit strip, footer.
+- Shop / Collections: category filters (full cloths, stoles/sashes, custom pieces), collection filters, product cards with price in GH₵.
+- Product detail: gallery, price, colour variations / styles / patterns, quantity, add to cart, delivery info, WhatsApp enquiry.
+- Custom Kente (Services): how custom weaving works, occasions (weddings, engagements, graduations), lead time, WhatsApp start.
+- Our Story: the weavers, the craft, since 1995 (short draft — full profile comes from Eric).
+- Contact: address, hours, phones, email, Instagram, enquiry form (sends via WhatsApp in this build), map link.
+- Admin (/admin): basic product/order management. Customer view (/customer): order lookup by reference. Neither is linked from the public site.
+- Flows (all ordering/checkout as popup modals on the current page, never a separate page): browse → configure → cart → checkout → Paystack → confirmation with reference; enquiry → WhatsApp; admin login → manage products/orders; customer lookup by reference.
+
+BRAND
+- Logo: none supplied. Use a compact SVG monogram (woven-strip "K" mark) + short wordmark "Kwadat Kente". Never stretch, recolour or shadow the mark; minimum 32px.
+- Colours (DERIVED from kente cloth, not the client's own — Kwadat has published no brand hex values; this is stated as derived in the brief and README): gold #C9A227, deep red #8C1D18, green #1E5B3C, near-black #141210, warm paper #FAF6EF. Exact tokens are fixed in Phase 3 after reference research.
+- Fonts (candidates, fixed in Phase 3): one characterful display face + one clean body face, loaded via Google Fonts CSS @import in globals.css. Never next/font/google, never binary font files.
+- Tone: warm, confident, plain English. Premium gallery feel, not a market stall and not a generic template.
+
+CONTENT
+- Services: custom weaving, weddings & engagements, graduation stoles & sashes, worldwide shipping.
+- Products: 8 placeholder products across 4 categories and 4 collections to start (from the verified static working copy); every price is labelled PLACEHOLDER pending Eric's official price list. A third-party listing suggested roughly GH₵800–6,000 — that is NOT the client's pricing and is never presented as such.
+- Photos: real Pexels photos of kente weaving, cloth and looms (Phase 4). No AI images in any photo slot, no colour blocks where photos belong. Product photos come from Eric; until then, woven-pattern tiles are used and labelled as placeholders.
+- Currency: GH₵, formatted with Intl.NumberFormat (en-GH). Payment methods shown near every buy button.
+
+AUDIENCE AND THE ONE ACTION
+- Audience: Ghanaians and the diaspora buying ceremonial kente; couples planning weddings/engagements; graduates and families; event planners; buyers abroad (worldwide shipping).
+- The one action a visitor should take: order a cloth, or start a custom kente enquiry on WhatsApp.
+
+COMMERCIAL TERMS (from the proposal, 13 Nov 2026; invoice NSD-2026-KK01, 5 Nov 2026)
+- Original agreed scope: GH¢3,000 (50% deposit GH¢1,500, 50% final before handover). 12 months hosting/domain/support included.
+- This build is the ORIGINAL scope only (proposal Phase 1). Expanded scope is NOT built: no customer accounts/dashboard, no guest-checkout tracking, no consultation booking, no colour-picker studio, no entitlement system, no additional-customization approvals, no comprehensive admin dashboard, no roles/permissions, no reports/analytics, no design-protection system. Those need a separate client-approved quotation first.
+
+DEVIATIONS FROM THE NOSYRA WORKFLOW (recorded, not hidden) — SUPERSEDED 9 Dec 2026, see Phase 3 brief §10:
+- FigCraft CLI v0.20.0 is now installed (official GitHub release, SHA256-verified) at ~/.local/bin/figcraft-cli.
+  Phase 5 design is done in FigCraft as the workflow requires. The note below saying the CLI "does not exist"
+  no longer applies.
+- Skills: the full library (230 skills in ~/workspace/custom-skills/) is now installed; the workflow's skill
+  map is followed. The note below about "only 16 custom skills" no longer applies.
+- Screenshots: no Playwright; headless Chromium at /opt/meta-chromium/chrome is used for screenshot checks.
+
+GRILL-ME STRESS TEST (assumptions questioned, gaps named)
+- Logo: REAL logo received 9 Dec 2026 (WhatsApp Business profile extract; full kit in assets/logo-kit/logo/). Use it everywhere — no monogram placeholder. See Phase 3 brief §3.
+- No brand hex supplied → derived kente palette, clearly marked as derived.
+- No product photos → Pexels weaving/cloth photos for imagery; product tiles labelled placeholder until Eric sends real photos.
+- No official prices → placeholder prices, labelled everywhere, pending Eric's price list.
+- No domain chosen → deployment-ready; domain is Eric's choice (proposal Section 30).
+- No Paystack credentials → placeholder public key; live payment cannot be tested until Eric supplies merchant credentials.
+- No delivery charges (amounts) or returns-policy gaps → production timelines, deposit model (70% deposit +
+  written approval starts production; balance + shipping before dispatch), shipping timelines and returns
+  rules now come from the client's own Terms & Conditions (effective 30/11/2026) and are shown on product
+  pages, checkout and a full /terms page. Only the delivery CHARGE amounts are still "to be confirmed by Eric".
+- No company story text → short draft in About; full profile from Eric.
+- No testimonials supplied → none shown. No invented reviews.
+- No consultation fees or entitlement rules → not built; these are expanded scope.
+- Success: verified local Next.js build (npm run build passes), QA gate passes, ready to push to GitHub once Darren creates the repo and connects it.

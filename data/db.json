@@ -1,0 +1,2644 @@
+{
+  "products": [
+    {
+      "id": "classic-kente-cloth",
+      "name": "Classic Kente Cloth",
+      "category": "Kente Cloth",
+      "collection": "Classic",
+      "price": 1500,
+      "unit": "per 6-yard cloth",
+      "stock": 12,
+      "featured": true,
+      "image": "/images/product-classic.jpg",
+      "shortLine": "The everyday classic — gold, red and green on the wooden loom.",
+      "description": "A hand-woven classic kente cloth in the gold, red and green colourway. Woven strip by strip on the wooden treadle loom and joined into a full 6-yard cloth. (Description wording is a placeholder — Eric to supply the final wording.)",
+      "timeline": "8–10 weeks (male full cloth, 18-strip); female 3-piece Slit & Kaba 6–8 weeks",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks",
+        "Diamond motif",
+        "Fine lines"
+      ],
+      "lengths": [
+        "4 yards",
+        "6 yards",
+        "8 yards"
+      ],
+      "active": true
+    },
+    {
+      "id": "royal-kente-cloth",
+      "name": "Royal Kente Cloth",
+      "category": "Kente Cloth",
+      "collection": "Royal",
+      "price": 3200,
+      "unit": "per 8-yard cloth",
+      "stock": 6,
+      "featured": true,
+      "image": "/images/product-royal-gold.jpg",
+      "shortLine": "Heavy double-weave in royal gold — for durbars and chiefly occasions.",
+      "description": "A heavy double-weave royal cloth in gold-dominant colours, woven for durbars and chiefly occasions. (Description wording is a placeholder — Eric to supply the final wording.)",
+      "timeline": "8–10+ weeks (royal / chiefly regalia, heavy double-weave)",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Bold blocks",
+        "Diamond motif"
+      ],
+      "lengths": [
+        "6 yards",
+        "8 yards"
+      ],
+      "active": true
+    },
+    {
+      "id": "engagement-kente-set",
+      "name": "Engagement Kente Set",
+      "category": "Engagement & Wedding",
+      "collection": "Ceremony",
+      "price": 4800,
+      "unit": "per couple set",
+      "stock": 4,
+      "featured": true,
+      "image": "/images/product-heritage.jpg",
+      "shortLine": "Matching cloths for bride and groom — woven as one set.",
+      "description": "A matching engagement set: a 3-piece Slit & Kaba for the bride and a full cloth for the groom, woven in the same colourway. (Description wording is a placeholder.)",
+      "timeline": "8–10 weeks (couple order follows the longest timeline)",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks",
+        "Diamond motif",
+        "Fine lines"
+      ],
+      "lengths": [
+        "Couple set"
+      ],
+      "active": true
+    },
+    {
+      "id": "wedding-kente-set",
+      "name": "Wedding Kente Set — Bride & Groom",
+      "category": "Engagement & Wedding",
+      "collection": "Ceremony",
+      "price": 6000,
+      "unit": "per couple set",
+      "stock": 3,
+      "featured": true,
+      "image": "/images/product-kumasi-queen.jpg",
+      "shortLine": "The full wedding set — bride, groom, one colourway, one story.",
+      "description": "The full wedding set for bride and groom, woven to order in your chosen colourway and pattern. (Description wording is a placeholder.)",
+      "timeline": "8–10 weeks (couple order follows the longest timeline)",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks",
+        "Diamond motif",
+        "Fine lines"
+      ],
+      "lengths": [
+        "Couple set"
+      ],
+      "active": true
+    },
+    {
+      "id": "graduation-stole",
+      "name": "Graduation Stole",
+      "category": "Graduation",
+      "collection": "Graduation",
+      "price": 850,
+      "unit": "each",
+      "stock": 20,
+      "featured": false,
+      "image": "/images/product-elegant.jpg",
+      "shortLine": "Woven stole in your school colours — names and year woven in.",
+      "description": "A hand-woven graduation stole, available in your school colours with the graduation year woven in on request. (Description wording is a placeholder.)",
+      "timeline": "3–5 weeks",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Fine lines"
+      ],
+      "lengths": [
+        "Standard"
+      ],
+      "active": true
+    },
+    {
+      "id": "graduation-sash",
+      "name": "Graduation Sash",
+      "category": "Graduation",
+      "collection": "Graduation",
+      "price": 800,
+      "unit": "each",
+      "stock": 20,
+      "featured": false,
+      "image": "/images/product-beaded.jpg",
+      "shortLine": "A woven sash for the big day — light, bright, made to be kept.",
+      "description": "A hand-woven graduation sash in your chosen colourway. (Description wording is a placeholder.)",
+      "timeline": "3–5 weeks",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Diamond motif"
+      ],
+      "lengths": [
+        "Standard"
+      ],
+      "active": true
+    },
+    {
+      "id": "kente-shawl",
+      "name": "Kente Shawl",
+      "category": "Accessories",
+      "collection": "Classic",
+      "price": 900,
+      "unit": "each",
+      "stock": 15,
+      "featured": false,
+      "image": "/images/product-celebration.jpg",
+      "shortLine": "A single-piece shawl — the cloth, worn light.",
+      "description": "A single-piece kente shawl, woven to order. (Description wording is a placeholder.)",
+      "timeline": "6–8 weeks (single-piece cloth — timeline confirmed on enquiry)",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks",
+        "Diamond motif",
+        "Fine lines"
+      ],
+      "lengths": [
+        "Standard"
+      ],
+      "active": true
+    },
+    {
+      "id": "kente-fabric-2yards",
+      "name": "Kente Fabric — 2 Yards",
+      "category": "Kente Cloth",
+      "collection": "Classic",
+      "price": 1000,
+      "unit": "per 2-yard piece",
+      "stock": 10,
+      "featured": false,
+      "image": "/images/fabrics-display.jpg",
+      "shortLine": "Fabric by the piece — cut from the loom for your tailor.",
+      "description": "Kente fabric sold by the 2-yard piece, for your own tailor. Photo shows the fabric display (atmosphere) — the piece itself is cut to order. (Description wording is a placeholder.)",
+      "timeline": "Timeline confirmed on enquiry (fabric by the piece)",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks",
+        "Diamond motif",
+        "Fine lines"
+      ],
+      "lengths": [
+        "2 yards"
+      ],
+      "active": true
+    },
+    {
+      "id": "female-slit-kaba",
+      "name": "Female Slit & Kaba Set (3-piece)",
+      "category": "Female Cloth",
+      "collection": "Ceremony",
+      "price": 4200,
+      "unit": "per 3-piece set",
+      "stock": 5,
+      "featured": false,
+      "image": "/images/product-kumasi-queen.jpg",
+      "shortLine": "Slit, kaba and cloth — the full three-piece set.",
+      "description": "A three-piece Slit & Kaba set: slit, kaba and matching cloth, woven in your colourway. (Description wording is a placeholder.)",
+      "timeline": "6–8 weeks",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Black dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks",
+        "Diamond motif",
+        "Fine lines"
+      ],
+      "lengths": [
+        "3-piece set"
+      ],
+      "active": true
+    },
+    {
+      "id": "baby-christening-cloth",
+      "name": "Baby Christening Cloth",
+      "category": "Ceremony",
+      "collection": "Ceremony",
+      "price": 1200,
+      "unit": "each",
+      "stock": 8,
+      "featured": false,
+      "image": "/images/occasion-family.jpg",
+      "shortLine": "Soft, small and woven for the naming day.",
+      "description": "A small hand-woven cloth for a baby's christening or outdooring, with the date woven in on request. (Description wording is a placeholder.)",
+      "timeline": "3–5 weeks",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Fine lines"
+      ],
+      "lengths": [
+        "Standard"
+      ],
+      "active": true
+    },
+    {
+      "id": "royal-regalia-asasia",
+      "name": "Royal Regalia — Asasia (Heavy Double-Weave)",
+      "category": "Royal Regalia",
+      "collection": "Royal",
+      "price": 9500,
+      "unit": "per cloth",
+      "stock": 2,
+      "featured": false,
+      "image": "/images/product-royal-gold.jpg",
+      "shortLine": "Heavy double-weave Asasia — for chiefs and royalty.",
+      "description": "Heavy double-weave Asasia regalia, woven for chiefs and royalty. Oversized ceremonial cloths confirmed on consultation. (Description wording is a placeholder.)",
+      "timeline": "8–10+ weeks (or longer for oversized ceremonial cloths)",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Multi-colour"
+      ],
+      "patterns": [
+        "Bold blocks",
+        "Diamond motif"
+      ],
+      "lengths": [
+        "Standard",
+        "Oversized"
+      ],
+      "active": true
+    },
+    {
+      "id": "ready-classic-cloth",
+      "name": "Ready-to-Ship Classic Cloth",
+      "category": "Ready-to-Ship",
+      "collection": "Classic",
+      "price": 1800,
+      "unit": "per 6-yard cloth",
+      "stock": 7,
+      "featured": false,
+      "image": "/images/product-classic.jpg",
+      "shortLine": "Already woven and ready — ships in 1–2 days.",
+      "description": "A classic cloth already woven and ready to ship — the only returnable category (7 days, unused). (Description wording is a placeholder.)",
+      "timeline": "Ships in 1–2 days",
+      "colourways": [
+        "Gold dominant",
+        "Red dominant",
+        "Green dominant"
+      ],
+      "patterns": [
+        "Classic stripes",
+        "Bold blocks"
+      ],
+      "lengths": [
+        "6 yards"
+      ],
+      "active": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-kente",
+      "name": "Kente Cloth",
+      "slug": "kente-cloth"
+    },
+    {
+      "id": "cat-engagement",
+      "name": "Engagement & Wedding",
+      "slug": "engagement-wedding"
+    },
+    {
+      "id": "cat-graduation",
+      "name": "Graduation",
+      "slug": "graduation"
+    },
+    {
+      "id": "cat-accessories",
+      "name": "Accessories",
+      "slug": "accessories"
+    },
+    {
+      "id": "cat-female",
+      "name": "Female Cloth",
+      "slug": "female-cloth"
+    },
+    {
+      "id": "cat-ceremony",
+      "name": "Ceremony",
+      "slug": "ceremony"
+    },
+    {
+      "id": "cat-royal",
+      "name": "Royal Regalia",
+      "slug": "royal-regalia"
+    },
+    {
+      "id": "cat-ready",
+      "name": "Ready-to-Ship",
+      "slug": "ready-to-ship"
+    }
+  ],
+  "collections": [
+    {
+      "id": "col-classic",
+      "name": "Classic",
+      "slug": "classic",
+      "description": "The everyday classics — gold, red and green."
+    },
+    {
+      "id": "col-royal",
+      "name": "Royal",
+      "slug": "royal",
+      "description": "Heavy double-weave for durbars and royalty."
+    },
+    {
+      "id": "col-ceremony",
+      "name": "Ceremony",
+      "slug": "ceremony",
+      "description": "Engagements, weddings, christenings."
+    },
+    {
+      "id": "col-graduation",
+      "name": "Graduation",
+      "slug": "graduation",
+      "description": "Stoles and sashes for the big day."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "adwinasa",
+      "name": "Adwinasa",
+      "category": "Classic",
+      "description": "“All motifs are used up” — the classic all-over pattern.",
+      "regions": [
+        {
+          "key": "warp",
+          "label": "Warp stripes",
+          "defaultColour": "#C9A227"
+        },
+        {
+          "key": "weft",
+          "label": "Weft blocks",
+          "defaultColour": "#8C1D18"
+        },
+        {
+          "key": "motif",
+          "label": "Motif",
+          "defaultColour": "#1E5B3C"
+        }
+      ],
+      "preview": "adwinasa",
+      "active": true
+    },
+    {
+      "id": "sika-futuro",
+      "name": "Sika Futuro",
+      "category": "Royal",
+      "description": "“Gold dust” — gold-dominant blocks for celebration.",
+      "regions": [
+        {
+          "key": "warp",
+          "label": "Warp stripes",
+          "defaultColour": "#C9A227"
+        },
+        {
+          "key": "weft",
+          "label": "Weft blocks",
+          "defaultColour": "#8C1D18"
+        },
+        {
+          "key": "motif",
+          "label": "Motif",
+          "defaultColour": "#1E5B3C"
+        }
+      ],
+      "preview": "sika-futuro",
+      "active": true
+    },
+    {
+      "id": "emaa-da",
+      "name": "Emaa Da",
+      "category": "Classic",
+      "description": "“It has never happened before” — bold, novel blocks.",
+      "regions": [
+        {
+          "key": "warp",
+          "label": "Warp stripes",
+          "defaultColour": "#C9A227"
+        },
+        {
+          "key": "weft",
+          "label": "Weft blocks",
+          "defaultColour": "#8C1D18"
+        },
+        {
+          "key": "motif",
+          "label": "Motif",
+          "defaultColour": "#1E5B3C"
+        }
+      ],
+      "preview": "emaa-da",
+      "active": true
+    },
+    {
+      "id": "obaakofo-mmu-man",
+      "name": "Obaakofo Mmu Man",
+      "category": "Ceremony",
+      "description": "“One person does not rule a nation” — shared, democratic motif.",
+      "regions": [
+        {
+          "key": "warp",
+          "label": "Warp stripes",
+          "defaultColour": "#C9A227"
+        },
+        {
+          "key": "weft",
+          "label": "Weft blocks",
+          "defaultColour": "#8C1D18"
+        },
+        {
+          "key": "motif",
+          "label": "Motif",
+          "defaultColour": "#1E5B3C"
+        }
+      ],
+      "preview": "obaakofo",
+      "active": true
+    },
+    {
+      "id": "fathia-fata-nkrumah",
+      "name": "Fathia Fata Nkrumah",
+      "category": "Royal",
+      "description": "“Fathia is a good wife for Nkrumah” — the famous wedding pattern.",
+      "regions": [
+        {
+          "key": "warp",
+          "label": "Warp stripes",
+          "defaultColour": "#C9A227"
+        },
+        {
+          "key": "weft",
+          "label": "Weft blocks",
+          "defaultColour": "#8C1D18"
+        },
+        {
+          "key": "motif",
+          "label": "Motif",
+          "defaultColour": "#1E5B3C"
+        }
+      ],
+      "preview": "fathia",
+      "active": true
+    },
+    {
+      "id": "oyokoman",
+      "name": "Oyokoman",
+      "category": "Ceremony",
+      "description": "The Oyoko clan pattern — diamond motif, deep colours.",
+      "regions": [
+        {
+          "key": "warp",
+          "label": "Warp stripes",
+          "defaultColour": "#C9A227"
+        },
+        {
+          "key": "weft",
+          "label": "Weft blocks",
+          "defaultColour": "#8C1D18"
+        },
+        {
+          "key": "motif",
+          "label": "Motif",
+          "defaultColour": "#1E5B3C"
+        }
+      ],
+      "preview": "oyokoman",
+      "active": true
+    }
+  ],
+  "palettes": [
+    {
+      "id": "pal-classic",
+      "name": "Kente Classic",
+      "colours": [
+        "#C9A227",
+        "#8C1D18",
+        "#1E5B3C",
+        "#141210"
+      ],
+      "adminConfigured": true
+    },
+    {
+      "id": "pal-sunset",
+      "name": "Sunset",
+      "colours": [
+        "#E07840",
+        "#F2C14E",
+        "#8C1D18",
+        "#F5E6C8"
+      ],
+      "adminConfigured": true
+    },
+    {
+      "id": "pal-royal",
+      "name": "Royal",
+      "colours": [
+        "#C9A227",
+        "#6B1D5A",
+        "#141210",
+        "#F5E6C8"
+      ],
+      "adminConfigured": true
+    },
+    {
+      "id": "pal-earth",
+      "name": "Earth",
+      "colours": [
+        "#7A5C2E",
+        "#3D5A2E",
+        "#C9A227",
+        "#141210"
+      ],
+      "adminConfigured": true
+    },
+    {
+      "id": "pal-ocean",
+      "name": "Ocean",
+      "colours": [
+        "#1F4E79",
+        "#3D8A63",
+        "#F5E6C8",
+        "#141210"
+      ],
+      "adminConfigured": true
+    },
+    {
+      "id": "pal-festival",
+      "name": "Festival",
+      "colours": [
+        "#E0393E",
+        "#F2C14E",
+        "#1E5B3C",
+        "#6B1D5A"
+      ],
+      "adminConfigured": true
+    },
+    {
+      "id": "pal-monochrome",
+      "name": "Monochrome",
+      "colours": [
+        "#141210",
+        "#5C554A",
+        "#C9BFA9",
+        "#FAF6EF"
+      ],
+      "adminConfigured": true
+    }
+  ],
+  "customers": [
+    {
+      "id": "cu-abena",
+      "name": "Abena Mensah",
+      "email": "abena@demo.local",
+      "phone": "+233 24 111 2222",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "guest": false,
+      "status": "active",
+      "address": "East Legon, Accra",
+      "createdAt": "2026-11-04T09:12:00.000Z"
+    },
+    {
+      "id": "cu-kwame",
+      "name": "Kwame Asante",
+      "email": "kwame@demo.local",
+      "phone": "+233 20 333 4444",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "guest": false,
+      "status": "active",
+      "address": "Asokwa, Kumasi",
+      "createdAt": "2026-11-08T14:40:00.000Z"
+    },
+    {
+      "id": "cu-ama",
+      "name": "Ama Serwaa",
+      "email": "ama@demo.local",
+      "phone": "+233 55 666 7777",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "guest": false,
+      "status": "active",
+      "address": "Osu, Accra",
+      "createdAt": "2026-11-12T11:05:00.000Z"
+    },
+    {
+      "id": "cu-yaw",
+      "name": "Yaw Boateng",
+      "email": "yaw@demo.local",
+      "phone": "+233 27 888 9999",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "guest": false,
+      "status": "active",
+      "address": "Tema, Accra",
+      "createdAt": "2026-11-18T16:22:00.000Z"
+    },
+    {
+      "id": "cu-efua",
+      "name": "Efua Owusu",
+      "email": "efua@demo.local",
+      "phone": "+233 24 555 1212",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "guest": false,
+      "status": "active",
+      "address": "Cantonments, Accra",
+      "createdAt": "2026-11-21T10:31:00.000Z"
+    },
+    {
+      "id": "cu-kofi",
+      "name": "Kofi Mensah",
+      "email": "kofi@demo.local",
+      "phone": "+233 50 777 3434",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "guest": false,
+      "status": "active",
+      "address": "Dansoman, Accra",
+      "createdAt": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "id": "cu-adwoa",
+      "name": "Adwoa Frimpong",
+      "email": "adwoa.frimpong@gmail.com",
+      "phone": "+44 7700 900123",
+      "passwordHash": null,
+      "guest": true,
+      "status": "active",
+      "address": "London, UK",
+      "createdAt": "2026-11-25T13:15:00.000Z"
+    },
+    {
+      "id": "cu-chidi",
+      "name": "Chidi Okafor",
+      "email": "chidi.okafor@gmail.com",
+      "phone": "+234 803 555 6789",
+      "passwordHash": null,
+      "guest": true,
+      "status": "active",
+      "address": "Lekki, Lagos, Nigeria",
+      "createdAt": "2026-12-01T18:44:00.000Z"
+    },
+    {
+      "id": "cu-sarah",
+      "name": "Sarah Johnson",
+      "email": "sarah.johnson@gmail.com",
+      "phone": "+1 416 555 0192",
+      "passwordHash": null,
+      "guest": true,
+      "status": "active",
+      "address": "Toronto, Canada",
+      "createdAt": "2026-12-05T20:10:00.000Z"
+    }
+  ],
+  "admins": [
+    {
+      "id": "ad-super",
+      "name": "Abena Kwadat",
+      "email": "super@kwadat.local",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "role": "super-admin",
+      "active": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "ad-content",
+      "name": "Efua Asante",
+      "email": "content@kwadat.local",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "role": "product-manager",
+      "active": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "ad-orders",
+      "name": "Yaw Mensah",
+      "email": "orders@kwadat.local",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "role": "order-manager",
+      "active": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "ad-consult",
+      "name": "Akosua Frimpong",
+      "email": "consult@kwadat.local",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "role": "consultation-manager",
+      "active": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "ad-custom",
+      "name": "Kofi Owusu",
+      "email": "custom@kwadat.local",
+      "passwordHash": "scrypt:70843982e3dddeaeb5dccad330a54bba:e58606bda963d43bffffb214d68a98afccb21440630d61425933892c298d5b10b95a3a57e62cb216b62a46cfe8c50d7ba255875ce35f008a81b242f370170366",
+      "role": "customization-manager",
+      "active": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "or-0001",
+      "ref": "KK-2026-000001",
+      "customerId": "cu-abena",
+      "customerName": "Abena Mensah",
+      "customerEmail": "abena@demo.local",
+      "customerPhone": "+233 24 111 2222",
+      "deliveryAddress": "East Legon, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "engagement-kente-set",
+          "name": "Engagement Kente Set",
+          "colourway": "Gold dominant",
+          "pattern": "Diamond motif",
+          "length": "Couple set",
+          "quantity": 1,
+          "unitPrice": 4800,
+          "lineTotal": 4800
+        }
+      ],
+      "subtotal": 4800,
+      "shipping": 50,
+      "total": 4850,
+      "depositDue": 3395,
+      "depositPaid": 3395,
+      "balanceDue": 1455,
+      "status": "processing",
+      "productionStage": "Weaving",
+      "paymentMethod": "momo-mtn",
+      "termsAccepted": true,
+      "createdAt": "2026-11-06T10:00:00.000Z",
+      "updatedAt": "2026-11-06T10:00:00.000Z"
+    },
+    {
+      "id": "or-0002",
+      "ref": "KK-2026-000002",
+      "customerId": "cu-kwame",
+      "customerName": "Kwame Asante",
+      "customerEmail": "kwame@demo.local",
+      "customerPhone": "+233 20 333 4444",
+      "deliveryAddress": "Asokwa, Kumasi",
+      "deliveryArea": "Kumasi",
+      "items": [
+        {
+          "productId": "classic-kente-cloth",
+          "name": "Classic Kente Cloth",
+          "colourway": "Red dominant",
+          "pattern": "Bold blocks",
+          "length": "6 yards",
+          "quantity": 1,
+          "unitPrice": 1500,
+          "lineTotal": 1500
+        }
+      ],
+      "subtotal": 1500,
+      "shipping": 80,
+      "total": 1580,
+      "depositDue": 1106,
+      "depositPaid": 1106,
+      "balanceDue": 474,
+      "status": "completed",
+      "productionStage": "Delivered",
+      "paymentMethod": "momo-telecel",
+      "termsAccepted": true,
+      "createdAt": "2026-11-09T15:30:00.000Z",
+      "updatedAt": "2026-11-09T15:30:00.000Z"
+    },
+    {
+      "id": "or-0003",
+      "ref": "KK-2026-000003",
+      "customerId": "cu-adwoa",
+      "customerName": "Adwoa Frimpong",
+      "customerEmail": "adwoa.frimpong@gmail.com",
+      "customerPhone": "+44 7700 900123",
+      "deliveryAddress": "London, UK",
+      "deliveryArea": "Outside Ghana",
+      "items": [
+        {
+          "productId": "wedding-kente-set",
+          "name": "Wedding Kente Set — Bride & Groom",
+          "colourway": "Gold dominant",
+          "pattern": "Classic stripes",
+          "length": "Couple set",
+          "quantity": 1,
+          "unitPrice": 6000,
+          "lineTotal": 6000
+        }
+      ],
+      "subtotal": 6000,
+      "shipping": 350,
+      "total": 6350,
+      "depositDue": 4445,
+      "depositPaid": 4445,
+      "balanceDue": 1905,
+      "status": "processing",
+      "productionStage": "Weaving",
+      "paymentMethod": "card",
+      "termsAccepted": true,
+      "createdAt": "2026-11-14T09:20:00.000Z",
+      "updatedAt": "2026-11-14T09:20:00.000Z"
+    },
+    {
+      "id": "or-0004",
+      "ref": "KK-2026-000004",
+      "customerId": "cu-ama",
+      "customerName": "Ama Serwaa",
+      "customerEmail": "ama@demo.local",
+      "customerPhone": "+233 55 666 7777",
+      "deliveryAddress": "Osu, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "female-slit-kaba",
+          "name": "Female Slit & Kaba Set (3-piece)",
+          "colourway": "Multi-colour",
+          "pattern": "Diamond motif",
+          "length": "3-piece set",
+          "quantity": 1,
+          "unitPrice": 4200,
+          "lineTotal": 4200
+        }
+      ],
+      "subtotal": 4200,
+      "shipping": 50,
+      "total": 4250,
+      "depositDue": 2975,
+      "depositPaid": 0,
+      "balanceDue": 4250,
+      "status": "pending",
+      "productionStage": "Received",
+      "paymentMethod": "momo-mtn",
+      "termsAccepted": true,
+      "createdAt": "2026-11-20T12:00:00.000Z",
+      "updatedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "or-0005",
+      "ref": "KK-2026-000005",
+      "customerId": "cu-yaw",
+      "customerName": "Yaw Boateng",
+      "customerEmail": "yaw@demo.local",
+      "customerPhone": "+233 27 888 9999",
+      "deliveryAddress": "Tema, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "graduation-stole",
+          "name": "Graduation Stole",
+          "colourway": "Gold dominant",
+          "pattern": "Fine lines",
+          "length": "Standard",
+          "quantity": 2,
+          "unitPrice": 850,
+          "lineTotal": 1700
+        },
+        {
+          "productId": "graduation-sash",
+          "name": "Graduation Sash",
+          "colourway": "Gold dominant",
+          "pattern": "Classic stripes",
+          "length": "Standard",
+          "quantity": 2,
+          "unitPrice": 800,
+          "lineTotal": 1600
+        }
+      ],
+      "subtotal": 3300,
+      "shipping": 50,
+      "total": 3350,
+      "depositDue": 2345,
+      "depositPaid": 2345,
+      "balanceDue": 1005,
+      "status": "completed",
+      "productionStage": "Delivered",
+      "paymentMethod": "momo-airteltigo",
+      "termsAccepted": true,
+      "createdAt": "2026-11-22T08:45:00.000Z",
+      "updatedAt": "2026-11-22T08:45:00.000Z"
+    },
+    {
+      "id": "or-0006",
+      "ref": "KK-2026-000006",
+      "customerId": "cu-chidi",
+      "customerName": "Chidi Okafor",
+      "customerEmail": "chidi.okafor@gmail.com",
+      "customerPhone": "+234 803 555 6789",
+      "deliveryAddress": "Lekki, Lagos, Nigeria",
+      "deliveryArea": "Outside Ghana",
+      "items": [
+        {
+          "productId": "royal-kente-cloth",
+          "name": "Royal Kente Cloth",
+          "colourway": "Gold dominant",
+          "pattern": "Bold blocks",
+          "length": "8 yards",
+          "quantity": 1,
+          "unitPrice": 3200,
+          "lineTotal": 3200
+        }
+      ],
+      "subtotal": 3200,
+      "shipping": 350,
+      "total": 3550,
+      "depositDue": 2485,
+      "depositPaid": 2485,
+      "balanceDue": 1065,
+      "status": "processing",
+      "productionStage": "Ready",
+      "paymentMethod": "card",
+      "termsAccepted": true,
+      "createdAt": "2026-11-26T17:10:00.000Z",
+      "updatedAt": "2026-11-26T17:10:00.000Z"
+    },
+    {
+      "id": "or-0007",
+      "ref": "KK-2026-000007",
+      "customerId": "cu-efua",
+      "customerName": "Efua Owusu",
+      "customerEmail": "efua@demo.local",
+      "customerPhone": "+233 24 555 1212",
+      "deliveryAddress": "Cantonments, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "baby-christening-cloth",
+          "name": "Baby Christening Cloth",
+          "colourway": "Green dominant",
+          "pattern": "Fine lines",
+          "length": "Standard",
+          "quantity": 1,
+          "unitPrice": 1200,
+          "lineTotal": 1200
+        }
+      ],
+      "subtotal": 1200,
+      "shipping": 50,
+      "total": 1250,
+      "depositDue": 875,
+      "depositPaid": 0,
+      "balanceDue": 1250,
+      "status": "cancelled",
+      "productionStage": "Received",
+      "paymentMethod": "momo-mtn",
+      "termsAccepted": true,
+      "createdAt": "2026-11-28T11:00:00.000Z",
+      "updatedAt": "2026-11-28T11:00:00.000Z"
+    },
+    {
+      "id": "or-0008",
+      "ref": "KK-2026-000008",
+      "customerId": "cu-sarah",
+      "customerName": "Sarah Johnson",
+      "customerEmail": "sarah.johnson@gmail.com",
+      "customerPhone": "+1 416 555 0192",
+      "deliveryAddress": "Toronto, Canada",
+      "deliveryArea": "Outside Ghana",
+      "items": [
+        {
+          "productId": "kente-shawl",
+          "name": "Kente Shawl",
+          "colourway": "Multi-colour",
+          "pattern": "Diamond motif",
+          "length": "Standard",
+          "quantity": 1,
+          "unitPrice": 900,
+          "lineTotal": 900
+        }
+      ],
+      "subtotal": 900,
+      "shipping": 350,
+      "total": 1250,
+      "depositDue": 875,
+      "depositPaid": 875,
+      "balanceDue": 375,
+      "status": "processing",
+      "productionStage": "Shipped",
+      "paymentMethod": "card",
+      "termsAccepted": true,
+      "createdAt": "2026-12-01T14:25:00.000Z",
+      "updatedAt": "2026-12-01T14:25:00.000Z"
+    },
+    {
+      "id": "or-0009",
+      "ref": "KK-2026-000009",
+      "customerId": "cu-abena",
+      "customerName": "Abena Mensah",
+      "customerEmail": "abena@demo.local",
+      "customerPhone": "+233 24 111 2222",
+      "deliveryAddress": "East Legon, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "ready-classic-cloth",
+          "name": "Ready-to-Ship Classic Cloth",
+          "colourway": "Gold dominant",
+          "pattern": "Classic stripes",
+          "length": "6 yards",
+          "quantity": 1,
+          "unitPrice": 1800,
+          "lineTotal": 1800
+        }
+      ],
+      "subtotal": 1800,
+      "shipping": 50,
+      "total": 1850,
+      "depositDue": 1295,
+      "depositPaid": 1295,
+      "balanceDue": 555,
+      "status": "completed",
+      "productionStage": "Delivered",
+      "paymentMethod": "momo-mtn",
+      "termsAccepted": true,
+      "createdAt": "2026-12-03T10:05:00.000Z",
+      "updatedAt": "2026-12-03T10:05:00.000Z"
+    },
+    {
+      "id": "or-0010",
+      "ref": "KK-2026-000010",
+      "customerId": "cu-kofi",
+      "customerName": "Kofi Mensah",
+      "customerEmail": "kofi@demo.local",
+      "customerPhone": "+233 50 777 3434",
+      "deliveryAddress": "Dansoman, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "kente-fabric-2yards",
+          "name": "Kente Fabric — 2 Yards",
+          "colourway": "Red dominant",
+          "pattern": "Bold blocks",
+          "length": "2 yards",
+          "quantity": 3,
+          "unitPrice": 1000,
+          "lineTotal": 3000
+        }
+      ],
+      "subtotal": 3000,
+      "shipping": 50,
+      "total": 3050,
+      "depositDue": 2135,
+      "depositPaid": 0,
+      "balanceDue": 3050,
+      "status": "pending",
+      "productionStage": "Received",
+      "paymentMethod": "momo-telecel",
+      "termsAccepted": true,
+      "createdAt": "2026-12-06T09:40:00.000Z",
+      "updatedAt": "2026-12-06T09:40:00.000Z"
+    },
+    {
+      "id": "or-0011",
+      "ref": "KK-2026-000011",
+      "customerId": "cu-kwame",
+      "customerName": "Kwame Asante",
+      "customerEmail": "kwame@demo.local",
+      "customerPhone": "+233 20 333 4444",
+      "deliveryAddress": "Asokwa, Kumasi",
+      "deliveryArea": "Kumasi",
+      "items": [
+        {
+          "productId": "royal-regalia-asasia",
+          "name": "Royal Regalia — Asasia (Heavy Double-Weave)",
+          "colourway": "Gold dominant",
+          "pattern": "Diamond motif",
+          "length": "Standard",
+          "quantity": 1,
+          "unitPrice": 9500,
+          "lineTotal": 9500
+        }
+      ],
+      "subtotal": 9500,
+      "shipping": 80,
+      "total": 9580,
+      "depositDue": 6706,
+      "depositPaid": 6706,
+      "balanceDue": 2874,
+      "status": "processing",
+      "productionStage": "Weaving",
+      "paymentMethod": "momo-mtn",
+      "termsAccepted": true,
+      "createdAt": "2026-12-07T13:15:00.000Z",
+      "updatedAt": "2026-12-07T13:15:00.000Z"
+    },
+    {
+      "id": "or-0012",
+      "ref": "KK-2026-000012",
+      "customerId": "cu-ama",
+      "customerName": "Ama Serwaa",
+      "customerEmail": "ama@demo.local",
+      "customerPhone": "+233 55 666 7777",
+      "deliveryAddress": "Osu, Accra",
+      "deliveryArea": "Accra",
+      "items": [
+        {
+          "productId": "graduation-stole",
+          "name": "Graduation Stole",
+          "colourway": "Black dominant",
+          "pattern": "Classic stripes",
+          "length": "Standard",
+          "quantity": 1,
+          "unitPrice": 850,
+          "lineTotal": 850
+        }
+      ],
+      "subtotal": 850,
+      "shipping": 50,
+      "total": 900,
+      "depositDue": 630,
+      "depositPaid": 0,
+      "balanceDue": 900,
+      "status": "pending",
+      "productionStage": "Received",
+      "paymentMethod": "card",
+      "termsAccepted": true,
+      "createdAt": "2026-12-08T16:00:00.000Z",
+      "updatedAt": "2026-12-08T16:00:00.000Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "py-0013",
+      "ref": "PAY-2026-000001",
+      "purpose": "order",
+      "orderId": "or-0001",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-abena",
+      "customerName": "Abena Mensah",
+      "amount": 3395,
+      "method": "momo-mtn",
+      "status": "successful",
+      "providerRef": "PSK_100001",
+      "verified": true,
+      "createdAt": "2026-11-06T10:05:00.000Z",
+      "updatedAt": "2026-11-06T10:05:00.000Z"
+    },
+    {
+      "id": "py-0014",
+      "ref": "PAY-2026-000002",
+      "purpose": "order",
+      "orderId": "or-0002",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-kwame",
+      "customerName": "Kwame Asante",
+      "amount": 1106,
+      "method": "momo-telecel",
+      "status": "successful",
+      "providerRef": "PSK_100002",
+      "verified": true,
+      "createdAt": "2026-11-09T15:35:00.000Z",
+      "updatedAt": "2026-11-09T15:35:00.000Z"
+    },
+    {
+      "id": "py-0015",
+      "ref": "PAY-2026-000003",
+      "purpose": "order",
+      "orderId": "or-0003",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-adwoa",
+      "customerName": "Adwoa Frimpong",
+      "amount": 4445,
+      "method": "card",
+      "status": "successful",
+      "providerRef": "PSK_100003",
+      "verified": true,
+      "createdAt": "2026-11-14T09:25:00.000Z",
+      "updatedAt": "2026-11-14T09:25:00.000Z"
+    },
+    {
+      "id": "py-0016",
+      "ref": "PAY-2026-000004",
+      "purpose": "order",
+      "orderId": "or-0004",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-ama",
+      "customerName": "Ama Serwaa",
+      "amount": 2975,
+      "method": "momo-mtn",
+      "status": "pending",
+      "providerRef": null,
+      "verified": false,
+      "createdAt": "2026-11-20T12:05:00.000Z",
+      "updatedAt": "2026-11-20T12:05:00.000Z"
+    },
+    {
+      "id": "py-0017",
+      "ref": "PAY-2026-000005",
+      "purpose": "order",
+      "orderId": "or-0005",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-yaw",
+      "customerName": "Yaw Boateng",
+      "amount": 2345,
+      "method": "momo-airteltigo",
+      "status": "successful",
+      "providerRef": "PSK_100005",
+      "verified": true,
+      "createdAt": "2026-11-22T08:50:00.000Z",
+      "updatedAt": "2026-11-22T08:50:00.000Z"
+    },
+    {
+      "id": "py-0018",
+      "ref": "PAY-2026-000006",
+      "purpose": "order",
+      "orderId": "or-0006",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-chidi",
+      "customerName": "Chidi Okafor",
+      "amount": 2485,
+      "method": "card",
+      "status": "successful",
+      "providerRef": "PSK_100006",
+      "verified": true,
+      "createdAt": "2026-11-26T17:15:00.000Z",
+      "updatedAt": "2026-11-26T17:15:00.000Z"
+    },
+    {
+      "id": "py-0019",
+      "ref": "PAY-2026-000007",
+      "purpose": "order",
+      "orderId": "or-0007",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-efua",
+      "customerName": "Efua Owusu",
+      "amount": 875,
+      "method": "momo-mtn",
+      "status": "failed",
+      "providerRef": null,
+      "verified": false,
+      "createdAt": "2026-11-28T11:05:00.000Z",
+      "updatedAt": "2026-11-28T11:05:00.000Z"
+    },
+    {
+      "id": "py-0020",
+      "ref": "PAY-2026-000008",
+      "purpose": "order",
+      "orderId": "or-0008",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-sarah",
+      "customerName": "Sarah Johnson",
+      "amount": 875,
+      "method": "card",
+      "status": "successful",
+      "providerRef": "PSK_100008",
+      "verified": true,
+      "createdAt": "2026-12-01T14:30:00.000Z",
+      "updatedAt": "2026-12-01T14:30:00.000Z"
+    },
+    {
+      "id": "py-0021",
+      "ref": "PAY-2026-000009",
+      "purpose": "order",
+      "orderId": "or-0009",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-abena",
+      "customerName": "Abena Mensah",
+      "amount": 1295,
+      "method": "momo-mtn",
+      "status": "successful",
+      "providerRef": "PSK_100009",
+      "verified": true,
+      "createdAt": "2026-12-03T10:10:00.000Z",
+      "updatedAt": "2026-12-03T10:10:00.000Z"
+    },
+    {
+      "id": "py-0022",
+      "ref": "PAY-2026-000010",
+      "purpose": "order",
+      "orderId": "or-0010",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-kofi",
+      "customerName": "Kofi Mensah",
+      "amount": 2135,
+      "method": "momo-telecel",
+      "status": "pending",
+      "providerRef": null,
+      "verified": false,
+      "createdAt": "2026-12-06T09:45:00.000Z",
+      "updatedAt": "2026-12-06T09:45:00.000Z"
+    },
+    {
+      "id": "py-0023",
+      "ref": "PAY-2026-000011",
+      "purpose": "order",
+      "orderId": "or-0011",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-kwame",
+      "customerName": "Kwame Asante",
+      "amount": 6706,
+      "method": "momo-mtn",
+      "status": "successful",
+      "providerRef": "PSK_100011",
+      "verified": true,
+      "createdAt": "2026-12-07T13:20:00.000Z",
+      "updatedAt": "2026-12-07T13:20:00.000Z"
+    },
+    {
+      "id": "py-0024",
+      "ref": "PAY-2026-000012",
+      "purpose": "order",
+      "orderId": "or-0012",
+      "customizationId": null,
+      "additionalRequestId": null,
+      "customerId": "cu-ama",
+      "customerName": "Ama Serwaa",
+      "amount": 630,
+      "method": "card",
+      "status": "failed",
+      "providerRef": null,
+      "verified": false,
+      "createdAt": "2026-12-08T16:05:00.000Z",
+      "updatedAt": "2026-12-08T16:05:00.000Z"
+    },
+    {
+      "id": "py-0025",
+      "ref": "PAY-2026-000013",
+      "purpose": "customization",
+      "orderId": null,
+      "customizationId": "cu-custom-abena",
+      "additionalRequestId": null,
+      "customerId": "cu-abena",
+      "customerName": "Abena Mensah",
+      "amount": 500,
+      "method": "momo-mtn",
+      "status": "successful",
+      "providerRef": "PSK_100013",
+      "verified": true,
+      "createdAt": "2026-12-04T11:00:00.000Z",
+      "updatedAt": "2026-12-04T11:00:00.000Z"
+    },
+    {
+      "id": "py-0026",
+      "ref": "PAY-2026-000014",
+      "purpose": "additional-customization",
+      "orderId": null,
+      "customizationId": null,
+      "additionalRequestId": "ar-kwame-1",
+      "customerId": "cu-kwame",
+      "customerName": "Kwame Asante",
+      "amount": 500,
+      "method": "momo-mtn",
+      "status": "successful",
+      "providerRef": "PSK_100014",
+      "verified": true,
+      "createdAt": "2026-12-05T15:00:00.000Z",
+      "updatedAt": "2026-12-05T15:00:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk-0069",
+      "ref": "BK-2026-000001",
+      "customerId": "cu-abena",
+      "customerName": "Abena Mensah",
+      "customerEmail": "abena@demo.local",
+      "customerPhone": "+233 24 111 2222",
+      "date": "2026-12-11",
+      "time": "10:00",
+      "requirements": "Engagement kente — gold dominant, Diamond motif, for a January wedding.",
+      "designId": "sika-futuro",
+      "status": "pending-confirmation",
+      "internalNotes": "",
+      "createdAt": "2026-12-07T09:00:00.000Z",
+      "updatedAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "id": "bk-0070",
+      "ref": "BK-2026-000002",
+      "customerId": "cu-kwame",
+      "customerName": "Kwame Asante",
+      "customerEmail": "kwame@demo.local",
+      "customerPhone": "+233 20 333 4444",
+      "date": "2026-12-10",
+      "time": "13:00",
+      "requirements": "Consultation on a second custom cloth after the first was submitted.",
+      "designId": "adwinasa",
+      "status": "confirmed",
+      "internalNotes": "Customer has used his entitlement; discuss additional request.",
+      "createdAt": "2026-12-05T14:00:00.000Z",
+      "updatedAt": "2026-12-06T10:00:00.000Z"
+    },
+    {
+      "id": "bk-0071",
+      "ref": "BK-2026-000003",
+      "customerId": "cu-ama",
+      "customerName": "Ama Serwaa",
+      "customerEmail": "ama@demo.local",
+      "customerPhone": "+233 55 666 7777",
+      "date": "2026-12-13",
+      "time": "16:00",
+      "requirements": "Slit & Kaba colours for a December wedding.",
+      "designId": "emaa-da",
+      "status": "rescheduled",
+      "internalNotes": "Moved from 11 Dec 10:00 at customer request.",
+      "createdAt": "2026-12-03T11:30:00.000Z",
+      "updatedAt": "2026-12-06T09:20:00.000Z"
+    },
+    {
+      "id": "bk-0072",
+      "ref": "BK-2026-000004",
+      "customerId": "cu-yaw",
+      "customerName": "Yaw Boateng",
+      "customerEmail": "yaw@demo.local",
+      "customerPhone": "+233 27 888 9999",
+      "date": "2026-11-30",
+      "time": "10:00",
+      "requirements": "Graduation stole colours for University of Ghana ceremony.",
+      "designId": null,
+      "status": "completed",
+      "internalNotes": "Colours agreed: gold + black.",
+      "createdAt": "2026-11-27T08:00:00.000Z",
+      "updatedAt": "2026-11-30T11:00:00.000Z"
+    },
+    {
+      "id": "bk-0073",
+      "ref": "BK-2026-000005",
+      "customerId": "cu-efua",
+      "customerName": "Efua Owusu",
+      "customerEmail": "efua@demo.local",
+      "customerPhone": "+233 24 555 1212",
+      "date": "2026-12-02",
+      "time": "13:00",
+      "requirements": "Baby christening cloth — date woven in.",
+      "designId": null,
+      "status": "cancelled",
+      "internalNotes": "Customer cancelled; order also cancelled.",
+      "createdAt": "2026-11-29T15:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "bk-0074",
+      "ref": "BK-2026-000006",
+      "customerId": "cu-kofi",
+      "customerName": "Kofi Mensah",
+      "customerEmail": "kofi@demo.local",
+      "customerPhone": "+233 50 777 3434",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "requirements": "First custom kente — wants to see the studio before deciding.",
+      "designId": "fathia-fata-nkrumah",
+      "status": "pending-confirmation",
+      "internalNotes": "",
+      "createdAt": "2026-12-08T12:00:00.000Z",
+      "updatedAt": "2026-12-08T12:00:00.000Z"
+    }
+  ],
+  "availability": [
+    {
+      "id": "sl-0027",
+      "date": "2026-12-09",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0028",
+      "date": "2026-12-09",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0029",
+      "date": "2026-12-09",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0030",
+      "date": "2026-12-10",
+      "time": "10:00",
+      "available": false
+    },
+    {
+      "id": "sl-0031",
+      "date": "2026-12-10",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0032",
+      "date": "2026-12-10",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0033",
+      "date": "2026-12-11",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0034",
+      "date": "2026-12-11",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0035",
+      "date": "2026-12-11",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0036",
+      "date": "2026-12-12",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0037",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "available": false
+    },
+    {
+      "id": "sl-0038",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0039",
+      "date": "2026-12-13",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0040",
+      "date": "2026-12-13",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0041",
+      "date": "2026-12-13",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0042",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0043",
+      "date": "2026-12-14",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0044",
+      "date": "2026-12-14",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0045",
+      "date": "2026-12-15",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0046",
+      "date": "2026-12-15",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0047",
+      "date": "2026-12-15",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0048",
+      "date": "2026-12-16",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0049",
+      "date": "2026-12-16",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0050",
+      "date": "2026-12-16",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0051",
+      "date": "2026-12-17",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0052",
+      "date": "2026-12-17",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0053",
+      "date": "2026-12-17",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0054",
+      "date": "2026-12-18",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0055",
+      "date": "2026-12-18",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0056",
+      "date": "2026-12-18",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0057",
+      "date": "2026-12-19",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0058",
+      "date": "2026-12-19",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0059",
+      "date": "2026-12-19",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0060",
+      "date": "2026-12-20",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0061",
+      "date": "2026-12-20",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0062",
+      "date": "2026-12-20",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0063",
+      "date": "2026-12-21",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0064",
+      "date": "2026-12-21",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0065",
+      "date": "2026-12-21",
+      "time": "16:00",
+      "available": true
+    },
+    {
+      "id": "sl-0066",
+      "date": "2026-12-22",
+      "time": "10:00",
+      "available": true
+    },
+    {
+      "id": "sl-0067",
+      "date": "2026-12-22",
+      "time": "13:00",
+      "available": true
+    },
+    {
+      "id": "sl-0068",
+      "date": "2026-12-22",
+      "time": "16:00",
+      "available": true
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "EN-0001",
+      "customerId": "cu-abena",
+      "status": "available",
+      "pathway": "self-service",
+      "paymentId": "py-0025",
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-12-04T11:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration"
+        },
+        {
+          "at": "2026-12-04T11:05:00.000Z",
+          "from": "not-activated",
+          "to": "available",
+          "note": "Customization payment verified (PAY-2026-000013)"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0002",
+      "customerId": "cu-kwame",
+      "status": "used",
+      "pathway": "self-service",
+      "paymentId": null,
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-11-10T09:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration"
+        },
+        {
+          "at": "2026-11-12T10:00:00.000Z",
+          "from": "not-activated",
+          "to": "available",
+          "note": "Activated after consultation"
+        },
+        {
+          "at": "2026-11-15T14:00:00.000Z",
+          "from": "available",
+          "to": "in-progress",
+          "note": "Customization session opened"
+        },
+        {
+          "at": "2026-11-18T16:30:00.000Z",
+          "from": "in-progress",
+          "to": "submitted",
+          "note": "Final design submitted (CU-2026-000002)"
+        },
+        {
+          "at": "2026-11-18T16:30:00.000Z",
+          "from": "submitted",
+          "to": "used",
+          "note": "Entitlement consumed on submission"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0003",
+      "customerId": "cu-ama",
+      "status": "in-progress",
+      "pathway": "self-service",
+      "paymentId": null,
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-12-02T09:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration"
+        },
+        {
+          "at": "2026-12-03T10:00:00.000Z",
+          "from": "not-activated",
+          "to": "available",
+          "note": "Activated after payment"
+        },
+        {
+          "at": "2026-12-06T11:00:00.000Z",
+          "from": "available",
+          "to": "in-progress",
+          "note": "Customization session opened"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0004",
+      "customerId": "cu-yaw",
+      "status": "submitted",
+      "pathway": "consultation-assisted",
+      "paymentId": null,
+      "bookingId": "bk-0072",
+      "history": [
+        {
+          "at": "2026-11-20T09:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration"
+        },
+        {
+          "at": "2026-11-30T11:00:00.000Z",
+          "from": "not-activated",
+          "to": "available",
+          "note": "Activated after consultation BK-2026-000004"
+        },
+        {
+          "at": "2026-12-01T10:00:00.000Z",
+          "from": "available",
+          "to": "in-progress",
+          "note": "Customization session opened"
+        },
+        {
+          "at": "2026-12-04T15:00:00.000Z",
+          "from": "in-progress",
+          "to": "submitted",
+          "note": "Final design submitted (CU-2026-000004)"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0005",
+      "customerId": "cu-efua",
+      "status": "revoked",
+      "pathway": "self-service",
+      "paymentId": null,
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-11-22T09:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration"
+        },
+        {
+          "at": "2026-11-24T10:00:00.000Z",
+          "from": "not-activated",
+          "to": "available",
+          "note": "Activated after payment"
+        },
+        {
+          "at": "2026-12-01T09:30:00.000Z",
+          "from": "available",
+          "to": "revoked",
+          "note": "Revoked by administrator — duplicate account"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0006",
+      "customerId": "cu-kofi",
+      "status": "not-activated",
+      "pathway": "self-service",
+      "paymentId": null,
+      "bookingId": "bk-0074",
+      "history": [
+        {
+          "at": "2026-12-08T12:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration — awaiting consultation + payment"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0007",
+      "customerId": "cu-adwoa",
+      "status": "expired",
+      "pathway": "self-service",
+      "paymentId": null,
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-09-01T09:00:00.000Z",
+          "from": null,
+          "to": "not-activated",
+          "note": "Created on registration"
+        },
+        {
+          "at": "2026-09-02T10:00:00.000Z",
+          "from": "not-activated",
+          "to": "available",
+          "note": "Activated after payment"
+        },
+        {
+          "at": "2026-12-01T00:00:00.000Z",
+          "from": "available",
+          "to": "expired",
+          "note": "Expired after 90 days under the old policy (expiry is now off by default)"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0008",
+      "customerId": "cu-kwame",
+      "status": "available",
+      "pathway": "additional",
+      "paymentId": "py-0026",
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-12-05T15:00:00.000Z",
+          "from": null,
+          "to": "available",
+          "note": "Granted by admin after additional-request approval + payment (ar-kwame-1)"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "EN-0009",
+      "customerId": "cu-adwoa",
+      "status": "used",
+      "pathway": "additional",
+      "paymentId": null,
+      "bookingId": null,
+      "history": [
+        {
+          "at": "2026-12-03T09:00:00.000Z",
+          "from": null,
+          "to": "available",
+          "note": "Granted by admin after additional-request approval"
+        },
+        {
+          "at": "2026-12-06T16:00:00.000Z",
+          "from": "available",
+          "to": "used",
+          "note": "Entitlement consumed on submission"
+        }
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    }
+  ],
+  "customizations": [
+    {
+      "id": "cu-custom-abena",
+      "ref": "CU-2026-000001",
+      "customerId": "cu-abena",
+      "entitlementId": "EN-0001",
+      "patternId": "adwinasa",
+      "patternName": "Adwinasa",
+      "colours": {
+        "warp": "#C9A227",
+        "weft": "#8C1D18",
+        "motif": "#1E5B3C"
+      },
+      "combinations": [
+        {
+          "id": "cb-1",
+          "name": "Gold & Red",
+          "colours": {
+            "warp": "#C9A227",
+            "weft": "#8C1D18",
+            "motif": "#1E5B3C"
+          }
+        },
+        {
+          "id": "cb-2",
+          "name": "Sunset",
+          "colours": {
+            "warp": "#E07840",
+            "weft": "#F2C14E",
+            "motif": "#8C1D18"
+          }
+        }
+      ],
+      "activeCombinationId": "cb-1",
+      "status": "draft",
+      "adminNote": "",
+      "createdAt": "2026-12-04T11:10:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "id": "cu-custom-kwame",
+      "ref": "CU-2026-000002",
+      "customerId": "cu-kwame",
+      "entitlementId": "EN-0002",
+      "patternId": "sika-futuro",
+      "patternName": "Sika Futuro",
+      "colours": {
+        "warp": "#C9A227",
+        "weft": "#141210",
+        "motif": "#8C1D18"
+      },
+      "combinations": [
+        {
+          "id": "cb-3",
+          "name": "Royal Gold",
+          "colours": {
+            "warp": "#C9A227",
+            "weft": "#141210",
+            "motif": "#8C1D18"
+          }
+        }
+      ],
+      "activeCombinationId": "cb-3",
+      "status": "submitted",
+      "adminNote": "Approved for weaving — mockup sent 20 Nov.",
+      "createdAt": "2026-11-15T14:00:00.000Z",
+      "updatedAt": "2026-11-18T16:30:00.000Z"
+    },
+    {
+      "id": "cu-custom-ama",
+      "ref": "CU-2026-000003",
+      "customerId": "cu-ama",
+      "entitlementId": "EN-0003",
+      "patternId": "emaa-da",
+      "patternName": "Emaa Da",
+      "colours": {
+        "warp": "#F2C14E",
+        "weft": "#6B1D5A",
+        "motif": "#C9A227"
+      },
+      "combinations": [
+        {
+          "id": "cb-4",
+          "name": "Festival",
+          "colours": {
+            "warp": "#F2C14E",
+            "weft": "#6B1D5A",
+            "motif": "#C9A227"
+          }
+        }
+      ],
+      "activeCombinationId": "cb-4",
+      "status": "in-progress",
+      "adminNote": "",
+      "createdAt": "2026-12-06T11:00:00.000Z",
+      "updatedAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "id": "cu-custom-yaw",
+      "ref": "CU-2026-000004",
+      "customerId": "cu-yaw",
+      "entitlementId": "EN-0004",
+      "patternId": "fathia-fata-nkrumah",
+      "patternName": "Fathia Fata Nkrumah",
+      "colours": {
+        "warp": "#C9A227",
+        "weft": "#1E5B3C",
+        "motif": "#141210"
+      },
+      "combinations": [
+        {
+          "id": "cb-5",
+          "name": "Wedding Gold",
+          "colours": {
+            "warp": "#C9A227",
+            "weft": "#1E5B3C",
+            "motif": "#141210"
+          }
+        }
+      ],
+      "activeCombinationId": "cb-5",
+      "status": "submitted",
+      "adminNote": "Awaiting customer written approval of mockup.",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "updatedAt": "2026-12-04T15:00:00.000Z"
+    },
+    {
+      "id": "cu-custom-efua",
+      "ref": "CU-2026-000005",
+      "customerId": "cu-efua",
+      "entitlementId": "EN-0005",
+      "patternId": "obaakofo-mmu-man",
+      "patternName": "Obaakofo Mmu Man",
+      "colours": {
+        "warp": "#1F4E79",
+        "weft": "#3D8A63",
+        "motif": "#F5E6C8"
+      },
+      "combinations": [],
+      "activeCombinationId": null,
+      "status": "rejected",
+      "adminNote": "Rejected — pattern not available in requested colours.",
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:35:00.000Z"
+    }
+  ],
+  "additionalRequests": [
+    {
+      "id": "ar-kwame-1",
+      "customerId": "cu-kwame",
+      "customizationId": "cu-custom-kwame",
+      "description": "Second cloth in the same Sika Futuro pattern but in the Sunset palette for my sister's wedding.",
+      "status": "activated",
+      "adminComment": "Approved — new entitlement granted after payment.",
+      "paymentRequired": true,
+      "paymentAmount": 500,
+      "paymentId": "py-0026",
+      "newEntitlementId": "EN-0008",
+      "createdAt": "2026-12-02T10:00:00.000Z",
+      "updatedAt": "2026-12-05T15:00:00.000Z"
+    },
+    {
+      "id": "ar-0075",
+      "customerId": "cu-yaw",
+      "customizationId": "cu-custom-yaw",
+      "description": "Same design but in the Royal palette for the graduation dinner.",
+      "status": "pending-review",
+      "adminComment": "",
+      "paymentRequired": false,
+      "paymentAmount": 0,
+      "paymentId": null,
+      "newEntitlementId": null,
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "id": "ar-0076",
+      "customerId": "cu-ama",
+      "customizationId": "cu-custom-ama",
+      "description": "Change the motif colour to gold before submission.",
+      "status": "approved",
+      "adminComment": "Approved — no extra fee, change is within the current session.",
+      "paymentRequired": false,
+      "paymentAmount": 0,
+      "paymentId": null,
+      "newEntitlementId": null,
+      "createdAt": "2026-12-05T12:00:00.000Z",
+      "updatedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "ar-0077",
+      "customerId": "cu-efua",
+      "customizationId": "cu-custom-efua",
+      "description": "Reopen the Obaakofo pattern in different colours.",
+      "status": "rejected",
+      "adminComment": "Rejected — the requested colour combination is not offered for this pattern.",
+      "paymentRequired": false,
+      "paymentAmount": 0,
+      "paymentId": null,
+      "newEntitlementId": null,
+      "createdAt": "2026-12-03T08:00:00.000Z",
+      "updatedAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": "ar-0078",
+      "customerId": "cu-abena",
+      "customizationId": "cu-custom-abena",
+      "description": "A second Adwinasa cloth for my mother, same colours.",
+      "status": "awaiting-payment",
+      "adminComment": "Approved — GH₵500 additional customization fee applies.",
+      "paymentRequired": true,
+      "paymentAmount": 500,
+      "paymentId": null,
+      "newEntitlementId": null,
+      "createdAt": "2026-12-07T14:00:00.000Z",
+      "updatedAt": "2026-12-07T14:00:00.000Z"
+    },
+    {
+      "id": "ar-0079",
+      "customerId": "cu-kofi",
+      "customizationId": null,
+      "description": "A custom stole before my first entitlement is even used.",
+      "status": "payment-confirmed",
+      "adminComment": "Approved — payment confirmed, entitlement activation pending.",
+      "paymentRequired": true,
+      "paymentAmount": 500,
+      "paymentId": null,
+      "newEntitlementId": null,
+      "createdAt": "2026-12-08T10:00:00.000Z",
+      "updatedAt": "2026-12-08T11:00:00.000Z"
+    },
+    {
+      "id": "ar-0080",
+      "customerId": "cu-adwoa",
+      "customizationId": null,
+      "description": "New custom cloth after the old entitlement expired.",
+      "status": "completed",
+      "adminComment": "Completed — new entitlement granted and design submitted.",
+      "paymentRequired": true,
+      "paymentAmount": 500,
+      "paymentId": null,
+      "newEntitlementId": "EN-0009",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "updatedAt": "2026-12-06T16:00:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt-0081",
+      "target": "admin",
+      "customerId": null,
+      "type": "order",
+      "title": "New order KK-2026-000012",
+      "body": "Ama Serwaa placed a new order (GH₵900).",
+      "read": false,
+      "createdAt": "2026-12-08T16:00:00.000Z"
+    },
+    {
+      "id": "nt-0082",
+      "target": "admin",
+      "customerId": null,
+      "type": "booking",
+      "title": "New consultation booking",
+      "body": "Kofi Mensah booked a consultation (BK-2026-000006).",
+      "read": false,
+      "createdAt": "2026-12-08T12:00:00.000Z"
+    },
+    {
+      "id": "nt-0083",
+      "target": "admin",
+      "customerId": null,
+      "type": "customization",
+      "title": "New customization submitted",
+      "body": "Yaw Boateng submitted a Fathia Fata Nkrumah design.",
+      "read": false,
+      "createdAt": "2026-12-04T15:00:00.000Z"
+    },
+    {
+      "id": "nt-0084",
+      "target": "admin",
+      "customerId": null,
+      "type": "payment-failed",
+      "title": "Payment failed",
+      "body": "Ama Serwaa's payment for KK-2026-000012 failed.",
+      "read": true,
+      "createdAt": "2026-12-08T16:05:00.000Z"
+    },
+    {
+      "id": "nt-0085",
+      "target": "admin",
+      "customerId": null,
+      "type": "additional-request",
+      "title": "New additional customization request",
+      "body": "Yaw Boateng requested an additional customization.",
+      "read": true,
+      "createdAt": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "id": "nt-0086",
+      "target": "customer",
+      "customerId": "cu-abena",
+      "type": "order",
+      "title": "Order confirmed — KK-2026-000001",
+      "body": "Your engagement set is now being woven.",
+      "read": true,
+      "createdAt": "2026-11-06T10:05:00.000Z"
+    },
+    {
+      "id": "nt-0087",
+      "target": "customer",
+      "customerId": "cu-abena",
+      "type": "entitlement",
+      "title": "Customization access activated",
+      "body": "Your one-time customization is now available.",
+      "read": false,
+      "createdAt": "2026-12-04T11:05:00.000Z"
+    },
+    {
+      "id": "nt-0088",
+      "target": "customer",
+      "customerId": "cu-kwame",
+      "type": "additional-request",
+      "title": "Additional request approved",
+      "body": "Your additional customization was approved. A new entitlement is now available.",
+      "read": false,
+      "createdAt": "2026-12-05T15:00:00.000Z"
+    },
+    {
+      "id": "nt-0089",
+      "target": "customer",
+      "customerId": "cu-yaw",
+      "type": "customization",
+      "title": "Design submitted",
+      "body": "Your Fathia Fata Nkrumah design was submitted for production.",
+      "read": true,
+      "createdAt": "2026-12-04T15:00:00.000Z"
+    },
+    {
+      "id": "nt-0090",
+      "target": "customer",
+      "customerId": "cu-ama",
+      "type": "consultation",
+      "title": "Consultation rescheduled",
+      "body": "Your consultation moved to a new time. Check your bookings.",
+      "read": true,
+      "createdAt": "2026-12-06T09:20:00.000Z"
+    },
+    {
+      "id": "nt-0091",
+      "target": "customer",
+      "customerId": "cu-efua",
+      "type": "additional-request",
+      "title": "Additional request rejected",
+      "body": "Your request was reviewed and not approved. See the reason in your dashboard.",
+      "read": true,
+      "createdAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": "nt-0092",
+      "target": "customer",
+      "customerId": "cu-kofi",
+      "type": "booking",
+      "title": "Consultation booked",
+      "body": "Your consultation is booked (BK-2026-000006). We will confirm shortly.",
+      "read": false,
+      "createdAt": "2026-12-08T12:00:00.000Z"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "au-0093",
+      "actorId": "ad-super",
+      "actorName": "Abena Kwadat",
+      "actorRole": "super-admin",
+      "action": "product.update",
+      "details": "Updated price of Royal Kente Cloth to GH₵3,200",
+      "createdAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "au-0094",
+      "actorId": "ad-custom",
+      "actorName": "Kofi Owusu",
+      "actorRole": "customization-manager",
+      "action": "entitlement.revoke",
+      "details": "Revoked entitlement EN-0005 (Efua Owusu) — duplicate account",
+      "createdAt": "2026-12-01T09:30:00.000Z"
+    },
+    {
+      "id": "au-0095",
+      "actorId": "ad-custom",
+      "actorName": "Kofi Owusu",
+      "actorRole": "customization-manager",
+      "action": "additional-request.approve",
+      "details": "Approved additional request ar-kwame-1; granted entitlement EN-0008",
+      "createdAt": "2026-12-05T15:00:00.000Z"
+    },
+    {
+      "id": "au-0096",
+      "actorId": "ad-consult",
+      "actorName": "Akosua Frimpong",
+      "actorRole": "consultation-manager",
+      "action": "booking.reschedule",
+      "details": "Rescheduled booking BK-2026-000003 at customer request",
+      "createdAt": "2026-12-06T09:20:00.000Z"
+    },
+    {
+      "id": "au-0097",
+      "actorId": "ad-orders",
+      "actorName": "Yaw Mensah",
+      "actorRole": "order-manager",
+      "action": "order.status",
+      "details": "Order KK-2026-000008 marked Shipped",
+      "createdAt": "2026-12-05T09:00:00.000Z"
+    },
+    {
+      "id": "au-0098",
+      "actorId": "ad-super",
+      "actorName": "Abena Kwadat",
+      "actorRole": "super-admin",
+      "action": "settings.update",
+      "details": "Updated consultation availability defaults",
+      "createdAt": "2026-12-06T11:00:00.000Z"
+    },
+    {
+      "id": "au-0099",
+      "actorId": "ad-content",
+      "actorName": "Efua Asante",
+      "actorRole": "product-manager",
+      "action": "product.create",
+      "details": "Added product Ready-to-Ship Classic Cloth",
+      "createdAt": "2026-12-02T13:00:00.000Z"
+    },
+    {
+      "id": "au-0100",
+      "actorId": "ad-super",
+      "actorName": "Abena Kwadat",
+      "actorRole": "super-admin",
+      "action": "payment.verify",
+      "details": "Verified payment PAY-2026-000013 (customization, GH₵500)",
+      "createdAt": "2026-12-04T11:05:00.000Z"
+    }
+  ],
+  "sessions": [],
+  "designAssets": [
+    {
+      "id": "da-0101",
+      "name": "Adwinasa — original artwork",
+      "patternId": "adwinasa",
+      "kind": "original",
+      "path": "data/protected/original-adwinasa.svg",
+      "watermarked": false,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0102",
+      "name": "Sika Futuro — original artwork",
+      "patternId": "sika-futuro",
+      "kind": "original",
+      "path": "data/protected/original-sika-futuro.svg",
+      "watermarked": false,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0103",
+      "name": "Emaa Da — original artwork",
+      "patternId": "emaa-da",
+      "kind": "original",
+      "path": "data/protected/original-emaa-da.svg",
+      "watermarked": false,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0104",
+      "name": "Obaakofo Mmu Man — original artwork",
+      "patternId": "obaakofo-mmu-man",
+      "kind": "original",
+      "path": "data/protected/original-obaakofo-mmu-man.svg",
+      "watermarked": false,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0105",
+      "name": "Fathia Fata Nkrumah — original artwork",
+      "patternId": "fathia-fata-nkrumah",
+      "kind": "original",
+      "path": "data/protected/original-fathia-fata-nkrumah.svg",
+      "watermarked": false,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0106",
+      "name": "Oyokoman — original artwork",
+      "patternId": "oyokoman",
+      "kind": "original",
+      "path": "data/protected/original-oyokoman.svg",
+      "watermarked": false,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0107",
+      "name": "Adwinasa — preview",
+      "patternId": "adwinasa",
+      "kind": "preview",
+      "path": "/images/product-classic.jpg",
+      "watermarked": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "da-0108",
+      "name": "Sika Futuro — preview",
+      "patternId": "sika-futuro",
+      "kind": "preview",
+      "path": "/images/product-royal-gold.jpg",
+      "watermarked": true,
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "business": {
+      "name": "Kwadat Kente Gallery Ltd.",
+      "email": "kwadat.kente@gmail.com",
+      "phone": "+233 594064096",
+      "hotline": "030 295 3627",
+      "studio": "54 Cactus Street, Teshie Nungua Estates, Accra, Ghana",
+      "postal": "P.O. Box TN 859, Teshie-Nungua Estate, Accra, Ghana",
+      "gps": "GZ 027-4626",
+      "hours": "Mon–Fri 8am–6pm, Sat 9am–4pm, Sun closed",
+      "instagram": "@kwadatkente_",
+      "whatsapp": "233594064096"
+    },
+    "payments": {
+      "provider": "paystack",
+      "publicKey": "pk_test_XXXXXXXXXXXXXXXX",
+      "mode": "demo"
+    },
+    "customization": {
+      "guestCustomization": "purchase-only",
+      "selfServicePaymentPoint": "before-activation",
+      "draftSavingConsumesEntitlement": false,
+      "consultationFee": 0,
+      "customizationFee": 500,
+      "entitlementExpiryDays": null,
+      "additionalCustomizationFee": null,
+      "consultationRequired": "optional",
+      "freePreviews": true
+    },
+    "notifications": {
+      "channels": [
+        "email"
+      ],
+      "whatsappConfigured": false
+    },
+    "content": {
+      "heroHeadline": "Authentic Ghanaian kente, woven by hand, made for your biggest days.",
+      "heroSub": "Engagement & wedding fabric · Graduation stoles & sashes · Worldwide shipping",
+      "storyParagraph": "Kwadat Kente Gallery has woven authentic Ghanaian kente in Accra since 1995. Every cloth starts as narrow strips on the wooden treadle loom, woven by hand and joined into a full cloth — the way kente has been made for generations."
+    },
+    "designProtection": {
+      "watermarkEnabled": true,
+      "watermarkText": "KWADAT KENTE",
+      "rightClickDisabled": true
+    }
+  },
+  "enquiries": [],
+  "counters": {
+    "order": 12,
+    "payment": 14,
+    "booking": 6,
+    "customization": 5,
+    "additional": 7,
+    "entitlement": 9
+  }
+}
