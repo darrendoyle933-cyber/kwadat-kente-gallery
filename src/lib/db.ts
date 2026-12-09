@@ -14,6 +14,7 @@ const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
 let cache: DbShape | null = null;
 let writeQueue: Promise<void> = Promise.resolve();
+let persistWarned = false;
 
 export function readDb(): DbShape {
   if (cache) return cache;
@@ -23,10 +24,20 @@ export function readDb(): DbShape {
 }
 
 function persist(db: DbShape): Promise<void> {
-  const tmp = `${DB_PATH}.tmp-${process.pid}`;
-  fs.writeFileSync(tmp, JSON.stringify(db, null, 2), "utf-8");
-  fs.renameSync(tmp, DB_PATH);
   cache = db;
+  try {
+    const tmp = `${DB_PATH}.tmp-${process.pid}`;
+    fs.writeFileSync(tmp, JSON.stringify(db, null, 2), "utf-8");
+    fs.renameSync(tmp, DB_PATH);
+  } catch (e) {
+    // Read-only filesystem (e.g. Vercel serverless): keep the mutation in
+    // memory for this instance only. Data resets on cold start and is not
+    // shared across instances — demo-only behaviour, see ADR-001.
+    if (!persistWarned) {
+      persistWarned = true;
+      console.warn("[db] disk persist failed — running in-memory only:", (e as Error).message);
+    }
+  }
   return Promise.resolve();
 }
 

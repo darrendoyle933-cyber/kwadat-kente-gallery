@@ -74,6 +74,12 @@ real database (Postgres via Prisma/Drizzle) without changing the route
 contracts — the API surface is the boundary. Audit writes go through the same
 store so every admin action is recorded.
 
+**Serverless note (added 9 Dec 2026):** on a read-only filesystem such as
+Vercel serverless, the atomic disk write fails and `persist()` falls back to
+in-memory only (one warning logged). Mutations then work inside a warm
+instance but reset on cold start and are not shared across instances. That is
+acceptable for a demo walkthrough; it is NOT production behaviour.
+
 ### ADR-002 — Auth: scrypt password hashing + httpOnly session cookie
 
 `src/lib/auth.ts`. Passwords hashed with Node `crypto.scrypt`
