@@ -199,7 +199,7 @@ export default function CheckoutModal({ open, onClose }: { open: boolean; onClos
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {METHODS.map((m) => (
                     <label key={m.value} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${method === m.value ? "border-accent bg-surface-warm font-semibold" : "border-border"}`}>
-                      <input type="radio" name="paymentMethod" value={m.value} checked={method === m.value} onChange={() => setMethod(m.value)} className="accent-[#8C1D18]" />
+                      <input type="radio" name="paymentMethod" value={m.value} checked={method === m.value} onChange={() => setMethod(m.value)} className="accent-accent-deep" />
                       {m.label}
                     </label>
                   ))}
@@ -230,7 +230,7 @@ export default function CheckoutModal({ open, onClose }: { open: boolean; onClos
               </div>
 
               <label className="flex items-start gap-2 text-sm">
-                <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-0.5 accent-[#8C1D18]" />
+                <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-0.5 accent-accent-deep" />
                 <span>
                   I have read and agree to the{" "}
                   <Link href="/terms" target="_blank" className="font-semibold text-accent-deep underline">Terms &amp; Conditions</Link>.

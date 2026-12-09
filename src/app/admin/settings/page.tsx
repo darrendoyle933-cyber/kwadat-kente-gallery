@@ -50,7 +50,7 @@ function NumField({ label, value, onChange, nullable = false }: {
 
 function CheckField({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex items-center gap-2 text-sm">
+    <label className="flex items-center gap-2 text-[13px]">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       {label}
     </label>
@@ -104,13 +104,13 @@ export default function AdminSettingsPage() {
     }
   }
 
-  if (loading) return <p className="text-sm text-muted">Loading settings…</p>;
+  if (loading) return <p className="text-[13px] text-muted">Loading settings…</p>;
   if (error || !settings) {
     return (
       <div>
         <PageHead title="Settings" intro="Website, business, payment, consultation, notification, account, customization, entitlement and security settings." />
         <ErrorNote message={error} />
-        <div className="rounded-2xl border border-danger/40 bg-danger/5 p-4 text-sm text-danger" role="alert">
+        <div className="rounded-2xl border border-danger/40 bg-danger/5 p-4 text-[13px] text-danger" role="alert">
           <strong>403 — Super Administrator only.</strong> Settings can only be viewed and changed by the Super
           Administrator. Other roles see this notice instead. (Enforcement is server-side; the API returns 403 for
           other roles.)
@@ -126,7 +126,7 @@ export default function AdminSettingsPage() {
   return (
     <div>
       <PageHead title="Settings" intro="Every configurable rule from proposal Section 31 lives here — nothing is hard-coded. Super Administrator only." />
-      <form onSubmit={save} className="space-y-6">
+      <form onSubmit={save} className="space-y-4">
         <section className={cardCls}>
           <h2 className="mb-3 font-display text-lg font-bold">Website content</h2>
           <div className="space-y-3">
@@ -214,7 +214,7 @@ export default function AdminSettingsPage() {
               </select>
             </div>
           </div>
-          <div className="mt-3 flex flex-wrap gap-4">
+          <div className="mt-3 flex flex-wrap gap-3">
             <CheckField label="Draft saving does NOT consume the entitlement" checked={!s.customization.draftSavingConsumesEntitlement} onChange={(v) => set("customization", { draftSavingConsumesEntitlement: !v })} />
             <CheckField label="Free previews (browsing / preview never consumes entitlement)" checked={s.customization.freePreviews} onChange={(v) => set("customization", { freePreviews: v })} />
           </div>
@@ -222,7 +222,7 @@ export default function AdminSettingsPage() {
 
         <section className={cardCls}>
           <h2 className="mb-3 font-display text-lg font-bold">Notification settings</h2>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <CheckField
               label="Email (demo / logged delivery)"
               checked={s.notifications.channels.includes("email")}
@@ -240,7 +240,7 @@ export default function AdminSettingsPage() {
 
         <section className={cardCls}>
           <h2 className="mb-3 font-display text-lg font-bold">Security settings</h2>
-          <div className="flex flex-wrap items-end gap-4">
+          <div className="flex flex-wrap items-end gap-3">
             <CheckField label="Watermark enabled" checked={s.designProtection.watermarkEnabled} onChange={(v) => set("designProtection", { watermarkEnabled: v })} />
             <CheckField label="Right-click deterrent on previews" checked={s.designProtection.rightClickDisabled} onChange={(v) => set("designProtection", { rightClickDisabled: v })} />
             <div className="min-w-56 flex-1">
@@ -257,7 +257,7 @@ export default function AdminSettingsPage() {
 
       <section className={`${cardCls} mt-6 border-danger/40`}>
         <h2 className="mb-2 font-display text-lg font-bold text-danger">Danger zone</h2>
-        <p className="mb-3 text-sm text-muted">Resetting re-runs the seed and restores all demo data (products, customers, orders, bookings, customizations, entitlements, audit log). Any changes made in the demo are lost.</p>
+        <p className="mb-3 text-[13px] text-muted">Resetting re-runs the seed and restores all demo data (products, customers, orders, bookings, customizations, entitlements, audit log). Any changes made in the demo are lost.</p>
         <button type="button" onClick={resetDemo} className={btnDanger}>
           {confirmReset ? "Click again to confirm reset" : "Reset demo data"}
         </button>

@@ -246,7 +246,7 @@ export default function DashboardPage() {
           </Link>
           <span className="ml-auto hidden text-sm text-muted md:inline">{me.customer.email}</span>
           <span className="flex items-center gap-2 text-sm font-semibold">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-[#7a5f0a]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-gold-deep">
               {me.customer.name.charAt(0)}
             </span>
             <span className="hidden sm:inline">{me.customer.name}</span>
@@ -365,6 +365,34 @@ export default function DashboardPage() {
                     <li><a href="https://wa.me/233594064096" className="underline">Chat on WhatsApp (+233 594064096)</a></li>
                     <li><a href="mailto:kwadat.kente@gmail.com" className="underline">kwadat.kente@gmail.com</a></li>
                   </ul>
+                </div>
+              </div>
+              <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
+                <h3 className="font-display text-lg font-bold">Quick links</h3>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Your dashboard</p>
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {TABS.map((t) => (
+                        <li key={t.id}>
+                          <button type="button" onClick={() => setTab(t.id)} className="rounded-full border border-border bg-bg px-3 py-1.5 text-[13px] font-medium hover:bg-surface-warm">
+                            {t.label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Visit the gallery</p>
+                    <ul className="mt-2 space-y-2 text-sm">
+                      <li><Link href="/" className="underline">Home</Link></li>
+                      <li><Link href="/shop" className="underline">Shop the collections</Link></li>
+                      <li><Link href="/customize" className="underline">Customize studio</Link></li>
+                      <li><Link href="/book" className="underline">Book a consultation</Link></li>
+                      <li><Link href="/customer" className="underline">Track a guest order</Link></li>
+                      <li><Link href="/contact" className="underline">Contact the gallery</Link></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
               {listsLoaded && orders.length > 0 && (

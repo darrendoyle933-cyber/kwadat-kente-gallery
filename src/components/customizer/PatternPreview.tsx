@@ -134,7 +134,7 @@ export default function PatternPreview({
         {motifs}
         {/* Cloth edge: joined strips */}
         {[0, 1, 2].map((i) => (
-          <line key={`j${i}`} x1={120 * (i + 1)} y1={0} x2={120 * (i + 1)} y2={H} stroke="#141210" strokeWidth={1.5} opacity={0.35} />
+          <line key={`j${i}`} x1={120 * (i + 1)} y1={0} x2={120 * (i + 1)} y2={H} className="stroke-ink" strokeWidth={1.5} opacity={0.35} />
         ))}
       </svg>
       {watermark && (

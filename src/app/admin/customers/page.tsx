@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
 import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
@@ -86,7 +87,7 @@ export default function AdminCustomersPage() {
       <PageHead title="Customers" intro="Registered and guest customers. Open a profile to see orders, payments, consultations, customizations and entitlement status." />
       <ErrorNote message={error} />
       {loading ? (
-        <p className="text-sm text-muted">Loading customers…</p>
+        <p className="text-[13px] text-muted">Loading customers…</p>
       ) : (
         <AdminTable
           search={q}
@@ -150,7 +151,7 @@ export default function AdminCustomersPage() {
 
       <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected ? selected.customer.name : "Customer"} wide>
         {selected ? (
-          <div className="space-y-5 text-sm">
+          <div className="space-y-4 text-[13px]">
             <div className="grid gap-2 sm:grid-cols-2">
               <p><span className="text-muted">Email:</span> {selected.customer.email}</p>
               <p><span className="text-muted">Phone:</span> {selected.customer.phone}</p>
@@ -175,7 +176,10 @@ export default function AdminCustomersPage() {
             </section>
 
             <section>
-              <h3 className="mb-1 font-display text-base font-bold">Orders ({selected.orders.length})</h3>
+              <h3 className="mb-1 flex items-center justify-between font-display text-base font-bold">
+                Orders ({selected.orders.length})
+                <Link href="/admin/orders" className="font-sans text-xs font-semibold text-accent-deep underline">View all →</Link>
+              </h3>
               {selected.orders.length === 0 ? <p className="text-muted">No orders.</p> : (
                 <ul className="space-y-1">
                   {selected.orders.map((o) => (
@@ -190,7 +194,10 @@ export default function AdminCustomersPage() {
             </section>
 
             <section>
-              <h3 className="mb-1 font-display text-base font-bold">Payments ({selected.payments.length})</h3>
+              <h3 className="mb-1 flex items-center justify-between font-display text-base font-bold">
+                Payments ({selected.payments.length})
+                <Link href="/admin/payments" className="font-sans text-xs font-semibold text-accent-deep underline">View all →</Link>
+              </h3>
               {selected.payments.length === 0 ? <p className="text-muted">No payments.</p> : (
                 <ul className="space-y-1">
                   {selected.payments.map((p) => (
@@ -205,7 +212,10 @@ export default function AdminCustomersPage() {
             </section>
 
             <section>
-              <h3 className="mb-1 font-display text-base font-bold">Consultations ({selected.bookings.length})</h3>
+              <h3 className="mb-1 flex items-center justify-between font-display text-base font-bold">
+                Consultations ({selected.bookings.length})
+                <Link href="/admin/consultations" className="font-sans text-xs font-semibold text-accent-deep underline">View all →</Link>
+              </h3>
               {selected.bookings.length === 0 ? <p className="text-muted">No bookings.</p> : (
                 <ul className="space-y-1">
                   {selected.bookings.map((b) => (
@@ -219,7 +229,10 @@ export default function AdminCustomersPage() {
             </section>
 
             <section>
-              <h3 className="mb-1 font-display text-base font-bold">Customizations ({selected.customizations.length})</h3>
+              <h3 className="mb-1 flex items-center justify-between font-display text-base font-bold">
+                Customizations ({selected.customizations.length})
+                <Link href="/admin/customizations" className="font-sans text-xs font-semibold text-accent-deep underline">View all →</Link>
+              </h3>
               {selected.customizations.length === 0 ? <p className="text-muted">No customizations.</p> : (
                 <ul className="space-y-1">
                   {selected.customizations.map((c) => (
@@ -240,7 +253,7 @@ export default function AdminCustomersPage() {
               <button type="button" disabled={drawerBusy || selected.customer.status === "restricted"} onClick={() => setStatus("restricted")} className={btnGhost}>
                 Restrict account
               </button>
-              <button type="button" disabled={drawerBusy || selected.customer.status === "suspended"} onClick={() => setStatus("suspended")} className="inline-flex items-center justify-center rounded-lg border border-danger/40 bg-surface px-3 py-2 text-sm font-medium text-danger hover:bg-surface-warm disabled:opacity-50">
+              <button type="button" disabled={drawerBusy || selected.customer.status === "suspended"} onClick={() => setStatus("suspended")} className="inline-flex items-center justify-center rounded-lg border border-danger/40 bg-surface px-3 py-2 text-[13px] font-medium text-danger hover:bg-surface-warm disabled:opacity-50">
                 Suspend account
               </button>
               <span className="w-full text-xs text-muted">Suspended and restricted accounts are recorded in the audit log. Last updated {fmtDateTime(selected.customer.createdAt)}.</span>

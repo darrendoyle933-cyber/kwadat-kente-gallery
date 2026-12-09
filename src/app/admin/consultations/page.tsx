@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
 import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
@@ -107,7 +108,7 @@ export default function AdminConsultationsPage() {
 
       <section className={`${cardCls} mb-6`}>
         <h2 className="mb-3 font-display text-lg font-bold">Availability calendar</h2>
-        <form onSubmit={addSlot} className="mb-4 flex flex-wrap items-end gap-3 text-sm">
+        <form onSubmit={addSlot} className="mb-4 flex flex-wrap items-end gap-3 text-[13px]">
           <div>
             <label className={labelCls} htmlFor="slot-date">Date</label>
             <input id="slot-date" type="date" className={inputCls} value={newDate} onChange={(e) => setNewDate(e.target.value)} required />
@@ -120,7 +121,7 @@ export default function AdminConsultationsPage() {
           <span className="text-xs text-muted">{freeSlots.length} free slots in total.</span>
         </form>
         {upcoming.length === 0 ? (
-          <p className="text-sm text-muted">No upcoming free slots. Create dates and time slots above.</p>
+          <p className="text-[13px] text-muted">No upcoming free slots. Create dates and time slots above.</p>
         ) : (
           <ul className="flex flex-wrap gap-2">
             {upcoming.map((s) => (
@@ -136,7 +137,7 @@ export default function AdminConsultationsPage() {
       </section>
 
       {loading ? (
-        <p className="text-sm text-muted">Loading bookings…</p>
+        <p className="text-[13px] text-muted">Loading bookings…</p>
       ) : (
         <AdminTable
           search={q}
@@ -185,13 +186,13 @@ export default function AdminConsultationsPage() {
 
       <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected ? `Booking ${selected.ref}` : "Booking"} wide>
         {selected ? (
-          <div className="space-y-4 text-sm">
+          <div className="space-y-4 text-[13px]">
             <div className="grid gap-2 sm:grid-cols-2">
-              <p><span className="text-muted">Customer:</span> {selected.customerName}</p>
+              <p><span className="text-muted">Customer:</span> <Link href="/admin/customers" className="font-medium underline decoration-accent underline-offset-2">{selected.customerName}</Link></p>
               <p><span className="text-muted">Contact:</span> {selected.customerEmail} · {selected.customerPhone}</p>
               <p><span className="text-muted">When:</span> {selected.date} · {selected.time}</p>
               <p><span className="text-muted">Status:</span> <StatusBadge status={selected.status} /></p>
-              <p><span className="text-muted">Design:</span> {selected.designId ?? "None chosen"}</p>
+              <p><span className="text-muted">Design:</span> {selected.designId ? <Link href={`/customize/${selected.designId}`} className="font-medium underline decoration-accent underline-offset-2">{selected.designId}</Link> : "None chosen"}</p>
               <p><span className="text-muted">Booked:</span> {fmtDateTime(selected.createdAt)}</p>
             </div>
             <div>

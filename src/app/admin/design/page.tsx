@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
+import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
 import { fmtDateTime } from "@/lib/format";
 import { toast } from "@/components/Toast";
@@ -29,6 +31,7 @@ export default function AdminDesignPage() {
   const [newPath, setNewPath] = useState("");
   const [watermarkText, setWatermarkText] = useState("");
   const [watermarkEnabled, setWatermarkEnabled] = useState(true);
+  const [selected, setSelected] = useState<Asset | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -112,14 +115,14 @@ export default function AdminDesignPage() {
 
       <section className={`${cardCls} mb-6`}>
         <h2 className="mb-2 font-display text-lg font-bold">Access permissions</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
+        <ul className="list-disc space-y-1 pl-5 text-[13px] text-muted">
           <li>Original artwork lives in <code>data/protected/</code> and is never served publicly or linked from the website.</li>
           <li>Previews are served only through an authorized API route, watermarked, with a right-click deterrent on the preview.</li>
           <li>Only admins with Design &amp; Security access (Super Administrator, Product / Content Manager view, Customization Manager view) can see this page.</li>
           <li>Honest note: screenshots and screen recording cannot be prevented.</li>
         </ul>
         {protection ? (
-          <p className="mt-2 text-sm">
+          <p className="mt-2 text-[13px]">
             Right-click deterrent: <strong>{protection.rightClickDisabled ? "on" : "off"}</strong> · Watermark:{" "}
             <strong>{protection.watermarkEnabled ? "on" : "off"}</strong> — change the deterrent in Settings (Super Administrator only).
           </p>
@@ -128,7 +131,7 @@ export default function AdminDesignPage() {
 
       <section className={`${cardCls} mb-6`}>
         <h2 className="mb-3 font-display text-lg font-bold">Watermark config</h2>
-        <form onSubmit={saveWatermarkConfig} className="flex flex-wrap items-end gap-3 text-sm">
+        <form onSubmit={saveWatermarkConfig} className="flex flex-wrap items-end gap-3 text-[13px]">
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={watermarkEnabled} onChange={(e) => setWatermarkEnabled(e.target.checked)} />
             Watermark enabled
@@ -142,7 +145,7 @@ export default function AdminDesignPage() {
       </section>
 
       {loading ? (
-        <p className="text-sm text-muted">Loading assets…</p>
+        <p className="text-[13px] text-muted">Loading assets…</p>
       ) : (
         <>
           <AdminTable
@@ -164,7 +167,11 @@ export default function AdminDesignPage() {
             <tbody>
               {filtered.map((a) => (
                 <tr key={a.id} className="border-b border-border last:border-0 hover:bg-surface-warm/50">
-                  <td className={tdCls}><span className="font-medium">{a.name}</span></td>
+                  <td className={tdCls}>
+                    <button type="button" onClick={() => setSelected(a)} className="font-medium underline decoration-accent underline-offset-2">
+                      {a.name}
+                    </button>
+                  </td>
                   <td className={tdCls}>
                     {a.kind === "original" ? <Badge tone="red">Original — protected</Badge> : <Badge tone="blue">Preview</Badge>}
                   </td>
@@ -172,9 +179,12 @@ export default function AdminDesignPage() {
                   <td className={tdCls}>{a.watermarked ? <Badge tone="green">Yes</Badge> : <Badge tone="grey">No</Badge>}</td>
                   <td className={tdCls}><code className="text-xs text-muted">{a.path}</code></td>
                   <td className={tdCls}>
-                    <button type="button" onClick={() => toggleWatermark(a)} className={btnGhost}>
-                      {a.watermarked ? "Remove watermark flag" : "Mark watermarked"}
-                    </button>
+                    <span className="flex gap-1">
+                      <button type="button" onClick={() => setSelected(a)} className={btnGhost}>View</button>
+                      <button type="button" onClick={() => toggleWatermark(a)} className={btnGhost}>
+                        {a.watermarked ? "Remove watermark flag" : "Mark watermarked"}
+                      </button>
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -183,7 +193,7 @@ export default function AdminDesignPage() {
 
           <section className={`${cardCls} mt-6`}>
             <h2 className="mb-3 font-display text-lg font-bold">Add asset record (metadata only in demo)</h2>
-            <form onSubmit={addAsset} className="flex flex-wrap items-end gap-3 text-sm">
+            <form onSubmit={addAsset} className="flex flex-wrap items-end gap-3 text-[13px]">
               <div className="min-w-52 flex-1">
                 <label className={labelCls} htmlFor="da-name">Asset name</label>
                 <input id="da-name" className={inputCls} value={newName} onChange={(e) => setNewName(e.target.value)} required />
@@ -207,9 +217,9 @@ export default function AdminDesignPage() {
           <section className={`${cardCls} mt-6`}>
             <h2 className="mb-3 font-display text-lg font-bold">Security-sensitive activity</h2>
             {securityLog.length === 0 ? (
-              <p className="text-sm text-muted">No security-sensitive entries yet.</p>
+              <p className="text-[13px] text-muted">No security-sensitive entries yet.</p>
             ) : (
-              <ul className="divide-y divide-border text-sm">
+              <ul className="divide-y divide-border text-[13px]">
                 {securityLog.slice(0, 20).map((e) => (
                   <li key={e.id} className="py-2">
                     <span className="font-medium">{e.action}</span> — {e.details}
@@ -221,6 +231,31 @@ export default function AdminDesignPage() {
           </section>
         </>
       )}
+
+      <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected ? selected.name : "Design asset"} wide>
+        {selected ? (
+          <div className="space-y-4 text-[13px]">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <p><span className="text-muted">Kind:</span> {selected.kind === "original" ? <Badge tone="red">Original — protected</Badge> : <Badge tone="blue">Preview</Badge>}</p>
+              <p><span className="text-muted">Watermarked:</span> {selected.watermarked ? <Badge tone="green">Yes</Badge> : <Badge tone="grey">No</Badge>}</p>
+              <p><span className="text-muted">Pattern:</span> {selected.patternId ? <Link href="/customize" className="font-medium underline decoration-accent underline-offset-2">{selected.patternId}</Link> : "—"}</p>
+              <p><span className="text-muted">Added:</span> {fmtDateTime(selected.createdAt)}</p>
+            </div>
+            <p><span className="text-muted">Storage:</span> <code className="text-xs">{selected.path}</code></p>
+            <p className="rounded-lg bg-surface-warm p-3 text-xs text-muted">
+              {selected.kind === "original"
+                ? "Original artwork lives in protected storage and is never served publicly or linked from the website. Screenshots and screen recording cannot be prevented."
+                : "Previews are served only through an authorized API route, watermarked, with a right-click deterrent on the preview."}
+            </p>
+            <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+              <button type="button" onClick={() => { toggleWatermark(selected); setSelected((prev) => (prev ? { ...prev, watermarked: !prev.watermarked } : prev)); }} className={btnGhost}>
+                {selected.watermarked ? "Remove watermark flag" : "Mark watermarked"}
+              </button>
+              <Link href="/admin/audit" className={btnGhost}>Audit log →</Link>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
     </div>
   );
 }

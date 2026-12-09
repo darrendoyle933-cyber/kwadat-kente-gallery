@@ -95,9 +95,9 @@ export default function AdminReportsPage() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-muted">Loading report…</p>
+        <p className="text-[13px] text-muted">Loading report…</p>
       ) : rows.length === 0 ? (
-        <p className="text-sm text-muted">No rows for this report and date range.</p>
+        <p className="text-[13px] text-muted">No rows for this report and date range.</p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm">
           <table className="w-full min-w-[640px] border-collapse">
@@ -114,7 +114,7 @@ export default function AdminReportsPage() {
               {rows.map((r, i) => (
                 <tr key={i} className="border-b border-border last:border-0 hover:bg-surface-warm/50">
                   {columns.map((c) => (
-                    <td key={c} className="px-3 py-2.5 text-sm">
+                    <td key={c} className="px-3 py-2.5 text-[13px]">
                       {c === "revenue" || c === "amount" || c === "total" || c === "price" ? ghs(Number(r[c]) || 0) : cell(r[c])}
                     </td>
                   ))}

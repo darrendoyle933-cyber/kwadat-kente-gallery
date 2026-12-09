@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
 import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
@@ -188,14 +189,14 @@ export default function AdminCustomizationsPage() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => { setTab(t); setStatusFilter("all"); }}
-            className={`rounded-full px-4 py-2 text-sm font-medium ${tab === t ? "bg-ink text-bg" : "border border-border bg-surface"}`}
+            className={`rounded-full px-4 py-2 text-[13px] font-medium ${tab === t ? "bg-ink text-bg" : "border border-border bg-surface"}`}
           >
             {t === "submissions" ? `Submissions (${customizations.length})` : t === "entitlements" ? `Entitlements (${entitlements.length})` : `Additional requests (${requests.length})`}
           </button>
         ))}
       </div>
 
-      {loading ? <p className="text-sm text-muted">Loading…</p> : null}
+      {loading ? <p className="text-[13px] text-muted">Loading…</p> : null}
 
       {tab === "submissions" && !loading ? (
         <AdminTable
@@ -303,8 +304,8 @@ export default function AdminCustomizationsPage() {
 
       <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected ? `Design ${selected.ref}` : "Design"} wide>
         {selected ? (
-          <div className="space-y-4 text-sm">
-            <p><span className="text-muted">Pattern:</span> {selected.patternName} · <span className="text-muted">Customer:</span> {selected.customerId}</p>
+          <div className="space-y-4 text-[13px]">
+            <p><span className="text-muted">Pattern:</span> <Link href="/customize" className="font-medium underline decoration-accent underline-offset-2">{selected.patternName}</Link> · <span className="text-muted">Customer:</span> <Link href="/admin/customers" className="font-medium underline decoration-accent underline-offset-2">{selected.customerId}</Link> · <span className="text-muted">Entitlement:</span> {selected.entitlementId} (see Entitlements tab)</p>
             <p><span className="text-muted">Status:</span> <StatusBadge status={selected.status} /> · <span className="text-muted">Submitted:</span> {fmtDateTime(selected.createdAt)}</p>
             <div>
               <h3 className="font-display text-base font-bold">Colours chosen</h3>
@@ -344,8 +345,8 @@ export default function AdminCustomizationsPage() {
 
       <Modal open={entDetail !== null} onClose={() => setEntDetail(null)} title={entDetail ? `Entitlement ${entDetail.id}` : "Entitlement"} wide>
         {entDetail ? (
-          <div className="space-y-3 text-sm">
-            <p><StatusBadge status={entDetail.status} /> <span className="text-muted">· {entDetail.pathway} · customer {entDetail.customerId}</span></p>
+          <div className="space-y-3 text-[13px]">
+            <p><StatusBadge status={entDetail.status} /> <span className="text-muted">· {entDetail.pathway} · customer </span><Link href="/admin/customers" className="font-medium underline decoration-accent underline-offset-2">{entDetail.customerId}</Link>{entDetail.paymentId ? (<span className="text-muted"> · payment <Link href="/admin/payments" className="font-medium underline decoration-accent underline-offset-2">{entDetail.paymentId}</Link></span>) : null}</p>
             <h3 className="font-display text-base font-bold">Usage history</h3>
             {entDetail.history.length === 0 ? <p className="text-muted">No history recorded.</p> : (
               <ul className="divide-y divide-border">
@@ -371,9 +372,9 @@ export default function AdminCustomizationsPage() {
 
       <Modal open={review !== null} onClose={() => setReview(null)} title={review ? `Request ${review.id}` : "Request"} wide>
         {review ? (
-          <div className="space-y-4 text-sm">
-            <p><span className="text-muted">Customer:</span> {review.customerId} · <span className="text-muted">Status:</span> <StatusBadge status={review.status} /></p>
-            <p><span className="text-muted">Previous design:</span> {review.customizationId ?? "None"}</p>
+          <div className="space-y-4 text-[13px]">
+            <p><span className="text-muted">Customer:</span> <Link href="/admin/customers" className="font-medium underline decoration-accent underline-offset-2">{review.customerId}</Link> · <span className="text-muted">Status:</span> <StatusBadge status={review.status} /></p>
+            <p><span className="text-muted">Previous design:</span> {review.customizationId ? <Link href={`/customize/${review.customizationId}`} className="font-medium underline decoration-accent underline-offset-2">{review.customizationId}</Link> : "None"}</p>
             <div>
               <h3 className="font-display text-base font-bold">Description</h3>
               <p className="mt-1 whitespace-pre-wrap rounded-lg bg-surface-warm p-3">{review.description}</p>
@@ -404,7 +405,7 @@ export default function AdminCustomizationsPage() {
             ) : (
               <>
                 {review.adminComment ? <p><span className="text-muted">Admin comment:</span> {review.adminComment}</p> : null}
-                <p><span className="text-muted">Payment:</span> {review.paymentRequired ? `${ghs(review.paymentAmount)} required` : "Not required"}{review.paymentId ? ` · payment ${review.paymentId}` : ""}</p>
+                <p><span className="text-muted">Payment:</span> {review.paymentRequired ? `${ghs(review.paymentAmount)} required` : "Not required"}{review.paymentId ? (<span className="text-muted"> · payment <Link href="/admin/payments" className="font-medium underline decoration-accent underline-offset-2">{review.paymentId}</Link></span>) : ""}</p>
                 {review.newEntitlementId ? <p><span className="text-muted">New entitlement:</span> {review.newEntitlementId}</p> : null}
                 {(review.status === "approved" || review.status === "payment-confirmed") ? (
                   <button type="button" onClick={() => grantRequest(review)} className={btnPrimary}>

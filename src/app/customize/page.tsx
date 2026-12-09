@@ -18,12 +18,22 @@ export default function CustomizeGalleryPage() {
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState("All");
   const [error, setError] = useState("");
+  const [signedIn, setSignedIn] = useState(false);
+  const [signedInName, setSignedInName] = useState("");
 
   useEffect(() => {
     api<{ patterns: Pattern[]; palettes: Palette[] }>("/api/patterns")
       .then((d) => setPatterns(d.patterns.filter((p) => p.active)))
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
+    // Guest-only copy (the register banner + Sign in link) must disappear
+    // once the visitor is signed in — round 3.
+    api<{ signedIn: boolean; name?: string }>("/api/auth/session")
+      .then((s) => {
+        setSignedIn(s.signedIn === true);
+        if (s.name) setSignedInName(s.name);
+      })
+      .catch(() => setSignedIn(false));
   }, []);
 
   const categories = useMemo(
@@ -45,21 +55,27 @@ export default function CustomizeGalleryPage() {
           <Link href="/book" className="text-accent-deep underline">Book a consultation</Link>
           <Link href="/customer" className="text-accent-deep underline">Track an order</Link>
           <Link href="/dashboard" className="text-accent-deep underline">My dashboard</Link>
-          <Link href="/auth/login" className="text-accent-deep underline">Sign in</Link>
+          {signedIn ? (
+            <span className="text-muted">Signed in{signedInName ? ` as ${signedInName}` : ""}</span>
+          ) : (
+            <Link href="/auth/login" className="text-accent-deep underline">Sign in</Link>
+          )}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-accent/50 bg-surface-warm p-4 text-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
-          <p>
-            <strong>Customization needs a registered account or approved verified access</strong> — guests
-            can purchase only. Create an account, then open a design in the studio.
-          </p>
-          <Link
-            href="/auth/register"
-            className="mt-3 inline-block shrink-0 rounded-full bg-accent px-5 py-2.5 font-semibold text-accent-ink sm:mt-0"
-          >
-            Register to customize
-          </Link>
-        </div>
+        {!signedIn && (
+          <div className="mt-6 rounded-2xl border border-accent/50 bg-surface-warm p-4 text-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
+            <p>
+              <strong>Customization needs a registered account or approved verified access</strong> — guests
+              can purchase only. Create an account, then open a design in the studio.
+            </p>
+            <Link
+              href="/auth/register"
+              className="mt-3 inline-block shrink-0 rounded-full bg-accent px-5 py-2.5 font-semibold text-accent-ink sm:mt-0"
+            >
+              Register to customize
+            </Link>
+          </div>
+        )}
 
         {error && (
           <p className="mt-6 rounded-xl border border-accent-deep/30 bg-accent-deep/5 px-4 py-3 text-sm text-accent-deep" role="alert">

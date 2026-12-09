@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
   if (checking) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-bg px-4">
-        <p className="text-sm text-muted">Checking your session…</p>
+        <p className="text-[13px] text-muted">Checking your session…</p>
       </main>
     );
   }
@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
             <Logo width={180} />
           </div>
           <h1 className="text-center font-display text-2xl font-bold">Admin sign-in</h1>
-          <p className="mt-1 text-center text-sm text-muted">Kwadat Kente Gallery — staff only.</p>
+          <p className="mt-1 text-center text-[13px] text-muted">Kwadat Kente Gallery — staff only.</p>
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
             <div>
               <label htmlFor="admin-email" className={labelCls}>
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
               />
             </div>
             {error ? (
-              <p className="rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">
+              <p className="rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-[13px] text-danger" role="alert">
                 {error}
               </p>
             ) : null}
@@ -125,7 +125,7 @@ export default function AdminLoginPage() {
           </form>
           <div className="mt-6 rounded-xl border border-border bg-surface-warm p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Demo logins — password for all: kwadat-demo-2026</p>
-            <ul className="mt-2 space-y-1.5 text-sm">
+            <ul className="mt-2 space-y-1.5 text-[13px]">
               {DEMO_LOGINS.map((d) => (
                 <li key={d.email} className="flex items-center justify-between gap-2">
                   <span>

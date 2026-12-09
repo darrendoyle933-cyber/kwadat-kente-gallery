@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
+import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
 import { fmtDate, fmtDateTime, ghs } from "@/lib/format";
 import { toast } from "@/components/Toast";
@@ -23,6 +25,7 @@ export default function AdminPaymentsPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [verifying, setVerifying] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Payment | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -70,12 +73,12 @@ export default function AdminPaymentsPage() {
     <div>
       <PageHead title="Payments" intro="Successful, failed and pending transactions with references, verification and reconciliation info. Demo only — verification is simulated server-side." />
       <ErrorNote message={error} />
-      <p className="mb-4 text-sm text-muted">
+      <p className="mb-4 text-[13px] text-muted">
         {totals.successful} successful ({ghs(totals.successfulAmount)}) · {totals.pending} pending · {totals.failed} failed.
         A browser redirect is never proof of payment — only server verification flips a payment to successful.
       </p>
       {loading ? (
-        <p className="text-sm text-muted">Loading payments…</p>
+        <p className="text-[13px] text-muted">Loading payments…</p>
       ) : (
         <AdminTable
           search={q} onSearch={setQ} searchPlaceholder="Search by reference, customer or provider ref…"
@@ -106,10 +109,12 @@ export default function AdminPaymentsPage() {
             {filtered.map((p) => (
               <tr key={p.id} className="border-b border-border last:border-0 hover:bg-surface-warm/50">
                 <td className={tdCls}>
-                  <span className="font-medium">{p.ref}</span>
+                  <button type="button" onClick={() => setSelected(p)} className="font-medium underline decoration-accent underline-offset-2">
+                    {p.ref}
+                  </button>
                   <span className="block text-xs text-muted">{p.providerRef ?? "No provider ref yet"}</span>
                 </td>
-                <td className={tdCls}>{p.customerName}</td>
+                <td className={tdCls}><Link href="/admin/customers" className="underline decoration-accent underline-offset-2">{p.customerName}</Link></td>
                 <td className={tdCls}>
                   <Badge tone={p.purpose === "order" ? "grey" : "blue"}>{p.purpose.replace(/-/g, " ")}</Badge>
                   <span className="block text-xs text-muted">
@@ -122,13 +127,16 @@ export default function AdminPaymentsPage() {
                 <td className={tdCls}>{p.verified ? <Badge tone="green">Verified</Badge> : <Badge tone="gold">Unverified</Badge>}</td>
                 <td className={tdCls}>{fmtDate(p.createdAt)}</td>
                 <td className={tdCls}>
-                  {p.status === "pending" ? (
-                    <button type="button" disabled={verifying === p.id} onClick={() => verify(p)} className={btnGhost}>
-                      {verifying === p.id ? "Verifying…" : "Verify (demo)"}
-                    </button>
-                  ) : (
-                    <span className="text-xs text-muted">{fmtDateTime(p.updatedAt)}</span>
-                  )}
+                  <span className="flex flex-wrap gap-1">
+                    <button type="button" onClick={() => setSelected(p)} className={btnGhost}>View</button>
+                    {p.status === "pending" ? (
+                      <button type="button" disabled={verifying === p.id} onClick={() => verify(p)} className={btnGhost}>
+                        {verifying === p.id ? "Verifying…" : "Verify (demo)"}
+                      </button>
+                    ) : (
+                      <span className="self-center text-xs text-muted">{fmtDateTime(p.updatedAt)}</span>
+                    )}
+                  </span>
                 </td>
               </tr>
             ))}
@@ -140,6 +148,53 @@ export default function AdminPaymentsPage() {
         customization payments activate the entitlement; additional-customization payments mark the request
         “payment-confirmed” so the admin can grant the new entitlement. Failed payments change nothing.
       </p>
+
+      <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected ? `Payment ${selected.ref}` : "Payment"} wide>
+        {selected ? (
+          <div className="space-y-4 text-[13px]">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <p><span className="text-muted">Amount:</span> {ghs(selected.amount)}</p>
+              <p><span className="text-muted">Method:</span> {selected.method}</p>
+              <p><span className="text-muted">Status:</span> <StatusBadge status={selected.status} /></p>
+              <p><span className="text-muted">Verified:</span> {selected.verified ? <Badge tone="green">Server-verified</Badge> : <Badge tone="gold">Unverified</Badge>}</p>
+              <p><span className="text-muted">Provider ref:</span> {selected.providerRef ?? "None yet"}</p>
+              <p><span className="text-muted">Purpose:</span> {selected.purpose.replace(/-/g, " ")}</p>
+              <p><span className="text-muted">Customer:</span> <Link href="/admin/customers" className="font-medium underline decoration-accent underline-offset-2">{selected.customerName}</Link></p>
+              <p><span className="text-muted">Created:</span> {fmtDateTime(selected.createdAt)}</p>
+              <p><span className="text-muted">Last updated:</span> {fmtDateTime(selected.updatedAt)}</p>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-bold">Linked record</h3>
+              <p className="mt-1">
+                {selected.orderId ? (
+                  <span>Order <Link href="/admin/orders" className="font-medium underline decoration-accent underline-offset-2">{selected.orderId}</Link> — open Orders to review it.</span>
+                ) : selected.customizationId ? (
+                  <span>Design <Link href={`/customize/${selected.customizationId}`} className="font-medium underline decoration-accent underline-offset-2">{selected.customizationId}</Link> — open it in the studio.</span>
+                ) : selected.additionalRequestId ? (
+                  <span>Additional request <Link href="/admin/customizations" className="font-medium underline decoration-accent underline-offset-2">{selected.additionalRequestId}</Link> — review it under Customizations.</span>
+                ) : (
+                  "No linked order, design or request."
+                )}
+              </p>
+            </div>
+            <p className="text-xs text-muted">A browser redirect is never proof of payment — only server verification flips a payment to successful.</p>
+            <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+              {selected.status === "pending" ? (
+                <button
+                  type="button"
+                  disabled={verifying === selected.id}
+                  onClick={async () => { await verify(selected); setSelected((prev) => (prev ? { ...prev, status: "successful", verified: true } : prev)); }}
+                  className={btnGhost}
+                >
+                  {verifying === selected.id ? "Verifying…" : "Verify (demo)"}
+                </button>
+              ) : null}
+              <Link href="/admin/orders" className={btnGhost}>Orders →</Link>
+              <Link href="/admin/customizations" className={btnGhost}>Customizations →</Link>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
     </div>
   );
 }

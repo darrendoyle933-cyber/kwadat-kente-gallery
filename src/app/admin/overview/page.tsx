@@ -22,6 +22,7 @@ const QUEUE_HREF: Record<string, string> = {
   request: "/admin/customizations",
   payment: "/admin/payments",
   order: "/admin/orders",
+  registration: "/admin/customers",
 };
 
 /** Kind dot colour for the action queue / activity feed (colour + text, never colour alone). */
@@ -80,11 +81,11 @@ export default function AdminOverviewPage() {
       <div>
         <PageHead title="Overview" />
         <ErrorNote message={error} />
-        <p className="text-sm text-muted">Your role may not have access to this module. Use the sidebar to open a section you can view.</p>
+        <p className="text-[13px] text-muted">Your role may not have access to this module. Use the sidebar to open a section you can view.</p>
       </div>
     );
   }
-  if (!data) return <p className="text-sm text-muted">Loading overview…</p>;
+  if (!data) return <p className="text-[13px] text-muted">Loading overview…</p>;
   const c = data.cards;
 
   return (
@@ -94,15 +95,15 @@ export default function AdminOverviewPage() {
         <DemoBanner />
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-        <StatCard compact href="/admin/customers" title="Registered customers" value={String(c.registeredCustomers)} sub={`${c.guestCustomers} guest customers`} />
-        <StatCard compact href="/admin/orders" title="Total orders" value={String(c.totalOrders)} sub={`${c.pendingOrders} pending · ${c.completedOrders} completed`} delta={ordersDelta} />
-        <StatCard compact href="/admin/orders" title="Total sales" value={ghs(c.totalSales)} sub={`Revenue received ${ghs(c.revenue)}`} delta={revenueDelta} accent />
-        <StatCard compact href="/admin/payments" title="Payments" value={String(c.successfulPayments)} sub={`${c.pendingPayments} pending · ${c.failedPayments} failed`} />
-        <StatCard compact href="/admin/consultations" title="Consultation bookings" value={String(c.bookings)} sub={`${c.upcomingBookings} upcoming`} />
-        <StatCard compact href="/admin/customizations" title="Customizations" value={String(c.pendingCustomizations)} sub={`${c.completedCustomizations} submitted`} />
-        <StatCard compact href="/admin/customizations" title="Additional requests" value={String(c.pendingRequests)} sub={`${c.approvedRequests} approved`} />
-        <StatCard compact href="/admin/customizations" title="Entitlements" value={String(c.activeEntitlements)} sub={`${c.usedEntitlements} used`} />
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <StatCard compact tone="gold" href="/admin/customers" title="Registered customers" value={String(c.registeredCustomers)} sub={`${c.guestCustomers} guest customers`} />
+        <StatCard compact tone="green" href="/admin/orders" title="Total orders" value={String(c.totalOrders)} sub={`${c.pendingOrders} pending · ${c.completedOrders} completed`} delta={ordersDelta} />
+        <StatCard compact tone="red" href="/admin/orders" title="Total sales" value={ghs(c.totalSales)} sub={`Revenue received ${ghs(c.revenue)}`} delta={revenueDelta} accent />
+        <StatCard compact tone="warm" href="/admin/payments" title="Payments" value={String(c.successfulPayments)} sub={`${c.pendingPayments} pending · ${c.failedPayments} failed`} />
+        <StatCard compact tone="gold" href="/admin/consultations" title="Consultation bookings" value={String(c.bookings)} sub={`${c.upcomingBookings} upcoming`} />
+        <StatCard compact tone="green" href="/admin/customizations" title="Customizations" value={String(c.pendingCustomizations)} sub={`${c.completedCustomizations} submitted`} />
+        <StatCard compact tone="red" href="/admin/customizations" title="Additional requests" value={String(c.pendingRequests)} sub={`${c.approvedRequests} approved`} />
+        <StatCard compact tone="warm" href="/admin/customizations" title="Entitlements" value={String(c.activeEntitlements)} sub={`${c.usedEntitlements} used`} />
       </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-12">
@@ -122,7 +123,7 @@ export default function AdminOverviewPage() {
             </div>
           </div>
           {monthly.length === 0 ? (
-            <p className="text-sm text-muted">No months in the selected range.</p>
+            <p className="text-[13px] text-muted">No months in the selected range.</p>
           ) : (
             <div className="flex items-end gap-3 overflow-x-auto pb-1" role="img" aria-label="Bar chart of orders and revenue by month">
               {monthly.map((m) => (
@@ -164,7 +165,7 @@ export default function AdminOverviewPage() {
             }
           />
           {data.queue.length === 0 ? (
-            <p className="text-sm text-muted">Nothing needs attention right now.</p>
+            <p className="text-[13px] text-muted">Nothing needs attention right now.</p>
           ) : (
             <ul className="divide-y divide-border/70">
               {data.queue.slice(0, 5).map((q) => (
@@ -190,17 +191,17 @@ export default function AdminOverviewPage() {
             action={<Link href="/admin/audit" className="whitespace-nowrap text-xs font-semibold text-accent-deep underline">Audit log →</Link>}
           />
           {data.recent.length === 0 ? (
-            <p className="text-sm text-muted">No recent activity.</p>
+            <p className="text-[13px] text-muted">No recent activity.</p>
           ) : (
             <ul className="divide-y divide-border/70">
               {data.recent.slice(0, 5).map((r) => (
                 <li key={`${r.kind}-${r.id}-${r.at}`} className="flex items-start gap-2 py-[3px] text-[13px]">
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${KIND_DOT[r.kind] ?? "bg-muted"}`} aria-hidden="true" />
                   <span className="min-w-0">
-                    <span className="font-medium [overflow-wrap:anywhere]">
+                    <Link href={QUEUE_HREF[r.kind] ?? "/admin/overview"} className="font-medium underline decoration-accent underline-offset-2 [overflow-wrap:anywhere]">
                       {r.title}
                       <span className="ml-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">{KIND_LABEL[r.kind] ?? r.kind}</span>
-                    </span>
+                    </Link>
                     <span className="block text-xs text-muted">
                       {r.detail} · {fmtDateTime(r.at)}
                     </span>

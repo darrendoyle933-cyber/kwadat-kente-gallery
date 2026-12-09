@@ -53,32 +53,33 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="admin-shell min-h-screen bg-bg">
       <div className="kente-strip kente-strip-top" aria-hidden="true" />
       <div className="mx-auto flex max-w-7xl">
-        <aside className="sticky top-0 hidden h-[calc(100vh-6px)] w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-5 md:flex">
+        <aside className="sticky top-0 hidden h-[calc(100vh-6px)] w-56 shrink-0 flex-col border-r border-border bg-surface px-4 py-5 md:flex">
           <Link href="/admin/overview" className="mb-5 block px-1">
             <p className="font-display text-[19px] font-bold leading-tight">Kwadat Kente Gallery</p>
             <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Admin dashboard</p>
           </Link>
           <AdminSidebarNav items={visible} />
-          <div className="mt-auto rounded-xl border border-border bg-bg px-3 py-2.5">
+          {/* Plain-text tip area under a divider (workflow §3 — no card-style blocks). */}
+          <div className="mt-auto border-t border-border pt-3">
             <p className="flex items-center gap-2 text-[13px] font-semibold">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-[#7a5f0a]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-gold-deep">
                 {admin.name.charAt(0)}
               </span>
               <span className="min-w-0 truncate">{admin.name}</span>
             </p>
             <p className="mt-1 truncate text-[11px] text-muted">{admin.email}</p>
-            <p className="mt-1.5 border-t border-border/70 pt-1.5 text-[11px] text-muted">Demo — prices, payments and data are placeholders.</p>
+            <p className="mt-1.5 text-[11px] text-muted">Demo — prices, payments and data are placeholders.</p>
           </div>
         </aside>
         <div className="min-w-0 flex-1">
           <header className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/80 px-4 py-2.5 backdrop-blur sm:px-6">
-            <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-[#7a5f0a]">
+            <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-gold-deep">
               {ROLE_LABELS[admin.role]}
             </span>
-            <span className="text-sm font-medium">{admin.name}</span>
-            <span className="hidden text-sm text-muted sm:inline">{admin.email}</span>
+            <span className="text-[13px] font-medium">{admin.name}</span>
+            <span className="hidden text-[13px] text-muted sm:inline">{admin.email}</span>
             <form action={signOut} className="ml-auto">
-              <button type="submit" className="rounded-lg border border-border px-3 py-1.5 text-sm transition hover:bg-surface-warm">
+              <button type="submit" className="rounded-lg border border-border px-3 py-1.5 text-[13px] transition hover:bg-surface-warm">
                 Sign out
               </button>
             </form>

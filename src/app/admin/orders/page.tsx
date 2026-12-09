@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
 import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
@@ -89,7 +90,7 @@ export default function AdminOrdersPage() {
       <PageHead title="Orders" intro="All, guest and registered orders by status — with delivery info, reference tracking and production stages." />
       <ErrorNote message={error} />
       {loading ? (
-        <p className="text-sm text-muted">Loading orders…</p>
+        <p className="text-[13px] text-muted">Loading orders…</p>
       ) : (
         <AdminTable
           search={q} onSearch={setQ} searchPlaceholder="Search by reference, name or contact…"
@@ -133,9 +134,9 @@ export default function AdminOrdersPage() {
 
       <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected ? `Order ${selected.order.ref}` : "Order"} wide>
         {selected ? (
-          <div className="space-y-4 text-sm">
+          <div className="space-y-4 text-[13px]">
             <div className="grid gap-2 sm:grid-cols-2">
-              <p><span className="text-muted">Customer:</span> {selected.order.customerName}</p>
+              <p><span className="text-muted">Customer:</span> <Link href="/admin/customers" className="font-medium underline decoration-accent underline-offset-2">{selected.order.customerName}</Link></p>
               <p><span className="text-muted">Contact:</span> {selected.order.customerEmail} · {selected.order.customerPhone}</p>
               <p><span className="text-muted">Delivery:</span> {selected.order.deliveryAddress} ({selected.order.deliveryArea})</p>
               <p><span className="text-muted">Payment method:</span> {selected.order.paymentMethod}</p>
@@ -148,7 +149,7 @@ export default function AdminOrdersPage() {
                 {selected.order.items.map((it, i) => (
                   <li key={`${it.productId}-${i}`} className="flex flex-wrap justify-between gap-2 py-2">
                     <span>
-                      <span className="font-medium">{it.name}</span> × {it.quantity}
+                      <Link href={`/shop/${it.productId}`} className="font-medium underline decoration-accent underline-offset-2">{it.name}</Link> × {it.quantity}
                       <span className="block text-xs text-muted">{it.colourway} · {it.pattern} · {it.length}</span>
                     </span>
                     <span>{ghs(it.lineTotal)}</span>
@@ -170,7 +171,7 @@ export default function AdminOrdersPage() {
                 <ul className="mt-1 space-y-1">
                   {selected.payments.map((p) => (
                     <li key={p.id} className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium">{p.ref}</span> <StatusBadge status={p.status} />
+                      <Link href="/admin/payments" className="font-medium underline decoration-accent underline-offset-2">{p.ref}</Link> <StatusBadge status={p.status} />
                       <span>{ghs(p.amount)}</span>
                       <span className="text-xs text-muted">{p.verified ? "Server-verified" : "Not verified"}</span>
                     </li>

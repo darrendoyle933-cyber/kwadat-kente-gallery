@@ -14,6 +14,28 @@
   --color-green: #1e5b3c;
   --color-danger: #8c1d18;
   --color-border: #e4dccb;
+  /* Derived from the FigCraft palette (not new colours): dark gold for
+     readable text on gold tints, and light text for use on ink grounds. */
+  --color-gold-deep: #7a5f0a;
+  --color-on-ink: #c9bfa9;
+  /* shadcn/ui semantic tokens, mapped onto the Kwadat tokens above
+     (NOT shadcn's default zinc palette). --color-accent stays gold and
+     --color-muted stays the muted TEXT colour, so the ui components use
+     --color-surface-warm for hover fills instead of bg-accent. */
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: var(--color-accent-ink);
+  --color-secondary: var(--color-surface-warm);
+  --color-secondary-foreground: var(--color-ink);
+  --color-accent-foreground: var(--color-accent-ink);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-accent);
   --radius-card: 16px;
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -32,6 +54,8 @@
   --color-green: #3d8a63;
   --color-danger: #c0453d;
   --color-border: #3a332a;
+  --color-gold-deep: #d9b84a;
+  --color-on-ink: #5c554a;
   --radius-card: 16px;
 }
 
@@ -45,6 +69,15 @@
   h1, h2, h3 {
     @apply font-display;
   }
+}
+
+/* Colour spectrum pad (customizer): hue across, saturation down.
+   The rainbow + grey are the functional spectrum itself, not brand colours,
+   so they live here in globals.css — the only place raw hex may appear. */
+.colour-pad {
+  background:
+    linear-gradient(to top, #808080 0%, transparent 100%),
+    linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
 }
 
 /* Kente strip — four vertical strips: gold, deep red, green, near-black.
@@ -112,14 +145,9 @@
   outline-offset: 2px;
 }
 
-/* Modal sheet on mobile */
-@media (max-width: 639px) {
-  .modal-sheet {
-    align-items: flex-end !important;
-  }
-  .modal-sheet > div {
-    border-radius: 20px 20px 0 0 !important;
-    max-height: 92vh !important;
-    width: 100% !important;
-  }
+/* Dashboard design system (§2): admin body text is 13px by default;
+   explicit sizes (text-xs, text-xl, …) still win where set. */
+.admin-shell {
+  font-size: 13px;
 }
+

@@ -42,6 +42,12 @@ export function AdminIcon({ name, className = "h-5 w-5" }: { name: string; class
       return (<svg {...common}><circle cx="12" cy="12" r="3" /><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" /></svg>);
     case "audit":
       return (<svg {...common}><rect x="6" y="4" width="12" height="17" rx="2" /><path d="M9 4.5V2.8h6v1.7M9.5 12h5M9.5 16h3" /></svg>);
+    case "home":
+      return (<svg {...common}><path d="M4 11l8-7 8 7" /><path d="M6 9.5V20h12V9.5" /></svg>);
+    case "shop":
+      return (<svg {...common}><path d="M6 8h12l-1.2 12H7.2L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>);
+    case "guest":
+      return (<svg {...common}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-3.8-3.8" /></svg>);
     default:
       return (<svg {...common}><circle cx="12" cy="12" r="8" /></svg>);
   }
@@ -73,11 +79,23 @@ const SIDEBAR_GROUPS: { label: string; modules: AdminModule[] }[] = [
   { label: "System", modules: ["design", "reports", "settings", "audit"] },
 ];
 
+/** Public pages, reachable from the dashboard so there are no dead ends:
+ *  every admin can jump to the shop, the studio, bookings and the customer
+ *  views without leaving the admin session behind. */
+export const SITE_LINKS: { href: string; label: string; icon: string }[] = [
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/shop", label: "Shop", icon: "shop" },
+  { href: "/customize", label: "Customize studio", icon: "customizations" },
+  { href: "/book", label: "Book a consultation", icon: "consultations" },
+  { href: "/dashboard", label: "Customer dashboard", icon: "overview" },
+  { href: "/customer", label: "Guest order lookup", icon: "guest" },
+];
+
 export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
   const pathname = usePathname();
   const byModule = new Map(items.map((i) => [i.module, i]));
   return (
-    <nav aria-label="Admin sections" className="flex flex-col gap-4">
+    <nav aria-label="Admin sections" className="flex flex-col gap-3">
       {SIDEBAR_GROUPS.map((g) => {
         const groupItems = g.modules.map((m) => byModule.get(m)).filter((i): i is AdminNavItem => Boolean(i));
         if (groupItems.length === 0) return null;
@@ -92,13 +110,13 @@ export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
                     key={n.href}
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition ${
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition ${
                       active
-                        ? "bg-accent/15 font-semibold text-ink shadow-[inset_2px_0_0_#C9A227]"
+                        ? "bg-accent/15 font-semibold text-ink shadow-[inset_2px_0_0_var(--color-accent)]"
                         : "font-medium text-ink/80 hover:bg-surface-warm hover:text-ink"
                     }`}
                   >
-                    <AdminIcon name={n.module} className={`h-5 w-5 shrink-0 ${active ? "text-accent-deep" : "text-muted"}`} />
+                    <AdminIcon name={n.module} className={`h-3.5 w-3.5 shrink-0 ${active ? "text-accent-deep" : "text-muted"}`} />
                     <span>{n.label}</span>
                     <Badge count={n.badge} />
                   </Link>
@@ -108,6 +126,19 @@ export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
           </div>
         );
       })}
+      <div>
+        <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">View site</p>
+        <ul className="flex flex-col gap-0.5">
+          {SITE_LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-ink/80 transition hover:bg-surface-warm hover:text-ink">
+                <AdminIcon name={l.icon} className="h-3.5 w-3.5 shrink-0 text-muted" />
+                <span>{l.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }
@@ -234,7 +265,7 @@ export function AdminBottomNav({ items }: { items: AdminNavItem[] }) {
                 <ul className="divide-y divide-border rounded-2xl border border-border bg-bg">
                   {rest.map((n) => (
                     <li key={n.href}>
-                      <Link href={n.href} onClick={() => setMoreOpen(false)} className="flex min-h-[48px] items-center gap-3 px-4 py-2 text-sm font-medium">
+                      <Link href={n.href} onClick={() => setMoreOpen(false)} className="flex min-h-[48px] items-center gap-3 px-4 py-2 text-[13px] font-medium">
                         <AdminIcon name={n.module} className="h-5 w-5 text-accent-deep" />
                         {n.label}
                         <span className="ml-auto text-muted" aria-hidden="true">›</span>
@@ -244,6 +275,20 @@ export function AdminBottomNav({ items }: { items: AdminNavItem[] }) {
                 </ul>
               </div>
             )}
+            <div className="px-4 pb-6">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">View site</p>
+              <ul className="divide-y divide-border rounded-2xl border border-border bg-bg">
+                {SITE_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} onClick={() => setMoreOpen(false)} className="flex min-h-[48px] items-center gap-3 px-4 py-2 text-[13px] font-medium">
+                      <AdminIcon name={l.icon} className="h-5 w-5 text-accent-deep" />
+                      {l.label}
+                      <span className="ml-auto text-muted" aria-hidden="true">›</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       )}

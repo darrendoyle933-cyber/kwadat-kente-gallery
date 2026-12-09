@@ -3,29 +3,31 @@ import type { ReactNode } from "react";
 
 /** Shared admin chrome: summary card, status badge, form/button class tokens.
  * SaaS restyle (Dec 2026): quiet chrome, tabular numerals, restrained gold
- * accent reserved for state/meaning, soft shadows, hairline borders. */
+ * accent reserved for state/meaning, soft shadows, hairline borders.
+ * Design system (§2): body/buttons 13px, table text 12px, table headers
+ * 10px uppercase, KPI values 20px, card titles 13px. */
 
 export const inputCls =
-  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25";
+  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-[13px] text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25";
 export const selectCls = inputCls;
 export const labelCls = "mb-1 block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted";
 export const btnPrimary =
-  "inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:bg-[#d4af33] disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-[13px] font-semibold text-ink shadow-sm transition hover:opacity-90 disabled:opacity-50";
 export const btnGhost =
-  "inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition hover:bg-surface-warm disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-2 text-[13px] font-medium text-ink transition hover:bg-surface-warm disabled:opacity-50";
 export const btnDanger =
-  "inline-flex items-center justify-center rounded-lg border border-danger/40 bg-surface px-3 py-2 text-sm font-medium text-danger transition hover:bg-surface-warm disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-lg border border-danger/40 bg-surface px-3 py-2 text-[13px] font-medium text-danger transition hover:bg-surface-warm disabled:opacity-50";
 export const cardCls =
   "rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(20,18,16,0.05),0_1px_3px_rgba(20,18,16,0.03)]";
-export const thCls = "px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.1em] text-muted";
-export const tdCls = "px-3 py-2.5 align-top text-sm";
+export const thCls = "px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted";
+export const tdCls = "px-3 py-2.5 align-top text-xs";
 
 const TONES: Record<string, string> = {
-  gold: "bg-accent/15 text-[#7a5f0a]",
+  gold: "bg-accent/15 text-gold-deep",
   green: "bg-green/10 text-green",
   red: "bg-danger/10 text-danger",
   grey: "bg-surface-warm text-muted",
-  blue: "bg-[#1d4ed8]/10 text-[#1d4ed8]",
+  blue: "bg-green/10 text-green",
 };
 
 const DOTS: Record<string, string> = {
@@ -33,7 +35,7 @@ const DOTS: Record<string, string> = {
   green: "bg-green",
   red: "bg-danger",
   grey: "bg-muted",
-  blue: "bg-[#1d4ed8]",
+  blue: "bg-green",
 };
 
 export function Badge({ tone = "grey", children }: { tone?: keyof typeof TONES | string; children: ReactNode }) {
@@ -75,6 +77,16 @@ export function DeltaChip({ delta }: { delta: Delta }) {
   );
 }
 
+/** Pastel card tints (workflow §1/§9 — Tremor-style KPI cards, one tint each).
+ * The tint is the card's own background; the hero (revenue) card keeps the
+ * gold ring on top of its tint. */
+const CARD_TONES: Record<string, string> = {
+  gold: "border-accent/30 bg-accent/10",
+  green: "border-green/30 bg-green/10",
+  red: "border-danger/30 bg-danger/10",
+  warm: "border-border bg-surface-warm",
+};
+
 export default function StatCard({
   href,
   title,
@@ -83,6 +95,7 @@ export default function StatCard({
   compact = false,
   delta,
   accent = false,
+  tone = "warm",
 }: {
   href: string;
   title: string;
@@ -93,20 +106,22 @@ export default function StatCard({
   delta?: Delta;
   /** Gold highlight for the single hero metric (revenue). */
   accent?: boolean;
+  /** Pastel tint for the compact card (one tint per KPI). */
+  tone?: keyof typeof CARD_TONES;
 }) {
   if (compact) {
     return (
       <Link
         href={href}
-        className={`group block rounded-2xl border bg-surface p-3 shadow-[0_1px_2px_rgba(20,18,16,0.05)] transition hover:-translate-y-px hover:border-accent/60 hover:shadow-[0_4px_12px_rgba(20,18,16,0.08)] ${
-          accent ? "border-accent/60 ring-1 ring-accent/30" : "border-border"
+        className={`group block rounded-2xl border p-3 shadow-[0_1px_2px_rgba(20,18,16,0.05)] transition hover:-translate-y-px hover:border-accent/60 hover:shadow-[0_4px_12px_rgba(20,18,16,0.08)] ${
+          accent ? "border-accent/60 bg-accent/10 ring-1 ring-accent/30" : CARD_TONES[tone]
         }`}
       >
-        <p className="flex items-start justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+        <p className="flex items-start justify-between gap-2 text-[13px] font-semibold text-muted">
           <span>{title}</span>
           {delta ? <DeltaChip delta={delta} /> : null}
         </p>
-        <p className="tnum mt-1 font-display text-[22px] font-bold leading-tight">{value}</p>
+        <p className="tnum mt-1 font-display text-xl font-bold leading-tight">{value}</p>
         {sub ? (
           <p className="mt-0.5 truncate text-[11px] text-muted" title={sub}>
             {sub}
@@ -117,11 +132,11 @@ export default function StatCard({
   }
   return (
     <Link href={href} className={`${cardCls} block transition hover:-translate-y-px hover:border-accent/60 hover:shadow-[0_4px_12px_rgba(20,18,16,0.08)]`}>
-      <p className="flex items-start justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+      <p className="flex items-start justify-between gap-2 text-[13px] font-semibold text-muted">
         <span>{title}</span>
         {delta ? <DeltaChip delta={delta} /> : null}
       </p>
-      <p className="tnum mt-1 font-display text-2xl font-bold leading-tight">{value}</p>
+      <p className="tnum mt-1 font-display text-xl font-bold leading-tight">{value}</p>
       {sub ? <p className="mt-1 text-xs text-muted">{sub}</p> : null}
     </Link>
   );
@@ -141,7 +156,7 @@ export function PageHead({ title, intro, eyebrow = "Admin dashboard", children }
     <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">{eyebrow}</p>
-        <h1 className="mt-0.5 font-display text-2xl font-bold leading-tight sm:text-[28px]">{title}</h1>
+        <h1 className="mt-0.5 font-display text-xl font-bold leading-tight">{title}</h1>
         {intro ? <p className="mt-0.5 max-w-2xl text-[13px] text-muted">{intro}</p> : null}
       </div>
       {children}
@@ -155,7 +170,7 @@ export function SectionHead({ label, title, action }: { label: string; title: st
     <div className="mb-2 flex items-center justify-between gap-2">
       <div className="min-w-0">
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
-        <h2 className="truncate font-display text-[17px] font-bold leading-tight">{title}</h2>
+        <h2 className="truncate text-[13px] font-semibold leading-tight">{title}</h2>
       </div>
       {action ? <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">{action}</div> : null}
     </div>
@@ -165,7 +180,7 @@ export function SectionHead({ label, title, action }: { label: string; title: st
 export function ErrorNote({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <div className="mb-4 rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">
+    <div className="mb-4 rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-[13px] text-danger" role="alert">
       {message}
     </div>
   );

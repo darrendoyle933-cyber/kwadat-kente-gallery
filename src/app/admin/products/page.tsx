@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import AdminTable from "@/components/admin/AdminTable";
 import Modal from "@/components/Modal";
 import { api } from "@/lib/client-api";
@@ -55,6 +56,7 @@ export default function AdminProductsPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Product | null>(null);
+  const [viewing, setViewing] = useState<Product | null>(null);
   const [adding, setAdding] = useState(false);
   const [editingPattern, setEditingPattern] = useState<Pattern | null>(null);
   const [patternForm, setPatternForm] = useState<{ name: string; category: string; description: string; regions: { key: string; label: string; defaultColour: string }[] }>({ name: "", category: "", description: "", regions: [] });
@@ -68,19 +70,31 @@ export default function AdminProductsPage() {
   const [paletteName, setPaletteName] = useState("");
   const [paletteColours, setPaletteColours] = useState("#C9A227,#8C1D18,#1E5B3C,#141210");
 
+  // Each section loads independently: one failing endpoint must never
+  // blank the whole page (round 3 — a single 401 used to zero everything).
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [p, c, pat] = await Promise.all([
+      const [p, c, pat] = await Promise.allSettled([
         api<{ products: Product[] }>("/api/admin/products"),
         api<{ categories: Category[]; collections: Collection[] }>("/api/admin/categories"),
         api<{ patterns: Pattern[]; palettes: Palette[] }>("/api/admin/patterns"),
       ]);
-      setProducts(p.products);
-      setCategories(c.categories);
-      setCollections(c.collections);
-      setPatterns(pat.patterns);
-      setPalettes(pat.palettes);
+      if (p.status === "fulfilled") setProducts(p.value.products);
+      if (c.status === "fulfilled") {
+        setCategories(c.value.categories);
+        setCollections(c.value.collections);
+      }
+      if (pat.status === "fulfilled") {
+        setPatterns(pat.value.patterns);
+        setPalettes(pat.value.palettes);
+      }
+      const failed = [p, c, pat].filter((r) => r.status === "rejected");
+      if (p.status === "rejected") {
+        setError(p.reason instanceof Error ? p.reason.message : "Could not load products.");
+      } else if (failed.length > 0) {
+        setError("Some sections failed to load — try reloading the page.");
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load products.");
     } finally {
@@ -248,7 +262,7 @@ export default function AdminProductsPage() {
   }
 
   const productForm = (
-    <form onSubmit={saveProduct} className="space-y-3 text-sm">
+    <form onSubmit={saveProduct} className="space-y-3 text-[13px]">
       <div>
         <label className={labelCls} htmlFor="pf-name">Name</label>
         <input id="pf-name" className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
@@ -320,7 +334,7 @@ export default function AdminProductsPage() {
           </p>
         ) : null}
       </div>
-      <div className="flex gap-4 text-sm">
+      <div className="flex gap-3 text-[13px]">
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /> Featured
         </label>
@@ -344,14 +358,14 @@ export default function AdminProductsPage() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`rounded-full px-4 py-2 text-sm font-medium ${tab === t ? "bg-ink text-bg" : "border border-border bg-surface"}`}
+            className={`rounded-full px-4 py-2 text-[13px] font-medium ${tab === t ? "bg-ink text-bg" : "border border-border bg-surface"}`}
           >
             {t === "products" ? "Products" : t === "categories" ? "Categories & collections" : "Designs & palettes"}
           </button>
         ))}
       </div>
 
-      {loading ? <p className="text-sm text-muted">Loading…</p> : null}
+      {loading ? <p className="text-[13px] text-muted">Loading…</p> : null}
 
       {tab === "products" && !loading ? (
         <AdminTable
@@ -381,14 +395,16 @@ export default function AdminProductsPage() {
             {filtered.map((p) => (
               <tr key={p.id} className="border-b border-border last:border-0 hover:bg-surface-warm/50">
                 <td className={tdCls}>
-                  <span className="font-medium">{p.name}</span>
+                  <button type="button" onClick={() => setViewing(p)} className="font-medium underline decoration-accent underline-offset-2">
+                    {p.name}
+                  </button>
                   <span className="block text-xs text-muted">{p.collection} · {p.unit}</span>
                 </td>
                 <td className={tdCls}>{p.category}</td>
                 <td className={tdCls}>
                   <input
                     type="number" min={0} defaultValue={p.price} aria-label={`Price for ${p.name}`}
-                    className="w-24 rounded-lg border border-border bg-surface px-2 py-1 text-sm"
+                    className="w-24 rounded-lg border border-border bg-surface px-2 py-1 text-[13px]"
                     onBlur={async (e) => {
                       const v = Number(e.target.value);
                       if (v !== p.price && Number.isFinite(v)) {
@@ -404,7 +420,7 @@ export default function AdminProductsPage() {
                 <td className={tdCls}>
                   <input
                     type="number" min={0} defaultValue={p.stock} aria-label={`Stock for ${p.name}`}
-                    className="w-20 rounded-lg border border-border bg-surface px-2 py-1 text-sm"
+                    className="w-20 rounded-lg border border-border bg-surface px-2 py-1 text-[13px]"
                     onBlur={async (e) => {
                       const v = Number(e.target.value);
                       if (v !== p.stock && Number.isFinite(v)) {
@@ -427,7 +443,7 @@ export default function AdminProductsPage() {
                         setProducts((prev) => prev.map((x) => (x.id === p.id ? res.product : x)));
                       } catch (e) { toast(e instanceof Error ? e.message : "Could not toggle featured."); }
                     }}
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.featured ? "bg-accent/20 text-[#7a5f0a]" : "bg-surface-warm text-muted"}`}
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.featured ? "bg-accent/20 text-gold-deep" : "bg-surface-warm text-muted"}`}
                   >
                     {p.featured ? "Featured" : "Not featured"}
                   </button>
@@ -435,6 +451,7 @@ export default function AdminProductsPage() {
                 <td className={tdCls}>{p.active ? <Badge tone="green">Active</Badge> : <Badge tone="grey">Inactive</Badge>}</td>
                 <td className={tdCls}>
                   <span className="flex gap-1">
+                    <button type="button" onClick={() => setViewing(p)} className={btnGhost}>View</button>
                     <button type="button" onClick={() => openEdit(p)} className={btnGhost}>Edit</button>
                     {p.active ? <button type="button" onClick={() => deactivate(p)} className={btnDanger}>Deactivate</button> : null}
                   </span>
@@ -449,7 +466,7 @@ export default function AdminProductsPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <section className={cardCls}>
             <h2 className="mb-3 font-display text-lg font-bold">Add category / collection</h2>
-            <form onSubmit={addCategory} className="space-y-3 text-sm">
+            <form onSubmit={addCategory} className="space-y-3 text-[13px]">
               <div>
                 <label className={labelCls} htmlFor="nc-kind">Type</label>
                 <select id="nc-kind" className={inputCls} value={newKind} onChange={(e) => setNewKind(e.target.value as "category" | "collection")}>
@@ -470,10 +487,10 @@ export default function AdminProductsPage() {
               <button type="submit" className={btnPrimary}>Add</button>
             </form>
           </section>
-          <div className="space-y-6">
+          <div className="space-y-4">
             <section className={cardCls}>
               <h2 className="mb-2 font-display text-lg font-bold">Categories ({categories.length})</h2>
-              <ul className="divide-y divide-border text-sm">
+              <ul className="divide-y divide-border text-[13px]">
                 {categories.map((c) => (
                   <li key={c.id} className="flex items-center justify-between py-2">
                     <span>{c.name} <span className="text-xs text-muted">/{c.slug}</span></span>
@@ -484,7 +501,7 @@ export default function AdminProductsPage() {
             </section>
             <section className={cardCls}>
               <h2 className="mb-2 font-display text-lg font-bold">Collections ({collections.length})</h2>
-              <ul className="divide-y divide-border text-sm">
+              <ul className="divide-y divide-border text-[13px]">
                 {collections.map((c) => (
                   <li key={c.id} className="flex items-center justify-between py-2">
                     <span>{c.name} <span className="block text-xs text-muted">{c.description}</span></span>
@@ -501,7 +518,7 @@ export default function AdminProductsPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <section className={cardCls}>
             <h2 className="mb-3 font-display text-lg font-bold">Fabric designs ({patterns.length})</h2>
-            <form onSubmit={addPattern} className="mb-4 space-y-3 text-sm">
+            <form onSubmit={addPattern} className="mb-4 space-y-3 text-[13px]">
               <div>
                 <label className={labelCls} htmlFor="pt-name">Design name</label>
                 <input id="pt-name" className={inputCls} value={patternName} onChange={(e) => setPatternName(e.target.value)} required />
@@ -516,7 +533,7 @@ export default function AdminProductsPage() {
               </div>
               <button type="submit" className={btnPrimary}>Add design</button>
             </form>
-            <ul className="divide-y divide-border text-sm">
+            <ul className="divide-y divide-border text-[13px]">
               {patterns.map((p) => (
                 <li key={p.id} className="py-2.5">
                   <span className="flex flex-wrap items-center gap-2">
@@ -544,7 +561,7 @@ export default function AdminProductsPage() {
           </section>
           <section className={cardCls}>
             <h2 className="mb-3 font-display text-lg font-bold">Quick-pick palettes ({palettes.length})</h2>
-            <form onSubmit={addPalette} className="mb-4 space-y-3 text-sm">
+            <form onSubmit={addPalette} className="mb-4 space-y-3 text-[13px]">
               <div>
                 <label className={labelCls} htmlFor="pal-name">Palette name</label>
                 <input id="pal-name" className={inputCls} value={paletteName} onChange={(e) => setPaletteName(e.target.value)} required />
@@ -555,7 +572,7 @@ export default function AdminProductsPage() {
               </div>
               <button type="submit" className={btnPrimary}>Add palette</button>
             </form>
-            <ul className="divide-y divide-border text-sm">
+            <ul className="divide-y divide-border text-[13px]">
               {palettes.map((p) => (
                 <li key={p.id} className="flex items-center gap-2 py-2.5">
                   <span className="font-medium">{p.name}</span>
@@ -576,11 +593,39 @@ export default function AdminProductsPage() {
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing ? `Edit ${editing.name}` : "Edit product"} wide>
         {productForm}
       </Modal>
+      <Modal open={viewing !== null} onClose={() => setViewing(null)} title={viewing ? viewing.name : "Product"} wide>
+        {viewing ? (
+          <div className="space-y-4 text-[13px]">
+            <img src={viewing.image} alt={viewing.name} className="h-44 w-full rounded-xl object-cover" />
+            <div className="grid gap-2 sm:grid-cols-2">
+              <p><span className="text-muted">Price:</span> GH₵{viewing.price.toLocaleString()} <span className="text-muted">per {viewing.unit}</span></p>
+              <p><span className="text-muted">Stock:</span> {viewing.stock}</p>
+              <p><span className="text-muted">Category:</span> {viewing.category}</p>
+              <p><span className="text-muted">Collection:</span> {viewing.collection}</p>
+              <p><span className="text-muted">Timeline:</span> {viewing.timeline}</p>
+              <p><span className="text-muted">Status:</span> {viewing.active ? <Badge tone="green">Active</Badge> : <Badge tone="grey">Inactive</Badge>} {viewing.featured ? <Badge tone="gold">Featured</Badge> : null}</p>
+            </div>
+            <p><span className="text-muted">Short line:</span> {viewing.shortLine || "—"}</p>
+            <p className="whitespace-pre-wrap">{viewing.description || "No description yet."}</p>
+            <div>
+              <h3 className="font-display text-base font-bold">Variations</h3>
+              <p className="mt-1"><span className="text-muted">Colourways:</span> {viewing.colourways.join(", ") || "—"}</p>
+              <p className="mt-1"><span className="text-muted">Patterns:</span> {viewing.patterns.join(", ") || "—"}</p>
+              <p className="mt-1"><span className="text-muted">Lengths:</span> {viewing.lengths.join(", ") || "—"}</p>
+            </div>
+            <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+              <Link href={`/shop/${viewing.id}`} className={btnPrimary}>View in shop →</Link>
+              <button type="button" onClick={() => { const p = viewing; setViewing(null); openEdit(p); }} className={btnGhost}>Edit product</button>
+              <Link href="/customize" className={btnGhost}>Customize this cloth →</Link>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
       <Modal open={adding} onClose={() => setAdding(false)} title="Add product" wide>
         {productForm}
       </Modal>
       <Modal open={editingPattern !== null} onClose={() => setEditingPattern(null)} title={editingPattern ? `Edit ${editingPattern.name} colours` : "Edit design colours"} wide>
-        <form onSubmit={savePattern} className="space-y-3 text-sm">
+        <form onSubmit={savePattern} className="space-y-3 text-[13px]">
           <div>
             <label className={labelCls} htmlFor="pe-name">Design name</label>
             <input id="pe-name" className={inputCls} value={patternForm.name} onChange={(e) => setPatternForm({ ...patternForm, name: e.target.value })} required />
@@ -614,7 +659,7 @@ export default function AdminProductsPage() {
                   type="text"
                   value={r.defaultColour}
                   onChange={(e) => setPatternForm({ ...patternForm, regions: patternForm.regions.map((x, j) => (j === i ? { ...x, defaultColour: e.target.value.toUpperCase() } : x)) })}
-                  className="w-24 shrink-0 rounded-lg border border-border bg-surface px-2 py-2 font-mono text-sm"
+                  className="w-24 shrink-0 rounded-lg border border-border bg-surface px-2 py-2 font-mono text-[13px]"
                   aria-label={`${r.label} HEX value`}
                 />
               </div>

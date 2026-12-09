@@ -120,11 +120,7 @@ export default function ColourPicker({
         aria-label={`${label} colour spectrum — hue across, saturation down`}
         aria-valuetext={value}
         tabIndex={0}
-        className="relative h-40 w-full cursor-crosshair touch-none rounded-lg"
-        style={{
-          background:
-            "linear-gradient(to top, #808080 0%, transparent 100%), linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)",
-        }}
+        className="colour-pad relative h-40 w-full cursor-crosshair touch-none rounded-lg"
         onPointerDown={(e) => {
           (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
           pickFromPad(e.clientX, e.clientY);
@@ -159,7 +155,7 @@ export default function ColourPicker({
             max={100}
             value={Math.round(hsl.s)}
             onChange={(e) => setHsl({ s: Number(e.target.value) })}
-            className="w-full accent-[#C9A227]"
+            className="w-full accent-accent"
             aria-label={`${label} saturation`}
           />
         </label>
@@ -174,7 +170,7 @@ export default function ColourPicker({
             max={100}
             value={Math.round(hsl.l)}
             onChange={(e) => setHsl({ l: Number(e.target.value) })}
-            className="w-full accent-[#C9A227]"
+            className="w-full accent-accent"
             aria-label={`${label} brightness`}
           />
         </label>
@@ -189,7 +185,7 @@ export default function ColourPicker({
             max={360}
             value={Math.round(hsl.h)}
             onChange={(e) => setHsl({ h: Number(e.target.value) })}
-            className="w-full accent-[#C9A227]"
+            className="w-full accent-accent"
             aria-label={`${label} hue`}
           />
         </label>
@@ -210,7 +206,7 @@ export default function ColourPicker({
             }}
             onBlur={() => setHexDraft(value)}
             className="w-full rounded-lg border border-border bg-bg px-3 py-2 font-mono text-sm"
-            placeholder="#C9A227"
+            placeholder="#RRGGBB"
             aria-label={`${label} HEX value`}
           />
         </label>

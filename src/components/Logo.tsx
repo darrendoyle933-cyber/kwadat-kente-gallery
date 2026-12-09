@@ -9,7 +9,7 @@ type LogoProps = {
 /**
  * Kwadat Kente logo. Files live in public/logo/ (see logo-kit README).
  * - colour: black logo on light backgrounds (default) — transparent PNG, so it
- *   sits cleanly on the warm paper header (#FAF6EF); the white-background PNG
+ *   sits cleanly on the warm paper header (warm paper); the white-background PNG
  *   (kwadat-kente-logo-1024.png) is for emails/documents only, NOT the site.
  * - white: white logo on dark backgrounds / photos
  * - mark: the square mark only (favicons, avatars, small spaces)

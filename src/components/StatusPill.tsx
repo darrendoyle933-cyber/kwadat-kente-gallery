@@ -3,8 +3,8 @@
 const TONES: Record<string, string> = {
   // entitlement / customization
   available: "bg-green/10 text-green border-green/30",
-  "in-progress": "bg-accent/15 text-[#7a5f00] border-accent/40",
-  submitted: "bg-accent/15 text-[#7a5f00] border-accent/40",
+  "in-progress": "bg-accent/15 text-gold-deep border-accent/40",
+  submitted: "bg-accent/15 text-gold-deep border-accent/40",
   used: "bg-muted/15 text-muted border-border",
   expired: "bg-accent-deep/10 text-accent-deep border-accent-deep/30",
   revoked: "bg-accent-deep/10 text-accent-deep border-accent-deep/30",
@@ -13,26 +13,26 @@ const TONES: Record<string, string> = {
   approved: "bg-green/10 text-green border-green/30",
   rejected: "bg-accent-deep/10 text-accent-deep border-accent-deep/30",
   // orders
-  pending: "bg-accent/15 text-[#7a5f00] border-accent/40",
-  processing: "bg-accent/15 text-[#7a5f00] border-accent/40",
+  pending: "bg-accent/15 text-gold-deep border-accent/40",
+  processing: "bg-accent/15 text-gold-deep border-accent/40",
   completed: "bg-green/10 text-green border-green/30",
   cancelled: "bg-accent-deep/10 text-accent-deep border-accent-deep/30",
   // bookings
-  "pending-confirmation": "bg-accent/15 text-[#7a5f00] border-accent/40",
+  "pending-confirmation": "bg-accent/15 text-gold-deep border-accent/40",
   confirmed: "bg-green/10 text-green border-green/30",
-  rescheduled: "bg-accent/15 text-[#7a5f00] border-accent/40",
+  rescheduled: "bg-accent/15 text-gold-deep border-accent/40",
   // payments
   successful: "bg-green/10 text-green border-green/30",
   failed: "bg-accent-deep/10 text-accent-deep border-accent-deep/30",
   verified: "bg-green/10 text-green border-green/30",
   // additional requests
-  "pending-review": "bg-accent/15 text-[#7a5f00] border-accent/40",
+  "pending-review": "bg-accent/15 text-gold-deep border-accent/40",
   "awaiting-payment": "bg-accent-deep/10 text-accent-deep border-accent-deep/30",
   "payment-confirmed": "bg-green/10 text-green border-green/30",
   activated: "bg-green/10 text-green border-green/30",
   // production stages
-  Received: "bg-accent/15 text-[#7a5f00] border-accent/40",
-  Weaving: "bg-accent/15 text-[#7a5f00] border-accent/40",
+  Received: "bg-accent/15 text-gold-deep border-accent/40",
+  Weaving: "bg-accent/15 text-gold-deep border-accent/40",
   Ready: "bg-green/10 text-green border-green/30",
   Shipped: "bg-green/10 text-green border-green/30",
   Delivered: "bg-green/10 text-green border-green/30",
