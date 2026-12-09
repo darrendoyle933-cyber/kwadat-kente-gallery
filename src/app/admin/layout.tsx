@@ -72,7 +72,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </div>
         </aside>
         <div className="min-w-0 flex-1">
-          <header className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/80 px-4 py-2.5 backdrop-blur sm:px-6">
+          <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-border bg-surface/80 px-4 py-2.5 backdrop-blur sm:px-6">
             <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-gold-deep">
               {ROLE_LABELS[admin.role]}
             </span>

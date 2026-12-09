@@ -3,9 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/client-api";
-import type { Palette, Pattern } from "@/lib/types";
+import type { Customization, Entitlement, Palette, Pattern } from "@/lib/types";
 import { toast } from "@/components/Toast";
 import PatternPreview from "@/components/customizer/PatternPreview";
+import StudioShell from "@/components/customizer/StudioShell";
+import { cardCls } from "@/components/admin/StatCard";
+import { greetingFor, longDate } from "@/lib/greeting";
 
 function defaultColours(p: Pattern): Record<string, string> {
   const out: Record<string, string> = {};
@@ -20,6 +23,8 @@ export default function CustomizeGalleryPage() {
   const [error, setError] = useState("");
   const [signedIn, setSignedIn] = useState(false);
   const [signedInName, setSignedInName] = useState("");
+  const [entitlement, setEntitlement] = useState<Entitlement | null>(null);
+  const [sessions, setSessions] = useState<Customization[]>([]);
 
   useEffect(() => {
     api<{ patterns: Pattern[]; palettes: Palette[] }>("/api/patterns")
@@ -34,6 +39,13 @@ export default function CustomizeGalleryPage() {
         if (s.name) setSignedInName(s.name);
       })
       .catch(() => setSignedIn(false));
+    // My work in the studio sidebar (silent for guests).
+    api<{ customizations: Customization[]; entitlement: Entitlement | null }>("/api/customizations")
+      .then((c) => {
+        setSessions(c.customizations);
+        if (c.entitlement) setEntitlement(c.entitlement);
+      })
+      .catch(() => undefined);
   }, []);
 
   const categories = useMemo(
@@ -43,101 +55,102 @@ export default function CustomizeGalleryPage() {
   const shown = category === "All" ? patterns : patterns.filter((p) => p.category === category);
 
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <p className="eyebrow">Custom kente · Design studio</p>
-        <h1 className="mt-2 font-display text-4xl font-bold leading-tight">Choose a design to make your own</h1>
-        <p className="mt-3 max-w-2xl text-muted">
-          Six hand-woven patterns, each with three parts you can recolour — warp stripes, weft blocks
-          and the motif. Previewing is free and never uses your customization.
+    <StudioShell
+      patterns={patterns}
+      headerTitle="Choose a design"
+      signedIn={signedIn}
+      signedInName={signedInName}
+      entitlement={entitlement}
+      sessions={sessions}
+    >
+      <p className="eyebrow hidden sm:block">
+        {greetingFor()}
+        {signedInName ? `, ${signedInName.split(" ")[0]}` : ""} · {longDate()}
+      </p>
+      <h1 className="mt-0.5 font-display text-xl font-bold leading-tight">Choose a design to make your own</h1>
+      {!signedIn && (
+        <p className="mt-3 rounded-2xl border border-accent/50 bg-surface-warm px-4 py-2 text-[13px]">
+          Guests can preview free —{" "}
+          <Link href="/auth/register" className="font-semibold text-accent-deep underline">register to save and submit a design →</Link>
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <Link href="/book" className="text-accent-deep underline">Book a consultation</Link>
-          <Link href="/customer" className="text-accent-deep underline">Track an order</Link>
-          <Link href="/dashboard" className="text-accent-deep underline">My dashboard</Link>
-          {signedIn ? (
-            <span className="text-muted">Signed in{signedInName ? ` as ${signedInName}` : ""}</span>
-          ) : (
-            <Link href="/auth/login" className="text-accent-deep underline">Sign in</Link>
-          )}
-        </div>
+      )}
 
-        {!signedIn && (
-          <div className="mt-6 rounded-2xl border border-accent/50 bg-surface-warm p-4 text-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
-            <p>
-              <strong>Customization needs a registered account or approved verified access</strong> — guests
-              can purchase only. Create an account, then open a design in the studio.
-            </p>
-            <Link
-              href="/auth/register"
-              className="mt-3 inline-block shrink-0 rounded-full bg-accent px-5 py-2.5 font-semibold text-accent-ink sm:mt-0"
-            >
-              Register to customize
-            </Link>
-          </div>
-        )}
-
-        {error && (
-          <p className="mt-6 rounded-xl border border-accent-deep/30 bg-accent-deep/5 px-4 py-3 text-sm text-accent-deep" role="alert">
-            {error}
-          </p>
-        )}
-
-        {/* Category filter */}
-        <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter designs by category">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={`rounded-full border px-4 py-2 text-sm font-semibold ${
-                category === c ? "border-ink bg-ink text-bg" : "border-border bg-surface hover:bg-surface-warm"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        {loading ? (
-          <p className="mt-8 text-muted">Loading designs…</p>
-        ) : shown.length === 0 ? (
-          <p className="mt-8 rounded-xl border border-border bg-surface px-4 py-6 text-muted">
-            No designs in this category yet.
-          </p>
-        ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((p) => (
-              <article key={p.id} className="overflow-hidden rounded-2xl border border-border bg-surface">
-                <PatternPreview colours={defaultColours(p)} patternId={p.id} label={`Preview of the ${p.name} pattern`} />
-                <div className="p-5">
-                  <p className="eyebrow">{p.category}</p>
-                  <h2 className="mt-1 font-display text-2xl font-bold">{p.name}</h2>
-                  <p className="mt-1 text-sm text-muted">{p.description}</p>
-                  <p className="mt-3 text-xs text-muted">
-                    Recolour: {p.regions.map((r) => r.label).join(" · ")}
-                  </p>
-                  <Link
-                    href={`/customize/${p.id}`}
-                    className="mt-4 inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink"
-                    onClick={() => toast(`Opening the ${p.name} studio…`)}
-                  >
-                    Open in the studio →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        <p className="mt-8 text-xs text-muted">
-          Preview — not a colour-matched proof; accuracy depends on supplied artwork quality. Demo —
-          prices, payments and data are placeholders. Questions? Email{" "}
-          <a className="underline" href="mailto:kwadat.kente@gmail.com">kwadat.kente@gmail.com</a>{" "}
-          or WhatsApp +233 594064096.
+      {error && (
+        <p className="mt-4 rounded-xl border border-accent-deep/30 bg-accent-deep/5 px-4 py-3 text-[13px] text-accent-deep" role="alert">
+          {error}
         </p>
+      )}
+
+      {/* Category filter */}
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter designs by category">
+        {categories.map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={() => setCategory(c)}
+            aria-pressed={category === c}
+            className={`rounded-full border px-3 py-1.5 text-[13px] font-semibold ${
+              category === c ? "border-ink bg-ink text-bg" : "border-border bg-surface hover:bg-surface-warm"
+            }`}
+          >
+            {c}
+          </button>
+        ))}
       </div>
-    </main>
+
+      {loading ? (
+        <p className="mt-6 text-muted">Loading designs…</p>
+      ) : shown.length === 0 ? (
+        <p className={`mt-6 px-4 py-6 text-muted ${cardCls}`}>
+          No designs in this category yet.
+        </p>
+      ) : (
+        <div className={`mt-3 overflow-x-auto ${cardCls} p-0`}>
+          <table className="admin-table w-full min-w-[520px] text-left">
+            <thead>
+              <tr>
+                <th className="px-2 py-1 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted md:px-3 md:py-1.5">Design</th>
+                <th className="px-2 py-1 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted md:px-3 md:py-1.5">Category</th>
+                <th className="hidden px-2 py-1 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted md:table-cell md:px-3 md:py-1.5">Recolour</th>
+                <th className="px-2 py-1 md:px-3 md:py-1.5" aria-label="Open studio" />
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((p) => (
+                <tr key={p.id}>
+                  <td className="px-2 py-1 align-middle text-xs md:px-3 md:py-1.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-6 shrink-0 md:w-8">
+                        <PatternPreview colours={defaultColours(p)} patternId={p.id} label={`Preview of the ${p.name} pattern`} />
+                      </div>
+                      <span className="whitespace-nowrap text-[13px] font-semibold">{p.name}</span>
+                    </div>
+                  </td>
+                  <td className="whitespace-nowrap px-2 py-1 align-middle text-xs text-muted md:px-3 md:py-1.5">{p.category}</td>
+                  <td className="hidden max-w-[200px] truncate px-2 py-1 align-middle text-xs text-muted md:table-cell md:px-3 md:py-1.5" title={p.regions.map((r) => r.label).join(" · ")}>
+                    {p.regions.map((r) => r.label).join(" · ")}
+                  </td>
+                  <td className="whitespace-nowrap px-2 py-1 text-right align-middle text-xs md:px-3 md:py-1.5">
+                    <Link
+                      href={`/customize/${p.id}`}
+                      className="font-semibold text-accent-deep underline"
+                      onClick={() => toast(`Opening the ${p.name} studio…`)}
+                    >
+                      Open →
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <p className="mt-3 hidden text-xs text-muted sm:block">
+        Preview — not a colour-matched proof. Demo data.{" "}
+        <a className="underline" href="mailto:kwadat.kente@gmail.com">kwadat.kente@gmail.com</a>{" "}
+        · +233 594064096.
+      </p>
+    </StudioShell>
   );
 }

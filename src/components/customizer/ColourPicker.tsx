@@ -97,7 +97,7 @@ export default function ColourPicker({
   };
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
+    <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(20,18,16,0.05),0_1px_3px_rgba(20,18,16,0.03)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <span className="text-sm font-semibold">{label}</span>
         <span className="flex items-center gap-2 text-xs text-muted">

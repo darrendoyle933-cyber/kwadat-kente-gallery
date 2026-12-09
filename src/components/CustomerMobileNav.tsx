@@ -5,10 +5,11 @@
  * notifications), so nothing is a dead end on a phone. */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { SidebarDropdown } from "@/components/SidebarNav";
 
 type TabId = "overview" | "profile" | "orders" | "consultations" | "customizations" | "designs" | "requests" | "payments" | "notifications";
 
-function CIcon({ name, className = "h-6 w-6" }: { name: string; className?: string }) {
+export function CIcon({ name, className = "h-6 w-6" }: { name: string; className?: string }) {
   const common = {
     className,
     viewBox: "0 0 24 24",
@@ -163,24 +164,18 @@ export default function CustomerMobileNav({
               ))}
             </ul>
             <div className="px-4 pb-2">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Visit the gallery</p>
-              <ul className="divide-y divide-border rounded-2xl border border-border bg-bg">
-                {[
+              <SidebarDropdown
+                label="Visit the gallery"
+                onNavigate={() => setMoreOpen(false)}
+                items={[
                   { href: "/", label: "Home" },
                   { href: "/shop", label: "Shop the collections" },
                   { href: "/customize", label: "Customize studio" },
                   { href: "/book", label: "Book a consultation" },
                   { href: "/customer", label: "Track a guest order" },
                   { href: "/contact", label: "Contact the gallery" },
-                ].map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} onClick={() => setMoreOpen(false)} className="flex min-h-[48px] items-center gap-3 px-4 py-2 text-sm font-medium">
-                      {l.label}
-                      <span className="ml-auto text-muted" aria-hidden="true">›</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                ]}
+              />
             </div>
             <div className="px-4 pb-6">
               <button

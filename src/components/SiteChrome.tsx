@@ -17,6 +17,10 @@ import ToastHost from "./Toast";
  * - /auth/* — standalone logo + centred card
  * The admin login page is self-contained (logo + card) and needs no public
  * chrome either.
+ * The customization studio is a dashboard too: it keeps the public header
+ * (so the site stays reachable) but drops the public footer — the studio
+ * sidebar carries the same links, and the footer would push the studio
+ * overview past one viewport height (Darren's no-scroll rule).
  */
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -31,6 +35,17 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   if (isApp) {
     return (
       <>
+        {children}
+        <ToastHost />
+      </>
+    );
+  }
+  const isStudio = pathname === "/customize" || pathname.startsWith("/customize/");
+  if (isStudio) {
+    return (
+      <>
+        <DemoBanner />
+        <Header />
         {children}
         <ToastHost />
       </>

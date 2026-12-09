@@ -56,5 +56,5 @@ export async function GET() {
     ...db.payments.filter((p) => p.status === "pending").map((p) => ({ kind: "payment", id: p.id, ref: p.ref, title: `Verify payment ${p.ref}`, detail: `${p.customerName} — GH₵${p.amount.toLocaleString()}`, at: p.createdAt })),
     ...db.orders.filter((o) => o.status === "processing" && o.productionStage === "Ready").map((o) => ({ kind: "order", id: o.id, ref: o.ref, title: `Dispatch order ${o.ref}`, detail: `${o.customerName} — ready to ship`, at: o.updatedAt })),
   ].sort((a, b) => b.at.localeCompare(a.at));
-  return ok({ cards, monthly, recent, queue });
+  return ok({ cards, monthly, recent, queue, adminName: admin.name });
 }

@@ -37,7 +37,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-40 bg-bg/95 shadow-sm backdrop-blur">
         <div className="kente-strip kente-strip-top" aria-hidden="true" />
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <Link href="/" aria-label="Kwadat Kente Gallery — home" className="shrink-0">
             <Logo width={68} />
           </Link>
@@ -74,7 +74,7 @@ export default function Header() {
         </div>
         <nav aria-label="Main mobile" className="flex items-center gap-5 overflow-x-auto border-t border-border px-4 py-1 md:hidden">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap py-2 text-sm font-medium text-ink">
+            <Link key={item.href} href={item.href} className="whitespace-nowrap py-1.5 text-sm font-medium text-ink">
               {item.label}
             </Link>
           ))}

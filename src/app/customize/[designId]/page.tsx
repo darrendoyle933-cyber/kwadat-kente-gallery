@@ -10,6 +10,8 @@ import { toast } from "@/components/Toast";
 import StatusPill from "@/components/StatusPill";
 import PatternPreview from "@/components/customizer/PatternPreview";
 import ColourPicker, { hexToRgb } from "@/components/customizer/ColourPicker";
+import StudioShell from "@/components/customizer/StudioShell";
+import { btnGhost, btnPrimary, cardCls, inputCls, selectCls, SectionHead } from "@/components/admin/StatCard";
 
 const ACCESS_FEE = 500; // GH₵ demo access fee for a self-service customization (task spec)
 const PAY_METHODS = [
@@ -40,6 +42,7 @@ export default function StudioPage() {
   const designId = String(params.designId ?? "");
 
   const [pattern, setPattern] = useState<Pattern | null>(null);
+  const [patterns, setPatterns] = useState<Pattern[]>([]);
   const [palettes, setPalettes] = useState<Palette[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -89,6 +92,10 @@ export default function StudioPage() {
     } catch {
       setSignedIn(false);
     }
+    // Sidebar pattern list for the studio dashboard shell (silent fail).
+    api<{ patterns: Pattern[] }>("/api/patterns")
+      .then((d) => setPatterns(d.patterns.filter((p) => p.active)))
+      .catch(() => undefined);
     try {
       const c = await api<{ customizations: Customization[]; entitlement: Entitlement | null }>(
         "/api/customizations",
@@ -313,17 +320,17 @@ export default function StudioPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-bg px-4 py-10 text-ink">
+      <StudioShell patterns={patterns} signedIn={signedIn} signedInName={me?.customer.name} entitlement={entitlement} sessions={ownSessions} currentSession={session}>
         <p className="text-muted">Loading the studio…</p>
-      </main>
+      </StudioShell>
     );
   }
   if (loadError || !pattern) {
     return (
-      <main className="min-h-screen bg-bg px-4 py-10 text-ink">
+      <StudioShell patterns={patterns} signedIn={signedIn} signedInName={me?.customer.name} entitlement={entitlement} sessions={ownSessions} currentSession={session}>
         <p className="text-accent-deep" role="alert">{loadError || "Design not found."}</p>
         <Link href="/customize" className="mt-4 inline-block underline">← Back to the design gallery</Link>
-      </main>
+      </StudioShell>
     );
   }
 
@@ -334,9 +341,18 @@ export default function StudioPage() {
   };
 
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+    <StudioShell
+      patterns={patterns}
+      activePatternId={designId}
+      headerTitle={pattern.name}
+      signedIn={signedIn}
+      signedInName={me?.customer.name}
+      entitlement={entitlement}
+      sessions={ownSessions}
+      currentSession={session}
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
           <Link href="/customize" className="text-muted underline">← All designs</Link>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link href="/book" className="text-accent-deep underline">Book a consultation</Link>
@@ -344,34 +360,20 @@ export default function StudioPage() {
             {signedIn ? (
               <span className="text-muted">Signed in as {me?.customer.name}</span>
             ) : (
-              <Link href="/auth/login" className="rounded-full bg-accent px-4 py-2 font-semibold text-accent-ink">Sign in</Link>
+              <Link href="/auth/login" className={btnPrimary}>Sign in</Link>
             )}
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="eyebrow">Design studio</p>
-            <h1 className="mt-1 font-display text-4xl font-bold">{pattern.name}</h1>
-            <p className="mt-2 max-w-xl text-muted">{pattern.description}</p>
-          </div>
-          <div className="rounded-xl border border-border bg-surface px-4 py-3 text-sm">
-            <p className="text-muted">Your customization</p>
-            <div className="mt-1 flex items-center gap-2">
-              {entitlementStatus ? (
-                <StatusPill status={entitlementStatus} />
-              ) : (
-                <span className="text-muted">Not signed in</span>
-              )}
-              {entitlement && <span className="text-muted">{entitlement.id}</span>}
-            </div>
-            {session && <p className="mt-1 text-muted">Session {session.ref} · <StatusPill status={session.status} /></p>}
-          </div>
+        <div className="mt-3">
+          <p className="eyebrow">Design studio</p>
+          <h1 className="mt-0.5 font-display text-xl font-bold leading-tight">{pattern.name}</h1>
+          <p className="mt-1 max-w-xl text-[13px] text-muted">{pattern.description}</p>
         </div>
 
         {notice && (
           <div
             role="status"
-            className={`mt-6 rounded-xl border px-4 py-3 text-sm ${
+            className={`mt-4 rounded-xl border px-4 py-3 text-[13px] ${
               notice.kind === "error"
                 ? "border-accent-deep/30 bg-accent-deep/5 text-accent-deep"
                 : notice.kind === "ok"
@@ -384,7 +386,7 @@ export default function StudioPage() {
         )}
 
         {!signedIn && (
-          <div className="mt-6 rounded-2xl border border-accent/50 bg-surface-warm p-4 text-sm">
+          <div className="mt-4 rounded-2xl border border-accent/50 bg-surface-warm p-4 text-[13px]">
             You can preview colours freely without signing in. To open a studio session and submit a
             design you need a registered account —{" "}
             <Link href="/auth/login" className="font-semibold underline">sign in</Link> or{" "}
@@ -394,20 +396,20 @@ export default function StudioPage() {
 
         {/* Payment required (402) */}
         {paymentRequired && signedIn && !submitted && (
-          <section className="mt-6 rounded-2xl border border-accent-deep/30 bg-surface p-5" aria-label="Customization access payment">
-            <h2 className="font-display text-2xl font-bold">Customization access — {ghs(ACCESS_FEE)}</h2>
-            <p className="mt-2 text-sm text-muted">
+          <section className={`mt-4 ${cardCls}`} aria-label="Customization access payment">
+            <SectionHead label="Customization access" title={`${ghs(ACCESS_FEE)} access fee`} />
+            <p className="mt-1 text-[13px] text-muted">
               Your access is not activated yet. The demo access fee is {ghs(ACCESS_FEE)} (placeholder —
               the gallery confirms the real fee). Payment is verified on the server before your access
               is activated; a browser redirect is never proof of payment.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <label className="text-sm font-semibold">
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <label className="text-[13px] font-semibold">
                 Payment method
                 <select
                   value={payMethod}
                   onChange={(e) => setPayMethod(e.target.value)}
-                  className="ml-2 rounded-lg border border-border bg-bg px-3 py-2"
+                  className={`${selectCls} ml-2 w-auto`}
                 >
                   {PAY_METHODS.map((m) => (
                     <option key={m.id} value={m.id}>{m.label}</option>
@@ -418,14 +420,14 @@ export default function StudioPage() {
                 type="button"
                 onClick={payForAccess}
                 disabled={busy === "paying"}
-                className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink disabled:opacity-50"
+                className={btnPrimary}
               >
                 {busy === "paying" ? "Processing…" : `Pay ${ghs(ACCESS_FEE)} (demo)`}
               </button>
             </div>
-            {payStep && <p className="mt-3 text-sm text-muted">{payStep}</p>}
+            {payStep && <p className="mt-3 text-[13px] text-muted">{payStep}</p>}
             {!payTarget && (
-              <p className="mt-3 text-sm text-accent-deep">
+              <p className="mt-3 text-[13px] text-accent-deep">
                 Note: the demo payment step attaches to an existing customization session, and this
                 account has none for {pattern.name} yet. If paying fails, email{" "}
                 <a className="underline" href="mailto:kwadat.kente@gmail.com">kwadat.kente@gmail.com</a>{" "}
@@ -438,26 +440,26 @@ export default function StudioPage() {
 
         {/* Entitlement used — additional request instead of submit */}
         {isUsed && !submitted && (
-          <section className="mt-6 rounded-2xl border border-border bg-surface p-5" aria-label="Request an additional customization">
-            <h2 className="font-display text-2xl font-bold">Your customization has been used</h2>
-            <p className="mt-2 text-sm text-muted">
+          <section className={`mt-4 ${cardCls}`} aria-label="Request an additional customization">
+            <SectionHead label="Customization used" title="Your customization has been used" />
+            <p className="mt-1 text-[13px] text-muted">
               One customization is included per access. To make another design, request an additional
               customization — the gallery reviews it and, if approved, grants a new one.
             </p>
             {requestDone ? (
-              <p className="mt-3 rounded-xl bg-green/10 px-4 py-3 text-sm text-green" role="status">
+              <p className="mt-3 rounded-xl bg-green/10 px-4 py-3 text-[13px] text-green" role="status">
                 Request sent. Track it under “Additional Requests” on your{" "}
                 <Link href="/dashboard" className="underline">dashboard</Link>.
               </p>
             ) : (
-              <div className="mt-4">
-                <label className="block text-sm font-semibold">
+              <div className="mt-3">
+                <label className="block text-[13px] font-semibold">
                   What would you like changed or made next?
                   <textarea
                     value={requestText}
                     onChange={(e) => setRequestText(e.target.value)}
                     rows={3}
-                    className="mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 font-normal"
+                    className={`${inputCls} mt-1 font-normal`}
                     placeholder="e.g. The same Sika Futuro pattern in the Sunset palette for my sister's wedding."
                   />
                 </label>
@@ -465,7 +467,7 @@ export default function StudioPage() {
                   type="button"
                   onClick={submitAdditionalRequest}
                   disabled={busy === "request"}
-                  className="mt-3 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink disabled:opacity-50"
+                  className={`${btnPrimary} mt-3`}
                 >
                   {busy === "request" ? "Sending…" : "Request an additional customization"}
                 </button>
@@ -474,12 +476,12 @@ export default function StudioPage() {
           </section>
         )}
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* Preview column — min-w-0 stops grid blowout on phones (the SVG
               preview + mono colour values otherwise force the track ~394px
               wide at a 390px viewport). */}
-          <section aria-label="Live preview" className="min-w-0">
-            <h2 className="font-display text-xl font-bold">Live preview</h2>
+          <section aria-label="Live preview" className={`min-w-0 ${cardCls}`}>
+            <SectionHead label="Preview" title="Live preview" />
             {compareCombo ? (
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <figure>
@@ -505,13 +507,13 @@ export default function StudioPage() {
             </p>
 
             {/* Colour values per region */}
-            <div className="mt-4 space-y-2">
+            <div className="mt-3 space-y-2">
               {pattern.regions.map((r) => (
                 <button
                   key={r.key}
                   type="button"
                   onClick={() => setActiveRegion(r.key)}
-                  className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm ${
+                  className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-[13px] ${
                     activeRegion === r.key ? "border-ink bg-surface" : "border-border bg-surface"
                   }`}
                   aria-pressed={activeRegion === r.key}
@@ -527,13 +529,13 @@ export default function StudioPage() {
 
             {/* Compare */}
             {combinations.length > 0 && (
-              <div className="mt-4 rounded-xl border border-border bg-surface p-4">
-                <label className="block text-sm font-semibold">
+              <div className={`mt-3 ${cardCls}`}>
+                <label className="block text-[13px] font-semibold">
                   Compare side by side
                   <select
                     value={compareId}
                     onChange={(e) => setCompareId(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 font-normal"
+                    className={`${selectCls} mt-1 font-normal`}
                   >
                     <option value="">No comparison — single preview</option>
                     {combinations.map((c) => (
@@ -549,7 +551,7 @@ export default function StudioPage() {
                       setCompareId("");
                       toast(`Switched to “${compareCombo.name}”`);
                     }}
-                    className="mt-3 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-surface-warm"
+                    className={`${btnGhost} mt-3`}
                   >
                     Use “{compareCombo.name}” colours
                   </button>
@@ -560,10 +562,10 @@ export default function StudioPage() {
 
           {/* Tools column */}
           <section aria-label="Colour tools" className="min-w-0">
-            <h2 className="font-display text-xl font-bold">Colour tools</h2>
+            <SectionHead label="Colour tools" title={`Recolour ${pattern.name}`} />
 
             {/* Region tabs */}
-            <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Choose a region to recolour">
+            <div className="mt-2 flex flex-wrap gap-2" role="tablist" aria-label="Choose a region to recolour">
               {pattern.regions.map((r) => (
                 <button
                   key={r.key}
@@ -571,7 +573,7 @@ export default function StudioPage() {
                   role="tab"
                   aria-selected={activeRegion === r.key}
                   onClick={() => setActiveRegion(r.key)}
-                  className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${
+                  className={`flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold ${
                     activeRegion === r.key ? "border-ink bg-ink text-bg" : "border-border bg-surface hover:bg-surface-warm"
                   }`}
                 >
@@ -596,8 +598,8 @@ export default function StudioPage() {
             </div>
 
             {/* Named combinations */}
-            <div className="mt-6 rounded-xl border border-border bg-surface p-4">
-              <h3 className="text-sm font-semibold">Colour combinations</h3>
+            <div className={`mt-3 ${cardCls}`}>
+              <h3 className="text-[13px] font-semibold">Colour combinations</h3>
               <p className="mt-1 text-xs text-muted">
                 Save the current colours under a name, then switch between combinations or compare them
                 side by side with the preview.
@@ -608,23 +610,23 @@ export default function StudioPage() {
                   value={newComboName}
                   onChange={(e) => setNewComboName(e.target.value)}
                   placeholder="Combination name, e.g. Sunset Gold"
-                  className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 py-2 text-sm"
+                  className={`${inputCls} min-w-0 flex-1`}
                   aria-label="New combination name"
                 />
                 <button
                   type="button"
                   onClick={saveCombination}
-                  className="shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg"
+                  className="shrink-0 rounded-lg bg-ink px-4 py-2 text-[13px] font-semibold text-bg"
                 >
                   Save combination
                 </button>
               </div>
               {combinations.length === 0 ? (
-                <p className="mt-3 text-sm text-muted">No combinations saved yet.</p>
+                <p className="mt-3 text-[13px] text-muted">No combinations saved yet.</p>
               ) : (
                 <ul className="mt-3 space-y-2">
                   {combinations.map((c) => (
-                    <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm">
+                    <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-border px-3 py-2 text-[13px]">
                       <span className="flex gap-1" aria-hidden="true">
                         {Object.values(c.colours).map((col, i) => (
                           <span key={i} className="h-5 w-5 rounded-full border border-border" style={{ backgroundColor: col }} />
@@ -650,8 +652,8 @@ export default function StudioPage() {
             </div>
 
             {/* Session actions */}
-            <div className="mt-6 rounded-xl border border-border bg-surface p-4">
-              <h3 className="text-sm font-semibold">Review &amp; submit</h3>
+            <div className={`mt-3 ${cardCls}`}>
+              <h3 className="text-[13px] font-semibold">Review &amp; submit</h3>
               <p className="mt-1 text-xs text-muted">
                 Review the preview above — colours, pattern and combinations — before you submit. Once
                 submitted, the design cannot be edited and your customization is used.
@@ -661,7 +663,7 @@ export default function StudioPage() {
                   type="button"
                   onClick={openSession}
                   disabled={busy === "opening"}
-                  className="mt-3 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink disabled:opacity-50"
+                  className={`${btnPrimary} mt-3`}
                 >
                   {busy === "opening" ? "Opening…" : "Open studio session"}
                 </button>
@@ -672,7 +674,7 @@ export default function StudioPage() {
                     type="button"
                     onClick={saveDraft}
                     disabled={busy === "draft"}
-                    className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-surface-warm disabled:opacity-50"
+                    className={btnGhost}
                   >
                     {busy === "draft" ? "Saving…" : "Save draft"}
                   </button>
@@ -680,21 +682,21 @@ export default function StudioPage() {
                     type="button"
                     onClick={submitDesign}
                     disabled={busy === "submit"}
-                    className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink disabled:opacity-50"
+                    className={btnPrimary}
                   >
                     {busy === "submit" ? "Submitting…" : "Submit final design"}
                   </button>
                 </div>
               )}
               {submitted && (
-                <p className="mt-3 rounded-xl bg-green/10 px-4 py-3 text-sm text-green" role="status">
+                <p className="mt-3 rounded-xl bg-green/10 px-4 py-3 text-[13px] text-green" role="status">
                   Submitted as {session.ref}. See it under “My Submitted Designs” on your{" "}
                   <Link href="/dashboard" className="underline">dashboard</Link>.
                 </p>
               )}
-              {draftNote && <p className="mt-3 text-sm text-muted" role="status">{draftNote}</p>}
+              {draftNote && <p className="mt-3 text-[13px] text-muted" role="status">{draftNote}</p>}
               {!signedIn && (
-                <Link href="/auth/login" className="mt-3 inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink">
+                <Link href="/auth/login" className={`${btnPrimary} mt-3`}>
                   Sign in to open a session
                 </Link>
               )}
@@ -702,8 +704,8 @@ export default function StudioPage() {
 
             {/* Additional request CTA after a refused submit */}
             {showAdditionalForm && !isUsed && !requestDone && (
-              <div className="mt-6 rounded-xl border border-accent-deep/30 bg-surface p-4">
-                <h3 className="text-sm font-semibold">Request an additional customization</h3>
+              <div className={`mt-3 ${cardCls}`}>
+                <h3 className="text-[13px] font-semibold">Request an additional customization</h3>
                 <p className="mt-1 text-xs text-muted">
                   Your access could not be used to submit this design. Describe what you need instead and
                   the gallery will review it.
@@ -712,21 +714,21 @@ export default function StudioPage() {
                   value={requestText}
                   onChange={(e) => setRequestText(e.target.value)}
                   rows={3}
-                  className="mt-3 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm"
+                  className={`${inputCls} mt-3`}
                   placeholder="Describe the change you want…"
                 />
                 <button
                   type="button"
                   onClick={submitAdditionalRequest}
                   disabled={busy === "request"}
-                  className="mt-3 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink disabled:opacity-50"
+                  className={`${btnPrimary} mt-3`}
                 >
                   {busy === "request" ? "Sending…" : "Request an additional customization"}
                 </button>
               </div>
             )}
             {requestDone && (
-              <p className="mt-6 rounded-xl bg-green/10 px-4 py-3 text-sm text-green" role="status">
+              <p className="mt-3 rounded-xl bg-green/10 px-4 py-3 text-[13px] text-green" role="status">
                 Additional customization requested — track it on your{" "}
                 <Link href="/dashboard" className="underline">dashboard</Link>.
               </p>
@@ -734,13 +736,13 @@ export default function StudioPage() {
           </section>
         </div>
 
-        <p className="mt-10 text-xs text-muted">
+        <p className="mt-6 text-xs text-muted">
           Need help choosing?{" "}
           <Link href="/book" className="underline">Book a consultation</Link> — no payment at booking.
           Contact: <a className="underline" href="mailto:kwadat.kente@gmail.com">kwadat.kente@gmail.com</a> ·
           WhatsApp +233 594064096.
         </p>
       </div>
-    </main>
+    </StudioShell>
   );
 }

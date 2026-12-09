@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { AdminModule } from "@/lib/auth";
+import { SidebarDropdown, SidebarGroup } from "@/components/SidebarNav";
 
 export type AdminNavItem = { href: string; label: string; module: AdminModule; badge?: number };
 
@@ -91,54 +92,52 @@ export const SITE_LINKS: { href: string; label: string; icon: string }[] = [
   { href: "/customer", label: "Guest order lookup", icon: "guest" },
 ];
 
+/** Desktop sidebar navigation: COLLAPSIBLE grouped sections (design system:
+ *  the full menu fits without scrolling the sidebar). The group holding the
+ *  active page stays open; the rest start closed. "View site" is a dropdown
+ *  so its six links tuck away instead of spilling out. */
 export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
   const pathname = usePathname();
   const byModule = new Map(items.map((i) => [i.module, i]));
+  const activeModule = items.find((i) => pathname === i.href || (i.href !== "/admin/overview" && pathname.startsWith(i.href)))?.module;
   return (
     <nav aria-label="Admin sections" className="flex flex-col gap-3">
       {SIDEBAR_GROUPS.map((g) => {
         const groupItems = g.modules.map((m) => byModule.get(m)).filter((i): i is AdminNavItem => Boolean(i));
         if (groupItems.length === 0) return null;
         return (
-          <div key={g.label}>
-            <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{g.label}</p>
-            <div className="flex flex-col gap-0.5">
-              {groupItems.map((n) => {
-                const active = pathname === n.href || (n.href !== "/admin/overview" && pathname.startsWith(n.href));
-                return (
-                  <Link
-                    key={n.href}
-                    href={n.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition ${
-                      active
-                        ? "bg-accent/15 font-semibold text-ink shadow-[inset_2px_0_0_var(--color-accent)]"
-                        : "font-medium text-ink/80 hover:bg-surface-warm hover:text-ink"
-                    }`}
-                  >
-                    <AdminIcon name={n.module} className={`h-3.5 w-3.5 shrink-0 ${active ? "text-accent-deep" : "text-muted"}`} />
-                    <span>{n.label}</span>
-                    <Badge count={n.badge} />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+          <SidebarGroup key={g.label} label={g.label} forceOpen={activeModule !== undefined && g.modules.includes(activeModule)}>
+            {groupItems.map((n) => {
+              const active = pathname === n.href || (n.href !== "/admin/overview" && pathname.startsWith(n.href));
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition ${
+                    active
+                      ? "bg-accent/15 font-semibold text-ink shadow-[inset_2px_0_0_var(--color-accent)]"
+                      : "font-medium text-ink/80 hover:bg-surface-warm hover:text-ink"
+                  }`}
+                >
+                  <AdminIcon name={n.module} className={`h-3.5 w-3.5 shrink-0 ${active ? "text-accent-deep" : "text-muted"}`} />
+                  <span>{n.label}</span>
+                  <Badge count={n.badge} />
+                </Link>
+              );
+            })}
+          </SidebarGroup>
         );
       })}
-      <div>
-        <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">View site</p>
-        <ul className="flex flex-col gap-0.5">
-          {SITE_LINKS.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-ink/80 transition hover:bg-surface-warm hover:text-ink">
-                <AdminIcon name={l.icon} className="h-3.5 w-3.5 shrink-0 text-muted" />
-                <span>{l.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <SidebarDropdown
+        label="View site"
+        icon={<AdminIcon name="home" className="h-3.5 w-3.5" />}
+        items={SITE_LINKS.map((l) => ({
+          href: l.href,
+          label: l.label,
+          icon: <AdminIcon name={l.icon} className="h-3.5 w-3.5" />,
+        }))}
+      />
     </nav>
   );
 }
@@ -260,34 +259,30 @@ export function AdminBottomNav({ items }: { items: AdminNavItem[] }) {
               ))}
             </div>
             {rest.length > 0 && (
-              <div className="px-4 pb-6">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">All sections</p>
-                <ul className="divide-y divide-border rounded-2xl border border-border bg-bg">
-                  {rest.map((n) => (
-                    <li key={n.href}>
-                      <Link href={n.href} onClick={() => setMoreOpen(false)} className="flex min-h-[48px] items-center gap-3 px-4 py-2 text-[13px] font-medium">
-                        <AdminIcon name={n.module} className="h-5 w-5 text-accent-deep" />
-                        {n.label}
-                        <span className="ml-auto text-muted" aria-hidden="true">›</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div className="px-4 pb-2">
+                <SidebarDropdown
+                  label="All sections"
+                  icon={<AdminIcon name="overview" className="h-3.5 w-3.5" />}
+                  onNavigate={() => setMoreOpen(false)}
+                  items={rest.map((n) => ({
+                    href: n.href,
+                    label: n.label,
+                    icon: <AdminIcon name={n.module} className="h-3.5 w-3.5" />,
+                  }))}
+                />
               </div>
             )}
             <div className="px-4 pb-6">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">View site</p>
-              <ul className="divide-y divide-border rounded-2xl border border-border bg-bg">
-                {SITE_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} onClick={() => setMoreOpen(false)} className="flex min-h-[48px] items-center gap-3 px-4 py-2 text-[13px] font-medium">
-                      <AdminIcon name={l.icon} className="h-5 w-5 text-accent-deep" />
-                      {l.label}
-                      <span className="ml-auto text-muted" aria-hidden="true">›</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <SidebarDropdown
+                label="View site"
+                icon={<AdminIcon name="home" className="h-3.5 w-3.5" />}
+                onNavigate={() => setMoreOpen(false)}
+                items={SITE_LINKS.map((l) => ({
+                  href: l.href,
+                  label: l.label,
+                  icon: <AdminIcon name={l.icon} className="h-3.5 w-3.5" />,
+                }))}
+              />
             </div>
           </div>
         </div>
