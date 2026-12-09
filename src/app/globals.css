@@ -68,6 +68,50 @@
   @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted;
 }
 
+/* ---- Admin SaaS polish (round 2 restyle) ---- */
+/* Tabular numerals for every stat / money figure. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Data tables: hairline row separators + row hover (Stripe-style).
+   Applied via the `admin-table` class on the <table> in AdminTable. */
+.admin-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.admin-table thead th {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-warm);
+  background: color-mix(in srgb, var(--color-surface-warm) 55%, var(--color-surface));
+  position: sticky;
+  top: 0;
+}
+.admin-table thead th:first-child {
+  border-top-left-radius: 16px;
+}
+.admin-table thead th:last-child {
+  border-top-right-radius: 16px;
+}
+.admin-table tbody tr {
+  transition: background-color 120ms ease;
+}
+.admin-table tbody tr:hover {
+  background: color-mix(in srgb, var(--color-surface-warm) 45%, var(--color-surface));
+}
+.admin-table tbody td {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Gold focus ring for admin controls (keyboard users). */
+.admin-shell :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* Modal sheet on mobile */
 @media (max-width: 639px) {
   .modal-sheet {

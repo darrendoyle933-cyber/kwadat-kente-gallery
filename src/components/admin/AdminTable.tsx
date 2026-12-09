@@ -79,15 +79,15 @@ export default function AdminTable({
           </label>
         ) : null}
         <span className="ml-auto flex items-center gap-2">
-          {typeof count === "number" ? <span className="text-xs text-muted">{count} record{count === 1 ? "" : "s"}</span> : null}
+          {typeof count === "number" ? <span className="tnum text-xs text-muted">{count} record{count === 1 ? "" : "s"}</span> : null}
           {actions}
         </span>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_1px_2px_rgba(20,18,16,0.05)]">
         {empty ? (
           <p className="px-4 py-10 text-center text-sm text-muted">No records match. Try clearing the search or filter.</p>
         ) : (
-          <table className="w-full min-w-[640px] border-collapse">{children}</table>
+          <table className="admin-table w-full min-w-[640px]">{children}</table>
         )}
       </div>
     </div>

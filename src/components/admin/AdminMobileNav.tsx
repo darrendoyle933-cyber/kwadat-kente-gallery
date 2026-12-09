@@ -66,26 +66,46 @@ function Badge({ count }: { count?: number }) {
   );
 }
 
-/** Desktop sidebar navigation: unique icon + label + active state + count badge. */
+/** Desktop sidebar navigation: grouped sections, unique icon + label + active state + count badge. */
+const SIDEBAR_GROUPS: { label: string; modules: AdminModule[] }[] = [
+  { label: "General", modules: ["overview"] },
+  { label: "Manage", modules: ["customers", "products", "consultations", "customizations", "orders", "payments"] },
+  { label: "System", modules: ["design", "reports", "settings", "audit"] },
+];
+
 export function AdminSidebarNav({ items }: { items: AdminNavItem[] }) {
   const pathname = usePathname();
+  const byModule = new Map(items.map((i) => [i.module, i]));
   return (
-    <nav aria-label="Admin sections" className="flex flex-col gap-1">
-      {items.map((n) => {
-        const active = pathname === n.href || (n.href !== "/admin/overview" && pathname.startsWith(n.href));
+    <nav aria-label="Admin sections" className="flex flex-col gap-4">
+      {SIDEBAR_GROUPS.map((g) => {
+        const groupItems = g.modules.map((m) => byModule.get(m)).filter((i): i is AdminNavItem => Boolean(i));
+        if (groupItems.length === 0) return null;
         return (
-          <Link
-            key={n.href}
-            href={n.href}
-            aria-current={active ? "page" : undefined}
-            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
-              active ? "bg-ink text-bg" : "hover:bg-surface-warm"
-            }`}
-          >
-            <AdminIcon name={n.module} className="h-5 w-5 shrink-0" />
-            <span>{n.label}</span>
-            <Badge count={n.badge} />
-          </Link>
+          <div key={g.label}>
+            <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{g.label}</p>
+            <div className="flex flex-col gap-0.5">
+              {groupItems.map((n) => {
+                const active = pathname === n.href || (n.href !== "/admin/overview" && pathname.startsWith(n.href));
+                return (
+                  <Link
+                    key={n.href}
+                    href={n.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition ${
+                      active
+                        ? "bg-accent/15 font-semibold text-ink shadow-[inset_2px_0_0_#C9A227]"
+                        : "font-medium text-ink/80 hover:bg-surface-warm hover:text-ink"
+                    }`}
+                  >
+                    <AdminIcon name={n.module} className={`h-5 w-5 shrink-0 ${active ? "text-accent-deep" : "text-muted"}`} />
+                    <span>{n.label}</span>
+                    <Badge count={n.badge} />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         );
       })}
     </nav>

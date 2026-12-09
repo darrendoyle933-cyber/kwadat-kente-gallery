@@ -50,31 +50,40 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }));
 
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="admin-shell min-h-screen bg-bg">
       <div className="kente-strip kente-strip-top" aria-hidden="true" />
       <div className="mx-auto flex max-w-7xl">
-        <aside className="sticky top-0 hidden h-[calc(100vh-6px)] w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex">
-          <Link href="/admin/overview" className="block">
-            <p className="font-display text-lg font-bold leading-tight">Kwadat Kente Gallery</p>
-            <p className="mb-6 text-xs uppercase tracking-wide text-muted">Admin dashboard</p>
+        <aside className="sticky top-0 hidden h-[calc(100vh-6px)] w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-5 md:flex">
+          <Link href="/admin/overview" className="mb-5 block px-1">
+            <p className="font-display text-[19px] font-bold leading-tight">Kwadat Kente Gallery</p>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Admin dashboard</p>
           </Link>
           <AdminSidebarNav items={visible} />
-          <p className="mt-auto text-xs text-muted">Demo — prices, payments and data are placeholders.</p>
+          <div className="mt-auto rounded-xl border border-border bg-bg px-3 py-2.5">
+            <p className="flex items-center gap-2 text-[13px] font-semibold">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-[#7a5f0a]">
+                {admin.name.charAt(0)}
+              </span>
+              <span className="min-w-0 truncate">{admin.name}</span>
+            </p>
+            <p className="mt-1 truncate text-[11px] text-muted">{admin.email}</p>
+            <p className="mt-1.5 border-t border-border/70 pt-1.5 text-[11px] text-muted">Demo — prices, payments and data are placeholders.</p>
+          </div>
         </aside>
         <div className="min-w-0 flex-1">
-          <header className="flex flex-wrap items-center gap-3 border-b border-border bg-surface px-4 py-3 sm:px-6">
+          <header className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/80 px-4 py-2.5 backdrop-blur sm:px-6">
             <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-[#7a5f0a]">
               {ROLE_LABELS[admin.role]}
             </span>
             <span className="text-sm font-medium">{admin.name}</span>
             <span className="hidden text-sm text-muted sm:inline">{admin.email}</span>
             <form action={signOut} className="ml-auto">
-              <button type="submit" className="rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-surface-warm">
+              <button type="submit" className="rounded-lg border border-border px-3 py-1.5 text-sm transition hover:bg-surface-warm">
                 Sign out
               </button>
             </form>
           </header>
-          <main className="px-4 pb-24 pt-6 sm:px-6 md:pb-6">{children}</main>
+          <main className="px-4 pb-24 pt-4 sm:px-6 md:pb-6">{children}</main>
         </div>
       </div>
       <AdminBottomNav items={visible} />
