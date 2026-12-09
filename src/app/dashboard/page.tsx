@@ -248,10 +248,14 @@ export default function DashboardPage() {
     .sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`))[0] ?? null;
   const nextUp: { label: string; detail: string; status: string; tone: string; tab?: TabId; href?: string }[] = [];
   for (const d of openDrafts.slice(0, 2)) {
-    nextUp.push({ label: `Continue draft ${d.ref}`, detail: `${d.patternName} — colours saved`, status: "Draft", tone: "gold", href: `/customize/${d.patternId}` });
+    nextUp.push({ label: `Continue draft CU-…${d.ref.slice(-4)}`, detail: `${d.patternName} — colours saved`, status: "Draft", tone: "gold", href: `/customize/${d.patternId}` });
   }
   if (upcomingBooking && nextUp.length < 3) {
-    nextUp.push({ label: `Consultation ${upcomingBooking.ref}`, detail: `${fmtDate(upcomingBooking.date)} at ${upcomingBooking.time}`, status: upcomingBooking.status, tone: upcomingBooking.status === "confirmed" ? "green" : "gold", tab: "consultations" });
+    // Short status label: the full "pending-confirmation" text is 156px
+    // wide and would overflow this compact table's 76px status column.
+    // The full status still shows on the Consultations tab itself.
+    const bookingStatus = upcomingBooking.status === "confirmed" ? "Confirmed" : "Pending";
+    nextUp.push({ label: `Consultation BK-…${upcomingBooking.ref.slice(-4)}`, detail: `${fmtDate(upcomingBooking.date)} at ${upcomingBooking.time}`, status: bookingStatus, tone: upcomingBooking.status === "confirmed" ? "green" : "gold", tab: "consultations" });
   }
   if (unread > 0 && nextUp.length < 3) {
     nextUp.push({ label: `${unread} unread notification${unread === 1 ? "" : "s"}`, detail: notifications.find((n) => !n.read)?.title ?? "See what's new", status: "Unread", tone: "gold", tab: "notifications" });
@@ -477,28 +481,33 @@ export default function DashboardPage() {
                     ) : null}
                   </div>
                   <div className="mt-2 overflow-x-auto">
-                    <table className="admin-table w-full min-w-[420px] text-left">
+                    <table className="admin-table w-full table-fixed text-left">
+                      <colgroup>
+                        <col className="w-[52%]" />
+                        <col className="w-[76px]" />
+                        <col />
+                      </colgroup>
                       <thead>
                         <tr>
-                          <th className="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Item</th>
-                          <th className="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Status</th>
-                          <th className="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Detail</th>
+                          <th className="px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Item</th>
+                          <th className="px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Status</th>
+                          <th className="px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Detail</th>
                         </tr>
                       </thead>
                       <tbody>
                         {nextUp.map((n) => (
                           <tr key={n.label}>
-                            <td className="px-3 py-1.5 align-top text-xs">
+                            <td className="px-2 py-1.5 align-top text-xs">
                               {n.href ? (
-                                <Link href={n.href} className="block max-w-[180px] truncate font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={n.label}>{n.label}</Link>
+                                <Link href={n.href} className="block truncate font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={n.label}>{n.label}</Link>
                               ) : (
-                                <button type="button" onClick={() => n.tab && setTab(n.tab)} className="block max-w-[180px] truncate text-left font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={n.label}>{n.label}</button>
+                                <button type="button" onClick={() => n.tab && setTab(n.tab)} className="block truncate text-left font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={n.label}>{n.label}</button>
                               )}
                             </td>
-                            <td className="px-3 py-1.5 align-top text-xs">
+                            <td className="px-2 py-1.5 align-top text-xs">
                               <Badge tone={n.tone}>{n.status.replace(/-/g, " ")}</Badge>
                             </td>
-                            <td className="max-w-[180px] truncate px-3 py-1.5 align-top text-xs text-muted" title={n.detail}>{n.detail}</td>
+                            <td className="px-2 py-1.5 align-top text-xs text-muted"><span className="block truncate" title={n.detail}>{n.detail}</span></td>
                           </tr>
                         ))}
                       </tbody>

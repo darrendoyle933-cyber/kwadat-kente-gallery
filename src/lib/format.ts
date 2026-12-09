@@ -1,10 +1,19 @@
-/** GH₵ formatting — Intl.NumberFormat en-GH, no decimals (brief §6). */
+/** GH₵ formatting — literal "GH₵" prefix + grouped digits (brief §6).
+ * Deliberately NOT Intl currency style: some browsers/ICU builds render
+ * the GHS symbol differently, so the symbol is hard-coded here and can
+ * never come out as £ or anything else. */
 export function ghs(n: number): string {
-  return new Intl.NumberFormat("en-GH", {
-    style: "currency",
-    currency: "GHS",
-    maximumFractionDigits: 0,
-  }).format(n);
+  const sign = n < 0 ? "-" : "";
+  return `${sign}GH₵${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
+}
+
+/** Short date without the year — "8 Dec". For narrow table columns where
+ * the full "8 Dec 2026" would clip. */
+export function fmtDateShort(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GH", {
+    day: "numeric",
+    month: "short",
+  });
 }
 
 export function fmtDate(iso: string): string {

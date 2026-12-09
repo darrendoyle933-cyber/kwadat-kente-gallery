@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/client-api";
-import { fmtDate, ghs } from "@/lib/format";
+import { fmtDateShort, ghs } from "@/lib/format";
 import StatCard, { Badge, DemoBanner, ErrorNote, SectionHead, cardCls, type Delta } from "@/components/admin/StatCard";
 import { greetingFor, longDate } from "@/lib/greeting";
 
@@ -148,26 +148,31 @@ export default function AdminOverviewPage() {
             <p className="text-[13px] text-muted">Nothing needs attention right now.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="admin-table w-full min-w-[420px] text-left">
+              <table className="admin-table w-full table-fixed text-left">
+                <colgroup>
+                  <col />
+                  <col className="w-[84px]" />
+                  <col className="w-[64px]" />
+                </colgroup>
                 <thead>
                   <tr>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Item</th>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Type</th>
-                    <th className="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">When</th>
+                    <th className="px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Item</th>
+                    <th className="px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Type</th>
+                    <th className="px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">When</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.queue.slice(0, 3).map((q) => (
                     <tr key={`${q.kind}-${q.id}`}>
-                      <td className="px-3 py-1.5 align-top text-xs">
-                        <Link href={QUEUE_HREF[q.kind] ?? "/admin/overview"} className="block max-w-[240px] truncate text-[13px] font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={`${q.title} — ${q.detail}`}>
+                      <td className="px-2 py-1.5 align-top text-xs">
+                        <Link href={QUEUE_HREF[q.kind] ?? "/admin/overview"} className="block truncate text-[13px] font-medium underline decoration-accent underline-offset-2 hover:text-accent-deep" title={`${q.title} — ${q.detail}`}>
                           {q.title}
                         </Link>
                       </td>
-                      <td className="px-3 py-1.5 align-top text-xs">
+                      <td className="px-2 py-1.5 align-top text-xs">
                         <Badge tone={KIND_TONE[q.kind] ?? "grey"}>{KIND_LABEL[q.kind] ?? q.kind}</Badge>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-1.5 align-top text-xs text-muted">{fmtDate(q.at)}</td>
+                      <td className="whitespace-nowrap px-2 py-1.5 align-top text-xs text-muted">{fmtDateShort(q.at)}</td>
                     </tr>
                   ))}
                 </tbody>
